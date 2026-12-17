@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starlight Charm Journal — Happy Birthday, nama anak yang ulang tahun ✨</title>
+
+  <!-- Google Fonts: Fredoka, Plus Jakarta Sans, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & VIBE THEMES (COQUETTE-POP & KAWAII SCRAPBOOK)
+       ========================================================================= */
+    :root,
+    [data-vibe="strawberry"] {
+      --bg-base: #FFF8F5;
+      --bg-blush: #FFEBF2;
+      --bg-wash: #F5ECFF;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #FFFFFF;
+      --ink: #3E1C33;
+      --ink-soft: #7A4B6A;
+      --primary: #FF5C8D;
+      --primary-deep: #E03E72;
+      --secondary: #9D6BFF;
+      --accent-soft: #FFD6E5;
+      --gold: #F5B700;
+      --border-dash: #FF8FB1;
+      --shadow-card: 0 12px 28px rgba(224, 62, 114, 0.11);
+      --shadow-pop: 4px 4px 0px #3E1C33;
+      --tape-1: rgba(255, 182, 206, 0.85);
+      --tape-2: rgba(216, 180, 254, 0.85);
+      --tape-3: rgba(254, 240, 138, 0.9);
+      --dot-color: rgba(255, 92, 141, 0.14);
+    }
+
+    [data-vibe="lavender"] {
+      --bg-base: #FAF7FF;
+      --bg-blush: #EFE6FF;
+      --bg-wash: #FFEBF5;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #FFFFFF;
+      --ink: #2D1B4E;
+      --ink-soft: #684D94;
+      --primary: #8B5CF6;
+      --primary-deep: #6D28D9;
+      --secondary: #EC4899;
+      --accent-soft: #E9D5FF;
+      --gold: #FACC15;
+      --border-dash: #C084FC;
+      --shadow-card: 0 12px 28px rgba(109, 40, 217, 0.11);
+      --shadow-pop: 4px 4px 0px #2D1B4E;
+      --tape-1: rgba(216, 180, 254, 0.88);
+      --tape-2: rgba(251, 207, 232, 0.88);
+      --tape-3: rgba(191, 219, 254, 0.9);
+      --dot-color: rgba(139, 92, 246, 0.14);
+    }
+
+    [data-vibe="peach"] {
+      --bg-base: #FFF9F3;
+      --bg-blush: #FFE8D6;
+      --bg-wash: #FFF0F5;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #FFFFFF;
+      --ink: #462319;
+      --ink-soft: #855242;
+      --primary: #FF7A59;
+      --primary-deep: #E55937;
+      --secondary: #F472B6;
+      --accent-soft: #FFDDD2;
+      --gold: #FBBF24;
+      --border-dash: #FFA68E;
+      --shadow-card: 0 12px 28px rgba(229, 89, 55, 0.11);
+      --shadow-pop: 4px 4px 0px #462319;
+      --tape-1: rgba(253, 186, 116, 0.85);
+      --tape-2: rgba(251, 207, 232, 0.88);
+      --tape-3: rgba(254, 240, 138, 0.9);
+      --dot-color: rgba(255, 122, 89, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(var(--dot-color) 1.5px, transparent 1.5px),
+        linear-gradient(155deg, var(--bg-base) 0%, var(--bg-blush) 48%, var(--bg-wash) 100%);
+      background-size: 26px 26px, 100% 100%;
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.3s ease;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+
+    .font-script {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* =========================================================================
+       2. SCRAPBOOK SURFACES, RIBBONS & ANIMATIONS
+       ========================================================================= */
+    .scrap-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2.5px dashed var(--border-dash);
+      border-radius: 28px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.3s ease;
+    }
+
+    .scrap-card-solid {
+      background: var(--surface-solid);
+      border: 2px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: var(--shadow-pop);
+      position: relative;
+    }
+
+    .btn-coquette {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #FFFFFF;
+      box-shadow: var(--shadow-pop);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn-coquette:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink);
+      filter: brightness(1.03);
+    }
+
+    .btn-coquette:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--surface-solid);
+      color: var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-soft:hover {
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .btn-soft:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--ink);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .washi-tape {
+      position: absolute;
+      width: 78px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--tape-1);
+      border-left: 2px dashed rgba(255, 255, 255, 0.75);
+      border-right: 2px dashed rgba(255, 255, 255, 0.75);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .washi-tape.top-center {
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2.5deg);
+    }
+
+    .washi-tape.top-left {
+      top: -9px;
+      left: 16px;
+      background: var(--tape-2);
+      transform: rotate(-14deg);
+    }
+
+    .washi-tape.top-right {
+      top: -9px;
+      right: 16px;
+      background: var(--tape-3);
+      transform: rotate(12deg);
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-9px) rotate(1.5deg); }
+    }
+
+    @keyframes charmPop {
+      0% { transform: scale(0.4) rotate(-18deg); opacity: 0; }
+      70% { transform: scale(1.15) rotate(6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes pulseBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.14); }
+    }
+
+    .float-slow {
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+
+    .charm-pop {
+      animation: charmPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* =========================================================================
+       3. HEADER, VIBE SWITCHER & MUSIC BAR
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      max-width: 1140px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+
+    .header-inner {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 10px 16px;
+      box-shadow: var(--shadow-pop);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--accent-soft);
+    }
+
+    @media (min-width: 880px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .vibe-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-blush);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .vibe-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .vibe-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .music-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--surface-solid);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--ink);
+      transition: transform 0.15s ease;
+    }
+
+    .music-pill:hover {
+      background: var(--accent-soft);
+    }
+
+    .note-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ink-soft);
+      opacity: 0.4;
+    }
+
+    .music-pill.playing .note-dot {
+      background: var(--primary);
+      opacity: 1;
+      animation: pulseBeat 0.85s infinite;
+    }
+
+    /* =========================================================================
+       4. LAYOUT CONTAINER & SECTIONS
+       ========================================================================= */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 16px 84px;
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      margin-top: 56px;
+      scroll-margin-top: 90px;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 28px;
+    }
+
+    .section-head h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      margin-top: 10px;
+      line-height: 1.15;
+    }
+
+    .section-head p {
+      margin-top: 8px;
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    /* =========================================================================
+       5. HERO SCRAPBOOK COVER
+       ========================================================================= */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+      padding: 28px 20px;
+    }
+
+    @media (min-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        padding: 40px 36px;
+        gap: 40px;
+      }
+    }
+
+    .hero-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.2rem, 5.4vw, 3.65rem);
+      font-weight: 700;
+      line-height: 1.08;
+      margin-top: 14px;
+    }
+
+    .hero-name-highlight {
+      display: inline-block;
+      color: var(--primary-deep);
+      background: linear-gradient(transparent 58%, var(--accent-soft) 58%);
+      padding: 0 6px;
+      border-radius: 10px;
+    }
+
+    .hero-sub {
+      margin-top: 14px;
+      font-size: 1rem;
+      line-height: 1.68;
+      color: var(--ink-soft);
+      max-width: 540px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .meta-chip {
+      background: var(--surface-solid);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 5px 12px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .polaroid-hero {
+      max-width: 340px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      padding: 14px 14px 20px;
+      box-shadow: 8px 8px 0px var(--ink);
+      position: relative;
+      transform: rotate(2deg);
+    }
+
+    .polaroid-hero img {
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid var(--ink);
+      display: block;
+    }
+
+    .polaroid-caption {
+      margin-top: 12px;
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sticker-badge {
+      position: absolute;
+      background: var(--gold);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 3px 3px 0px var(--ink);
+      z-index: 6;
+    }
+
+    .sticker-badge.top-st {
+      top: -12px;
+      right: -10px;
+      transform: rotate(8deg);
+    }
+
+    .sticker-badge.bot-st {
+      bottom: -12px;
+      left: -10px;
+      background: var(--accent-soft);
+      transform: rotate(-7deg);
+    }
+
+    /* =========================================================================
+       6. CHARM BRACELET STUDIO (GELANG HARAPAN INTERAKTIF)
+       ========================================================================= */
+    .bracelet-stage {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), var(--bg-blush));
+      border: 2px solid var(--ink);
+      border-radius: 24px;
+      padding: 24px 18px;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+    }
+
+    .bracelet-track-wrap {
+      position: relative;
+      min-height: 126px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 12px;
+      overflow-x: auto;
+    }
+
+    .bracelet-cord {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 76px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: 3px dashed var(--primary);
+      background: rgba(255, 255, 255, 0.75);
+      max-width: 100%;
+    }
+
+    .clasp-tag {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.75rem;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .charm-bead {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+
+    .charm-bead:hover {
+      transform: scale(1.1) translateY(-2px);
+    }
+
+    .charm-bead .emoji {
+      font-size: 1.45rem;
+      line-height: 1;
+    }
+
+    .charm-bead .remove-x {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--ink);
+    }
+
+    .empty-cord-msg {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+      padding: 6px 12px;
+    }
+
+    .charm-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .charm-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 12px 10px;
+      border-radius: 18px;
+      border: 2px solid var(--ink);
+      background: var(--surface-solid);
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--ink);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .charm-option:hover {
+      background: var(--accent-soft);
+      transform: translateY(-3px);
+    }
+
+    .charm-option .c-icon {
+      font-size: 1.65rem;
+    }
+
+    .charm-option .c-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .charm-option .c-meaning {
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    .bracelet-summary {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--surface-solid);
+      border: 1.5px solid var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bracelet-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .locked-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: linear-gradient(120deg, var(--accent-soft), #FFF9DB);
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .locked-banner.show {
+      display: block;
+      animation: charmPop 0.35s ease;
+    }
+
+    /* =========================================================================
+       7. MOOD & ENERGY STICKERS ("VIBE HARI INI")
+       ========================================================================= */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 16px;
+    }
+
+    .mood-sticker-card {
+      background: var(--surface-solid);
+      border: 2px solid var(--ink);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-pop);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.2s ease, background 0.2s ease;
+      position: relative;
+    }
+
+    .mood-sticker-card:hover {
+      transform: translateY(-4px) rotate(-1deg);
+      background: var(--accent-soft);
+    }
+
+    .mood-sticker-card.selected {
+      background: linear-gradient(150deg, #FFFFFF, var(--accent-soft));
+      outline: 3px solid var(--primary);
+    }
+
+    .mood-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 2rem;
+    }
+
+    .mood-badge {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-blush);
+      border: 1.5px solid var(--ink);
+    }
+
+    .mood-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .mood-aff {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .mood-spotlight {
+      margin-top: 18px;
+      padding: 16px 20px;
+      border-radius: 20px;
+      background: var(--surface-solid);
+      border: 2px dashed var(--ink);
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* =========================================================================
+       8. SCRAPBOOK PHOTO WALL & LIGHTBOX
+       ========================================================================= */
+    .scrap-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .scrap-photo-item {
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      padding: 12px 12px 16px;
+      box-shadow: 6px 6px 0px var(--ink);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.22s ease;
+    }
+
+    .scrap-photo-item:nth-child(odd) {
+      transform: rotate(-1.5deg);
+    }
+
+    .scrap-photo-item:nth-child(even) {
+      transform: rotate(1.5deg);
+    }
+
+    .scrap-photo-item:hover {
+      transform: rotate(0deg) translateY(-5px) scale(1.015);
+      z-index: 4;
+    }
+
+    .scrap-photo-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1.5px solid var(--ink);
+      display: block;
+    }
+
+    .scrap-caption {
+      margin-top: 10px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .scrap-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    /* Lightbox Modal */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 14, 29, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-card {
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-radius: 24px;
+      max-width: 560px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 10px 10px 0px var(--ink);
+      position: relative;
+      animation: charmPop 0.25s ease;
+    }
+
+    .lightbox-card img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      border-radius: 16px;
+      background: var(--bg-blush);
+      border: 2px solid var(--ink);
+      display: block;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+
+    /* =========================================================================
+       9. SECRET ENVELOPE LETTER
+       ========================================================================= */
+    .envelope-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .envelope-box {
+      background: linear-gradient(145deg, #FFFFFF, var(--accent-soft));
+      border: 2.5px solid var(--ink);
+      border-radius: 26px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-pop);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      position: relative;
+    }
+
+    .envelope-box:hover {
+      transform: translateY(-4px);
+    }
+
+    .ribbon-seal {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    .letter-sheet {
+      display: none;
+      margin-top: 20px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 7px 7px 0px var(--ink);
+      line-height: 1.78;
+      font-size: 0.98rem;
+      white-space: pre-line;
+    }
+
+    .letter-sheet.open {
+      display: block;
+      animation: charmPop 0.35s ease;
+    }
+
+    /* =========================================================================
+       10. WISH JAR / STICKY NOTES
+       ========================================================================= */
+    .wish-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .wish-layout {
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: start;
+      }
+    }
+
+    .wish-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .wish-form label {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .wish-form input,
+    .wish-form textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 16px;
+      border: 2px solid var(--ink);
+      background: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .wish-form input:focus,
+    .wish-form textarea:focus {
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .wish-jar-box {
+      background: rgba(255, 255, 255, 0.65);
+      border: 2.5px solid var(--ink);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: var(--shadow-pop);
+    }
+
+    .jar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .notes-wall {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .sticky-wish {
+      padding: 14px;
+      border-radius: 18px;
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      font-size: 0.86rem;
+      line-height: 1.5;
+      position: relative;
+    }
+
+    .sticky-wish:nth-child(3n+1) { background: #FFF5F8; }
+    .sticky-wish:nth-child(3n+2) { background: #F4EBFF; }
+    .sticky-wish:nth-child(3n+3) { background: #FFF9DB; }
+
+    .sticky-wish .author {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .sticky-wish .time-tag {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       11. FOOTER & CONFETTI LAYER
+       ========================================================================= */
+    .site-footer {
+      text-align: center;
+      padding: 32px 16px 48px;
+      color: var(--ink-soft);
+      font-size: 0.86rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 95;
+    }
+  </style>
+</head>
+<body data-vibe="strawberry">
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- =======================================================================
+       HEADER: BRAND, NAVIGATION, VIBE SWITCHER, MUSIC & CONFETTI
+       ======================================================================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark">
+        <span id="header-brand-icon">🎀</span>
+        <span id="header-brand-text">Starlight Journal</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#bracelet">Gelang</a>
+        <a href="#moods">Vibe</a>
+        <a href="#scrapbook">Galeri</a>
+        <a href="#envelope">Surat</a>
+        <a href="#wishjar">Harapan</a>
+      </nav>
+
+      <div class="header-controls">
+        <!-- Vibe Switcher -->
+        <div class="vibe-switcher" role="group" aria-label="Pilih Vibe Tema">
+          <button type="button" class="vibe-btn active" data-vibe-choice="strawberry">🍓 Strawberry Ribbon</button>
+          <button type="button" class="vibe-btn" data-vibe-choice="lavender">🪻 Lavender Star</button>
+          <button type="button" class="vibe-btn" data-vibe-choice="peach">🍑 Peach Macaron</button>
+        </div>
+
+        <!-- Built-in Web Audio Music Toggle -->
+        <button type="button" class="music-pill" id="music-toggle" aria-label="Putar atau jeda musik">
+          <span class="note-dot"></span>
+          <span id="music-icon">▶</span>
+          <span id="music-label">Lagu</span>
+        </button>
+
+        <!-- Confetti Burst Button -->
+        <button type="button" class="btn-soft" id="confetti-btn" style="padding: 6px 13px; font-size: 0.8rem;">
+          ✨ Konfeti
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- =====================================================================
+         SECTION 1: HERO SCRAPBOOK COVER
+         ===================================================================== -->
+    <section class="scrap-card" style="margin-top: 12px;">
+      <div class="washi-tape top-left"></div>
+      <div class="washi-tape top-right"></div>
+
+      <div class="hero-grid">
+        <div>
+          <span class="section-tag" id="hero-edition-badge">🎀 Edisi Ulang Tahun ke-11</span>
+
+          <h1 class="hero-title">
+            Happy Birthday,<br />
+            <span class="hero-name-highlight" id="hero-name">nama anak yang ulang tahun</span> ✨
+          </h1>
+
+          <p class="hero-sub" id="hero-sub">
+            Selamat ulang tahun ya, sayang! Semoga hari-harimu selalu penuh pita cantik, tawa renyah, bintang keberuntungan, dan mimpi-mimpi manis yang pelan-pelan jadi nyata.
+          </p>
+
+          <div class="hero-meta-row">
+            <span class="meta-chip" id="hero-date-chip">📅 Tanggal Spesial</span>
+            <span class="meta-chip" id="hero-from-chip">💌 Dari: Keluarga Tersayang</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#bracelet" class="btn-coquette">
+              <span>📿</span>
+              <span>Rakit Gelang Harapan</span>
+            </a>
+            <a href="#envelope" class="btn-soft">
+              <span>💌</span>
+              <span>Buka Surat Rahasia</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="polaroid-hero float-slow" id="hero-polaroid-trigger" style="cursor: pointer;" title="Klik untuk melihat galeri">
+            <div class="washi-tape top-center"></div>
+            <span class="sticker-badge top-st" id="hero-sticker-age">★ LEVEL UP!</span>
+            <span class="sticker-badge bot-st" id="hero-sticker-vibe">🎀 COQUETTE POP</span>
+            <img id="hero-main-img" src="" alt="Foto utama ulang tahun" />
+            <div class="polaroid-caption" id="hero-polaroid-caption">Sweetest Star Ever!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: CHARM BRACELET STUDIO (GELANG HARAPAN INTERAKTIF)
+         ===================================================================== -->
+    <section id="bracelet" class="scrap-card" style="padding: 28px 20px;">
+      <div class="washi-tape top-center"></div>
+
+      <div class="section-head">
+        <span class="section-tag">📿 Charm Bracelet Studio</span>
+        <h2>Gelang Harapan <span id="bracelet-child-name">nama anak yang ulang tahun</span></h2>
+        <p>
+          Pilih charm lucu di bawah ini untuk merangkai gelang spesialmu! Klik charm di gelang untuk melepasnya, lalu kunci kalau sudah pas.
+        </p>
+      </div>
+
+      <div class="bracelet-stage">
+        <div class="bracelet-track-wrap">
+          <div class="bracelet-cord" id="bracelet-cord">
+            <span class="clasp-tag">🎀 KAIT</span>
+            <div id="bracelet-charms-slot" style="display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;"></div>
+            <span class="clasp-tag">✨ STAR</span>
+          </div>
+        </div>
+
+        <div class="bracelet-summary">
+          <div>
+            <strong style="font-family: 'Fredoka', sans-serif;">Charm Terpasang:</strong>
+            <span id="charm-count-text" style="color: var(--primary-deep); font-weight: 700;">0 / 8</span>
+          </div>
+          <div id="charm-meanings-preview" style="font-size: 0.84rem; color: var(--ink-soft);">
+            Belum ada charm terpasang — yuk pilih satu!
+          </div>
+        </div>
+
+        <div class="charm-picker-grid" id="charm-picker-grid"></div>
+
+        <div class="bracelet-controls">
+          <button type="button" class="btn-coquette" id="btn-lock-bracelet">
+            🔒 Kunci Gelang Harapan Tahun Ini
+          </button>
+          <button type="button" class="btn-soft" id="btn-random-bracelet">
+            🎲 Acak Charm Lucu
+          </button>
+          <button type="button" class="btn-soft" id="btn-clear-bracelet">
+            ↺ Kosongkan Gelang
+          </button>
+        </div>
+
+        <div class="locked-banner" id="locked-bracelet-banner"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: MOOD & ENERGY STICKERS ("VIBE HARI INI")
+         ===================================================================== -->
+    <section id="moods" class="scrap-card" style="padding: 28px 20px;">
+      <div class="washi-tape top-left"></div>
+
+      <div class="section-head">
+        <span class="section-tag">🌸 Mood & Energy Stickers</span>
+        <h2>Vibe Ulang Tahun Hari Ini</h2>
+        <p>
+          Tap stiker vibe yang paling menggambarkan perasaanmu hari ini buat dapetin semangat &amp; afirmasi manis!
+        </p>
+      </div>
+
+      <div class="mood-grid" id="mood-grid"></div>
+
+      <div class="mood-spotlight" id="mood-spotlight">
+        ✨ Tap salah satu stiker vibe di atas untuk melihat pesan spesial hari ini!
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: SCRAPBOOK PHOTO WALL
+         ========================================================================= -->
+    <section id="scrapbook" class="scrap-card" style="padding: 28px 20px;">
+      <div class="washi-tape top-right"></div>
+
+      <div class="section-head">
+        <span class="section-tag">📸 Scrapbook Photo Wall</span>
+        <h2>Kumpulan Momen Manis</h2>
+        <p>
+          Bingkai foto dengan washi tape &amp; catatan kecil. Klik foto apa pun untuk memperbesar!
+        </p>
+      </div>
+
+      <div class="scrap-gallery-grid" id="scrap-gallery-grid"></div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5: SECRET ENVELOPE LETTER
+         ===================================================================== -->
+    <section id="envelope" class="scrap-card" style="padding: 28px 20px;">
+      <div class="washi-tape top-center"></div>
+
+      <div class="section-head">
+        <span class="section-tag">💌 Secret Envelope</span>
+        <h2>Surat Cinta Buat <span id="envelope-child-name">nama anak yang ulang tahun</span></h2>
+        <p>
+          Ada amplop bersegel pita di bawah ini. Klik untuk membukanya!
+        </p>
+      </div>
+
+      <div class="envelope-wrapper">
+        <div class="envelope-box" id="envelope-trigger" role="button" tabindex="0" aria-label="Buka atau tutup surat rahasia">
+          <div class="ribbon-seal">🎀</div>
+          <h3 style="font-family: 'Fredoka', sans-serif; font-size: 1.25rem;" id="envelope-cta-title">
+            Klik untuk Membuka Surat Spesial
+          </h3>
+          <p style="font-size: 0.88rem; color: var(--ink-soft); margin-top: 6px;" id="envelope-cta-sub">
+            Bersegel bintang &amp; doa hangat ✨
+          </p>
+        </div>
+
+        <div class="letter-sheet" id="letter-sheet"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6: WISH JAR / STICKY NOTES
+         ===================================================================== -->
+    <section id="wishjar" class="scrap-card" style="padding: 28px 20px;">
+      <div class="washi-tape top-left"></div>
+      <div class="washi-tape top-right"></div>
+
+      <div class="section-head">
+        <span class="section-tag">🫙 Wish Jar &amp; Sticky Notes</span>
+        <h2>Toples Doa &amp; Harapan</h2>
+        <p>
+          Tulis ucapan, doa, atau harapan terbaikmu lalu tempelkan ke dinding harapan!
+        </p>
+      </div>
+
+      <div class="wish-layout">
+        <div class="scrap-card-solid" style="padding: 20px;">
+          <h3 style="font-family: 'Fredoka', sans-serif; font-size: 1.15rem; margin-bottom: 12px;">
+            ✍️ Tulis Harapan Baru
+          </h3>
+          <form class="wish-form" id="wish-form">
+            <div>
+              <label for="wish-author">Nama Kamu</label>
+              <input type="text" id="wish-author" placeholder="Contoh: Bunda / Kakak / Sahabat" required maxlength="45" />
+            </div>
+            <div>
+              <label for="wish-text">Doa atau Ucapan Seru</label>
+              <textarea id="wish-text" rows="4" placeholder="Semoga makin ceria, pintar, dan selalu dikelilingi hal baik..." required maxlength="240"></textarea>
+            </div>
+            <button type="submit" class="btn-coquette" style="width: 100%;">
+              📌 Tempel ke Wish Jar
+            </button>
+          </form>
+        </div>
+
+        <div class="wish-jar-box">
+          <div class="jar-header">
+            <span>🫙 Kumpulan Sticky Note (<span id="wish-count">0</span>)</span>
+            <button type="button" class="btn-soft" id="btn-reset-wishes" style="padding: 5px 12px; font-size: 0.76rem;">
+              ↺ Reset Bawaan
+            </button>
+          </div>
+          <div class="notes-wall" id="notes-wall"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       LIGHTBOX MODAL FOR PHOTO WALL
+       ======================================================================= -->
+  <div class="lightbox-backdrop" id="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Pratinjau Foto">
+    <div class="lightbox-card">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Tutup">×</button>
+      <img id="lightbox-img" src="" alt="Foto diperbesar" />
+      <div class="polaroid-caption" id="lightbox-caption"></div>
+      <div id="lightbox-note" style="text-align: center; font-size: 0.86rem; color: var(--ink-soft); margin-top: 4px;"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script>
+    /* =======================================================================
+       PUSAT KUSTOMISASI PEMBELI (EDIT BAGIAN INI SAJA!)
+       ======================================================================= */
+    const CONFIG = {
+      childName: "nama anak yang ulang tahun",
+      nickname: "Sayang",
+      age: 11,
+      dateLabel: "17 Desember 2026",
+      fromText: "Keluarga Tersayang",
+      musicTitle: "Lullaby Starlight (Music Box)",
+      defaultVibe: "strawberry", // "strawberry" | "lavender" | "peach"
+
+      heroSubtitle:
+        "Selamat ulang tahun ya! Semoga hari-harimu selalu penuh pita cantik, tawa yang bikin rumah hangat, bintang keberuntungan, dan mimpi-mimpi manis yang pelan-pelan jadi nyata.",
+      heroPolaroidCaption: "Sweetest Star Ever! 🎀",
+
+      // Daftar Charm untuk Gelang Harapan Interaktif
+      charms: [
+        { id: "bow", icon: "🎀", name: "Pita Manis", meaning: "Penuh kasih sayang & anggun" },
+        { id: "star", icon: "⭐", name: "Bintang Terang", meaning: "Bersinar & penuh prestasi" },
+        { id: "crown", icon: "👑", name: "Mahkota Ceria", meaning: "Percaya diri & jadi diri sendiri" },
+        { id: "heart", icon: "💖", name: "Hati Hangat", meaning: "Baik hati & disayang banyak orang" },
+        { id: "strawberry", icon: "🍓", name: "Stroberi Manis", meaning: "Hari-hari manis & penuh tawa" },
+        { id: "butterfly", icon: "🦋", name: "Kupu-Kupu", meaning: "Tumbuh indah & bebas berkarya" },
+        { id: "moon", icon: "🌙", name: "Bulan Sabit", meaning: "Mimpi indah & tidur nyenyak" },
+        { id: "camera", icon: "📷", name: "Momen Seru", meaning: "Banyak kenangan indah terekam" }
+      ],
+
+      // Kartu Stiker Mood / Vibe Hari Ini
+      moodCards: [
+        {
+          id: "sparkle",
+          emoji: "✨",
+          badge: "100% Glow",
+          title: "Sparkle & Slay",
+          affirmation: "Hari ini aura kamu bersinar banget! Terus melangkah dengan senyum paling manis ya."
+        },
+        {
+          id: "cozy",
+          emoji: "🧸",
+          badge: "Warm Hug",
+          title: "Cozy & Sweet",
+          affirmation: "Peluk hangat buat kamu! Semoga hari ini terasa nyaman, damai, dan penuh kejutan manis."
+        },
+        {
+          id: "dreamer",
+          emoji: "🌈",
+          badge: "Big Dreams",
+          title: "Dream Chaser",
+          affirmation: "Semua cita-cita dan ide kreatifmu berharga. Jangan pernah ragu buat mencoba hal baru!"
+        },
+        {
+          id: "giggles",
+          emoji: "🍭",
+          badge: "Happy Mode",
+          title: "Giggles Overload",
+          affirmation: "Waktunya ketawa lepas, main seru, dan menikmati setiap detik hari ulang tahunmu!"
+        }
+      ],
+
+      // Galeri Foto Scrapbook (menggunakan SVG data-URI cantik agar tidak broken saat preview)
+      photos: [
+        {
+          title: "Momen Paling Bersinar",
+          caption: "Senyumnya bikin hari auto cerah ✨",
+          note: "Kenangan manis yang pantas disimpan.",
+          tag: "#BirthdayStar",
+          gradient: ["#FFD6E5", "#F3E8FF"],
+          accent: "#FF5C8D",
+          badgeEmoji: "🎀"
+        },
+        {
+          title: "Kue & Lilin Harapan",
+          caption: "Make a wish sebelum tiup lilin! 🎂",
+          note: "Semoga setiap lilin membawa satu kebaikan baru.",
+          tag: "#SweetWish",
+          gradient: ["#FFF0D6", "#FFE4EC"],
+          accent: "#FF7A59",
+          badgeEmoji: "🍓"
+        },
+        {
+          title: "Gaya Coquette & Ceria",
+          caption: "Pita, bintang, dan good vibes only 🌸",
+          note: "Tetap jadi pribadi yang ceria dan penuh warna.",
+          tag: "#CoquetteVibe",
+          gradient: ["#EDE9FE", "#FCE7F3"],
+          accent: "#8B5CF6",
+          badgeEmoji: "🦋"
+        },
+        {
+          title: "Kenangan Seru Bareng",
+          caption: "Simpan tawa ini selamanya 💖",
+          note: "Banyak cerita seru yang menanti di tahun ini.",
+          tag: "#BestMemories",
+          gradient: ["#FFE8D6", "#FEF3C7"],
+          accent: "#E55937",
+          badgeEmoji: "⭐"
+        }
+      ],
+
+      // Isi Surat Rahasia
+      letter: `Halo Sayangku,
+
+Selamat ulang tahun ya! Rasanya baru kemarin melihatmu tumbuh dari hari ke hari, dan sekarang kamu sudah bertambah usia dengan senyum serta semangat yang makin luar biasa.
+
+Terima kasih sudah selalu membawa keceriaan, kehangatan, dan cerita-cerita manis ke sekitar kita. Kamu punya hati yang baik, rasa ingin tahu yang besar, dan pesona yang unik—tidak perlu menjadi orang lain untuk jadi istimewa, karena menjadi dirimu sendiri saja sudah sangat membanggakan.
+
+Di tahun yang baru ini, semoga kamu selalu diberikan kesehatan, hati yang tenang, teman-teman yang saling menyayangi, serta keberanian untuk meraih mimpi-mimpi besarmu. Apa pun yang kamu usahakan, kami akan selalu ada di belakangmu untuk menyemangati.
+
+Selamat merayakan hari spesialmu, ya!
+
+Dengan penuh cinta dan doa,
+{dari} 💖`,
+
+      // Ucapan Bawaan di Wish Jar / Sticky Notes
+      wishes: [
+        {
+          author: "Bunda & Ayah",
+          text: "Barakallah fii umrik sayang! Semoga makin pintar, sholehah, sehat selalu, dan selalu dalam lindungan-Nya.",
+          time: "Hari ini"
+        },
+        {
+          author: "Sahabat Baik",
+          text: "Happy birthday! Semoga tahun ini makin banyak main seru, jajan enak, dan nilai-nilai makin mantap!",
+          time: "Hari ini"
+        },
+        {
+          author: "Tim Semangat ✨",
+          text: "Keep shining bright like a star! Jangan lupa bikin wish terbaikmu di gelang harapan ya!",
+          time: "Hari ini"
+        }
+      ]
+    };
+
+    /* =======================================================================
+       1. HELPER: SVG SCRAPBOOK PHOTO GENERATOR (NO BROKEN IMAGES IN PREVIEW)
+       ======================================================================= */
+    function createScrapbookSvgDataUri(photo, index) {
+      const [c1, c2] = photo.gradient;
+      const accent = photo.accent;
+      const emoji = photo.badgeEmoji || "🎀";
+      const safeTitle = String(photo.title || "Foto Kenangan").replace(/[<>&"]/g, "");
+      const safeSub = String(CONFIG.childName).replace(/[<>&"]/g, "");
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+          <defs>
+            <linearGradient id="g${index}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="450" fill="url(#g${index})"/>
+          <circle cx="95" cy="85" r="46" fill="#FFFFFF" fill-opacity="0.55"/>
+          <circle cx="515" cy="365" r="64" fill="#FFFFFF" fill-opacity="0.5"/>
+          <rect x="60" y="55" width="480" height="340" rx="28" fill="#FFFFFF" fill-opacity="0.72" stroke="${accent}" stroke-width="4" stroke-dasharray="10 8"/>
+          <text x="300" y="165" font-size="68" text-anchor="middle" dominant-baseline="middle">${emoji}</text>
+          <text x="300" y="242" font-family="Fredoka, Arial, sans-serif" font-size="28" font-weight="700" fill="#3E1C33" text-anchor="middle">${safeTitle}</text>
+          <text x="300" y="284" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#7A4B6A" text-anchor="middle">${safeSub}</text>
+          <text x="300" y="336" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" fill="#7A4B6A" text-anchor="middle">Slot Foto #${index + 1} • Klik untuk pratinjau</text>
+        </svg>
+      `.trim();
+
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    /* =======================================================================
+       2. APPLY CONFIG & VIBE SWITCHER
+       ======================================================================= */
+    function setVibe(vibeName) {
+      const valid = ["strawberry", "lavender", "peach"];
+      const chosen = valid.includes(vibeName) ? vibeName : "strawberry";
+      document.body.setAttribute("data-vibe", chosen);
+
+      document.querySelectorAll("[data-vibe-choice]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.vibeChoice === chosen);
+      });
+
+      try {
+        localStorage.setItem("starlight_charm_vibe", chosen);
+      } catch (e) {}
+    }
+
+    function applyConfigToDOM() {
+      document.title = `Starlight Charm Journal — Happy Birthday, ${CONFIG.childName} ✨`;
+
+      document.getElementById("hero-edition-badge").textContent = `🎀 Edisi Ulang Tahun ke-${CONFIG.age}`;
+      document.getElementById("hero-name").textContent = CONFIG.childName;
+      document.getElementById("hero-sub").textContent = CONFIG.heroSubtitle;
+      document.getElementById("hero-date-chip").textContent = `📅 ${CONFIG.dateLabel}`;
+      document.getElementById("hero-from-chip").textContent = `💌 Dari: ${CONFIG.fromText}`;
+      document.getElementById("hero-sticker-age").textContent = `★ UMUR ${CONFIG.age}!`;
+      document.getElementById("hero-polaroid-caption").textContent = CONFIG.heroPolaroidCaption;
+
+      const heroImg = document.getElementById("hero-main-img");
+      heroImg.src = CONFIG.photos[0]?.src?.trim() || createScrapbookSvgDataUri(CONFIG.photos[0] || {
+        title: CONFIG.childName,
+        badgeEmoji: "🎀",
+        gradient: ["#FFD6E5", "#F3E8FF"],
+        accent: "#FF5C8D"
+      }, 99);
+
+      document.getElementById("bracelet-child-name").textContent = CONFIG.childName;
+      document.getElementById("envelope-child-name").textContent = CONFIG.childName;
+      document.getElementById("letter-sheet").textContent = CONFIG.letter.replace("{dari}", () => CONFIG.fromText);
+
+      document.getElementById("site-footer").innerHTML = `
+        <p style="font-family: 'Fredoka', sans-serif; font-weight: 600; color: var(--ink);">
+          🎀 Starlight Charm Journal — Dibuat penuh cinta untuk ${escapeHtml(CONFIG.childName)}
+        </p>
+        <p style="margin-top: 4px;">
+          Template HTML Standalone • Siap Kustomisasi &amp; Jual Ulang
+        </p>
+      `;
+    }
+
+    /* =======================================================================
+       3. CHARM BRACELET STUDIO (INTERACTIVE BRACELET BUILDER)
+       ======================================================================= */
+    const MAX_CHARMS = 8;
+    let equippedCharms = [];
+
+    function renderCharmPicker() {
+      const picker = document.getElementById("charm-picker-grid");
+      picker.innerHTML = CONFIG.charms
+        .map(
+          (charm) => `
+          <button type="button" class="charm-option" data-charm-id="${escapeHtml(charm.id)}">
+            <span class="c-icon">${charm.icon}</span>
+            <span class="c-name">${escapeHtml(charm.name)}</span>
+            <span class="c-meaning">${escapeHtml(charm.meaning)}</span>
+          </button>
+        `
+        )
+        .join("");
+
+      picker.querySelectorAll(".charm-option").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = CONFIG.charms.find((c) => c.id === btn.dataset.charmId);
+          if (!found) return;
+          if (equippedCharms.length >= MAX_CHARMS) {
+            showLockedMessage(
+              `Gelang sudah penuh dengan ${MAX_CHARMS} charm! Klik salah satu charm di gelang untuk menggantinya atau klik Kosongkan Gelang.`
+            );
+            return;
+          }
+          equippedCharms.push({
+            ...found,
+            instanceId: `${found.id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
+          });
+          renderBracelet();
+        });
+      });
+    }
+
+    function renderBracelet() {
+      const slot = document.getElementById("bracelet-charms-slot");
+      const countEl = document.getElementById("charm-count-text");
+      const previewEl = document.getElementById("charm-meanings-preview");
+
+      countEl.textContent = `${equippedCharms.length} / ${MAX_CHARMS}`;
+
+      if (equippedCharms.length === 0) {
+        slot.innerHTML = `<span class="empty-cord-msg">Tap charm di bawah untuk memasangnya ke gelang ✨</span>`;
+        previewEl.textContent = "Belum ada charm terpasang — yuk pilih satu!";
+        return;
+      }
+
+      previewEl.textContent = equippedCharms.map((c) => `${c.icon} ${c.name}`).join(" • ");
+
+      slot.innerHTML = equippedCharms
+        .map(
+          (item, idx) => `
+          <div class="charm-bead charm-pop" title="${escapeHtml(item.name)}: ${escapeHtml(item.meaning)}" data-remove-idx="${idx}">
+            <span class="emoji">${item.icon}</span>
+            <span class="remove-x" aria-label="Lepas charm">×</span>
+          </div>
+        `
+        )
+        .join("");
+
+      slot.querySelectorAll(".charm-bead").forEach((bead) => {
+        bead.addEventListener("click", () => {
+          const idx = Number(bead.dataset.removeIdx);
+          equippedCharms.splice(idx, 1);
+          renderBracelet();
+        });
+      });
+    }
+
+    function showLockedMessage(htmlText) {
+      const banner = document.getElementById("locked-bracelet-banner");
+      banner.innerHTML = htmlText;
+      banner.classList.add("show");
+    }
+
+    function initBraceletControls() {
+      document.getElementById("btn-lock-bracelet").addEventListener("click", () => {
+        if (equippedCharms.length === 0) {
+          showLockedMessage(
+            "Pilih minimal 1 charm dulu ya sebelum mengunci <strong>Gelang Harapan Tahun Ini</strong>! 🎀"
+          );
+          return;
+        }
+        const names = equippedCharms.map((c) => `${c.icon} <strong>${escapeHtml(c.name)}</strong>`).join(", ");
+        const meanings = equippedCharms.map((c) => c.meaning.toLowerCase()).join(", ");
+        showLockedMessage(`
+          <div style="font-family: 'Fredoka', sans-serif; font-size: 1.05rem; margin-bottom: 4px;">
+            ✨ Gelang Harapan Tahun Ini Terkunci!
+          </div>
+          <div>
+            Gelang spesial milik <strong>${escapeHtml(CONFIG.childName)}</strong> berisi ${names}.
+            Semoga tahun ini penuh dengan ${escapeHtml(meanings)}! 💖
+          </div>
+        `);
+        burstConfetti(75);
+      });
+
+      document.getElementById("btn-random-bracelet").addEventListener("click", () => {
+        const pool = [...CONFIG.charms];
+        const pickCount = Math.min(4 + Math.floor(Math.random() * 3), pool.length);
+        const chosen = [];
+        while (chosen.length < pickCount && pool.length > 0) {
+          const randIdx = Math.floor(Math.random() * pool.length);
+          const item = pool.splice(randIdx, 1)[0];
+          chosen.push({
+            ...item,
+            instanceId: `${item.id}-${Date.now()}-${randIdx}`
+          });
+        }
+        equippedCharms = chosen;
+        document.getElementById("locked-bracelet-banner").classList.remove("show");
+        renderBracelet();
+      });
+
+      document.getElementById("btn-clear-bracelet").addEventListener("click", () => {
+        equippedCharms = [];
+        document.getElementById("locked-bracelet-banner").classList.remove("show");
+        renderBracelet();
+      });
+    }
+
+    /* =======================================================================
+       4. MOOD & ENERGY STICKERS ("VIBE HARI INI")
+       ======================================================================= */
+    function renderMoodStickers() {
+      const grid = document.getElementById("mood-grid");
+      const spotlight = document.getElementById("mood-spotlight");
+
+      grid.innerHTML = CONFIG.moodCards
+        .map(
+          (m) => `
+          <button type="button" class="mood-sticker-card" data-mood-id="${escapeHtml(m.id)}">
+            <div class="mood-top">
+              <span>${m.emoji}</span>
+              <span class="mood-badge">${escapeHtml(m.badge)}</span>
+            </div>
+            <div class="mood-title">${escapeHtml(m.title)}</div>
+            <div class="mood-aff">${escapeHtml(m.affirmation)}</div>
+          </button>
+        `
+        )
+        .join("");
+
+      grid.querySelectorAll(".mood-sticker-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const found = CONFIG.moodCards.find((m) => m.id === card.dataset.moodId);
+          if (!found) return;
+          grid.querySelectorAll(".mood-sticker-card").forEach((c) => c.classList.remove("selected"));
+          card.classList.add("selected");
+          spotlight.innerHTML = `
+            ${found.emoji} <strong>Vibe "${escapeHtml(found.title)}" aktif!</strong>
+            <span style="display: block; margin-top: 4px; color: var(--ink-soft);">
+              ${escapeHtml(found.affirmation)}
+            </span>
+          `;
+          burstConfetti(30);
+        });
+      });
+    }
+
+    /* =======================================================================
+       5. SCRAPBOOK PHOTO WALL & LIGHTBOX
+       ======================================================================= */
+    function renderScrapbookGallery() {
+      const grid = document.getElementById("scrap-gallery-grid");
+      grid.innerHTML = CONFIG.photos
+        .map((photo, idx) => {
+          const imgSrc = photo.src && photo.src.trim() !== ""
+            ? photo.src
+            : createScrapbookSvgDataUri(photo, idx);
+          return `
+            <article class="scrap-photo-item" data-photo-idx="${idx}">
+              <div class="washi-tape ${idx % 2 === 0 ? "top-left" : "top-right"}"></div>
+              <img src="${imgSrc}" alt="${escapeHtml(photo.title)}" loading="lazy" />
+              <div class="scrap-caption">${escapeHtml(photo.caption)}</div>
+              <div class="scrap-tag">${escapeHtml(photo.tag || "#Scrapbook")}</div>
+            </article>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll(".scrap-photo-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          const idx = Number(item.dataset.photoIdx);
+          openLightbox(idx);
+        });
+      });
+    }
+
+    function openLightbox(idx) {
+      const photo = CONFIG.photos[idx];
+      if (!photo) return;
+      const backdrop = document.getElementById("lightbox-backdrop");
+      const imgEl = document.getElementById("lightbox-img");
+      imgEl.src = photo.src && photo.src.trim() !== ""
+        ? photo.src
+        : createScrapbookSvgDataUri(photo, idx);
+      imgEl.alt = photo.title;
+      document.getElementById("lightbox-caption").textContent = photo.caption;
+      document.getElementById("lightbox-note").textContent = photo.note || photo.title;
+      backdrop.classList.add("open");
+    }
+
+    function initLightbox() {
+      const backdrop = document.getElementById("lightbox-backdrop");
+      const closeBtn = document.getElementById("lightbox-close");
+      closeBtn.addEventListener("click", () => backdrop.classList.remove("open"));
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") backdrop.classList.remove("open");
+      });
+    }
+
+    /* =======================================================================
+       6. SECRET ENVELOPE LETTER
+       ======================================================================= */
+    function initEnvelope() {
+      const trigger = document.getElementById("envelope-trigger");
+      const sheet = document.getElementById("letter-sheet");
+      const ctaTitle = document.getElementById("envelope-cta-title");
+
+      const toggleLetter = () => {
+        const isOpen = sheet.classList.toggle("open");
+        ctaTitle.textContent = isOpen
+          ? "Surat Terbuka — Klik Lagi untuk Melipat"
+          : "Klik untuk Membuka Surat Spesial";
+        if (isOpen) burstConfetti(45);
+      };
+
+      trigger.addEventListener("click", toggleLetter);
+      trigger.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleLetter();
+        }
+      });
+    }
+
+    /* =======================================================================
+       7. WISH JAR / STICKY NOTES (LOCALSTORAGE + DEFAULT CONFIG)
+       ======================================================================= */
+    const WISH_STORAGE_KEY = "starlight_charm_wishes_v1";
+
+    function loadWishes() {
+      try {
+        const raw = localStorage.getItem(WISH_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return [...CONFIG.wishes];
+    }
+
+    function saveWishes(list) {
+      try {
+        localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function renderWishes() {
+      const list = loadWishes();
+      const wall = document.getElementById("notes-wall");
+      document.getElementById("wish-count").textContent = String(list.length);
+
+      wall.innerHTML = list
+        .map(
+          (item) => `
+          <div class="sticky-wish">
+            <span class="author">🎀 ${escapeHtml(item.author)}</span>
+            <p>${escapeHtml(item.text)}</p>
+            <span class="time-tag">✨ ${escapeHtml(item.time || "Harapan manis")}</span>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function initWishJar() {
+      const form = document.getElementById("wish-form");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const authorInput = document.getElementById("wish-author");
+        const textInput = document.getElementById("wish-text");
+        const author = authorInput.value.trim();
+        const text = textInput.value.trim();
+        if (!author || !text) return;
+
+        const current = loadWishes();
+        current.unshift({
+          author,
+          text,
+          time: "Baru saja ditempel"
+        });
+        saveWishes(current);
+        renderWishes();
+
+        authorInput.value = "";
+        textInput.value = "";
+        burstConfetti(40);
+      });
+
+      document.getElementById("btn-reset-wishes").addEventListener("click", () => {
+        saveWishes([...CONFIG.wishes]);
+        renderWishes();
+      });
+    }
+
+    /* =======================================================================
+       8. CONFETTI BURST (STARS, RIBBONS & HEARTS ON CANVAS)
+       ======================================================================= */
+    const confettiCanvas = document.getElementById("confetti-canvas");
+    const cCtx = confettiCanvas.getContext("2d");
+    let confettiParticles = [];
+    let confettiRaf = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function burstConfetti(count = 70) {
+      const palette = ["#FF5C8D", "#9D6BFF", "#F5B700", "#FF9ebb", "#72EFDD", "#FF7A59"];
+      const shapes = ["star", "ribbon", "heart"];
+      const originX = window.innerWidth * (0.25 + Math.random() * 0.5);
+      const originY = window.innerHeight * 0.25;
+
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: originX,
+          y: originY,
+          vx: (Math.random() - 0.5) * 11,
+          vy: -4 - Math.random() * 7,
+          gravity: 0.22 + Math.random() * 0.1,
+          size: 7 + Math.random() * 7,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.22,
+          color: palette[i % palette.length],
+          shape: shapes[i % shapes.length],
+          alpha: 1
+        });
+      }
+
+      if (!confettiRaf) {
+        animateConfetti();
+      }
+    }
+
+    function drawStar(ctx, r) {
+      ctx.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const a1 = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+        const a2 = a1 + Math.PI / 5;
+        ctx.lineTo(Math.cos(a1) * r, Math.sin(a1) * r);
+        ctx.lineTo(Math.cos(a2) * (r * 0.45), Math.sin(a2) * (r * 0.45));
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawHeart(ctx, r) {
+      ctx.beginPath();
+      ctx.moveTo(0, r * 0.35);
+      ctx.bezierCurveTo(r * 0.8, -r * 0.55, r * 1.4, r * 0.55, 0, r * 1.25);
+      ctx.bezierCurveTo(-r * 1.4, r * 0.55, -r * 0.8, -r * 0.55, 0, r * 0.35);
+      ctx.fill();
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      confettiParticles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.rot += p.vRot;
+        if (p.y > confettiCanvas.height * 0.85) {
+          p.alpha -= 0.03;
+        }
+
+        if (p.alpha > 0) {
+          cCtx.save();
+          cCtx.globalAlpha = Math.max(0, p.alpha);
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate(p.rot);
+          cCtx.fillStyle = p.color;
+
+          if (p.shape === "star") {
+            drawStar(cCtx, p.size * 0.85);
+          } else if (p.shape === "heart") {
+            drawHeart(cCtx, p.size * 0.72);
+          } else {
+            cCtx.fillRect(-p.size * 0.6, -p.size * 0.25, p.size * 1.2, p.size * 0.5);
+          }
+          cCtx.restore();
+        }
+      });
+
+      confettiParticles = confettiParticles.filter(
+        (p) => p.alpha > 0 && p.y < confettiCanvas.height + 40
+      );
+
+      if (confettiParticles.length > 0) {
+        confettiRaf = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiRaf = null;
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    /* =======================================================================
+       9. BUILT-IN MUSIC BOX SYNTHESIZER (WEB AUDIO API — NO EXTERNAL AUDIO)
+       ======================================================================= */
+    let audioCtx = null;
+    let isPlayingMusic = false;
+    let noteSchedulerTimer = null;
+
+    // Sweet music-box style Happy Birthday notes (Hz, beat duration)
+    const MUSIC_BOX_NOTES = [
+      [392.0, 0.32], [392.0, 0.32], [440.0, 0.64], [392.0, 0.64], [523.25, 0.64], [493.88, 1.1],
+      [392.0, 0.32], [392.0, 0.32], [440.0, 0.64], [392.0, 0.64], [587.33, 0.64], [523.25, 1.1],
+      [392.0, 0.32], [392.0, 0.32], [783.99, 0.64], [659.25, 0.64], [523.25, 0.64], [493.88, 0.64], [440.0, 1.0],
+      [698.46, 0.32], [698.46, 0.32], [659.25, 0.64], [523.25, 0.64], [587.33, 0.64], [523.25, 1.25]
+    ];
+
+    function playMusicSequence() {
+      if (!isPlayingMusic) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+
+      let cursor = audioCtx.currentTime + 0.05;
+      MUSIC_BOX_NOTES.forEach(([freq, dur]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, cursor);
+
+        gain.gain.setValueAtTime(0.0001, cursor);
+        gain.gain.exponentialRampToValueAtTime(0.11, cursor + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, cursor + dur - 0.02);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(cursor);
+        osc.stop(cursor + dur);
+
+        cursor += dur;
+      });
+
+      const totalMs = MUSIC_BOX_NOTES.reduce((acc, item) => acc + item[1] * 1000, 0) + 700;
+      noteSchedulerTimer = setTimeout(playMusicSequence, totalMs);
+    }
+
+    function initMusicToggle() {
+      const pill = document.getElementById("music-toggle");
+      const icon = document.getElementById("music-icon");
+      const label = document.getElementById("music-label");
+
+      pill.addEventListener("click", () => {
+        isPlayingMusic = !isPlayingMusic;
+        pill.classList.toggle("playing", isPlayingMusic);
+        if (isPlayingMusic) {
+          icon.textContent = "❚❚";
+          label.textContent = "Jeda";
+          playMusicSequence();
+        } else {
+          icon.textContent = "▶";
+          label.textContent = "Lagu";
+          clearTimeout(noteSchedulerTimer);
+        }
+      });
+    }
+
+    /* =======================================================================
+       10. BOOTSTRAP
+       ======================================================================= */
+    window.addEventListener("resize", resizeConfettiCanvas);
+
+    document.addEventListener("DOMContentLoaded", () => {
+      resizeConfettiCanvas();
+      applyConfigToDOM();
+
+      // Vibe buttons
+      document.querySelectorAll("[data-vibe-choice]").forEach((btn) => {
+        btn.addEventListener("click", () => setVibe(btn.dataset.vibeChoice));
+      });
+
+      try {
+        const savedVibe = localStorage.getItem("starlight_charm_vibe");
+        setVibe(savedVibe || CONFIG.defaultVibe || "strawberry");
+      } catch (e) {
+        setVibe(CONFIG.defaultVibe || "strawberry");
+      }
+
+      // Hero polaroid shortcut to scrapbook
+      document.getElementById("hero-polaroid-trigger").addEventListener("click", () => {
+        document.getElementById("scrapbook").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Confetti button
+      document.getElementById("confetti-btn").addEventListener("click", () => burstConfetti(75));
+
+      renderCharmPicker();
+      renderBracelet();
+      initBraceletControls();
+      renderMoodStickers();
+      renderScrapbookGallery();
+      initLightbox();
+      initEnvelope();
+      renderWishes();
+      initWishJar();
+      initMusicToggle();
+    });
+  </script>
+</body>
+</html>
