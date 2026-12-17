@@ -610,7 +610,7 @@
 
       // Surat Spesial (Array paragraf)
       pesanUtama: [
-        "Selamat ulang tahun yang ke-10 ya, bintang kebanggaan kami! Tidak terasa kamu sudah tumbuh semakin besar, cerdas, dan penuh semangat.",
+        "Selamat ulang tahun yang ke-{umur} ya, bintang kebanggaan kami! Tidak terasa kamu sudah tumbuh semakin besar, cerdas, dan penuh semangat.",
         "Terima kasih sudah selalu membawa tawa, warna, dan energi positif ke dalam rumah setiap hari. Kami selalu bangga dengan setiap usaha dan langkah kecil yang kamu ambil.",
         "Di tahun yang baru ini, semoga kamu selalu sehat, panjang umur, dikelilingi teman-teman yang baik, dan berani mengejar semua mimpi besarmu. Stay awesome!"
       ]
@@ -634,7 +634,7 @@
       document.getElementById('letterTo').textContent = CONFIG.namaLengkap;
       document.getElementById('letterFrom').textContent = CONFIG.dari;
       document.getElementById('letterSign').textContent = `— ${CONFIG.dari}`;
-      document.getElementById('letterBody').innerHTML = CONFIG.pesanUtama.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('letterBody').innerHTML = CONFIG.pesanUtama.map(p => `<p>${p.replace(/\{umur\}/g, CONFIG.umur)}</p>`).join('');
       document.getElementById('footerText').textContent = `★ BIRTHDAY WRAPPED — ${CONFIG.namaLengkap.toUpperCase()} ★`;
 
       // Marquee Ticker
@@ -996,4 +996,3 @@
   </script>
 </body>
 </html>
-```
