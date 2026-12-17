@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIRTHDAY WRAPPED — Nama Anak yang Ulang Tahun</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Google Fonts: Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            paper: '#FFFDF7',
+            ink: '#111111',
+            electric: '#FFD60A',
+            coral: '#FF4D6D',
+            mint: '#06D6A0',
+            cobalt: '#3A86FF',
+            violetPop: '#8338EC',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-paper: #FFFDF7;
+      --ink: #111111;
+      --yellow: #FFD60A;
+      --pink: #FF4D6D;
+      --mint: #06D6A0;
+      --blue: #3A86FF;
+      --border-w: 3px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      background-image:
+        radial-gradient(var(--ink) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: -1px -1px;
+      overflow-x: hidden;
+    }
+
+    /* Neo-Brutalist Utility Classes */
+    .neo-box {
+      border: 3px solid #111111;
+      box-shadow: 6px 6px 0px #111111;
+    }
+
+    .neo-box-sm {
+      border: 3px solid #111111;
+      box-shadow: 4px 4px 0px #111111;
+    }
+
+    .neo-box-lg {
+      border: 4px solid #111111;
+      box-shadow: 8px 8px 0px #111111;
+    }
+
+    .neo-btn {
+      border: 3px solid #111111;
+      box-shadow: 5px 5px 0px #111111;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .neo-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0px #111111;
+    }
+
+    .neo-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0px #111111;
+    }
+
+    /* Marquee Ticker */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 22s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Ticket Receipt Perforation */
+    .ticket-zig {
+      background-image: radial-gradient(circle at 12px 0, transparent 10px, #FFFDF7 11px);
+      background-size: 24px 12px;
+      background-repeat: repeat-x;
+    }
+
+    /* Scratch Card Canvas */
+    .scratch-canvas {
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* Arcade Falling Item */
+    .falling-item {
+      position: absolute;
+      user-select: none;
+      cursor: pointer;
+      animation: fall linear forwards;
+      transition: transform 0.08s ease;
+    }
+
+    .falling-item:active {
+      transform: scale(1.4);
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-60px) rotate(0deg); }
+      to { transform: translateY(380px) rotate(320deg); }
+    }
+
+    /* Subtle Pop Animation for Story Slide */
+    .pop-in {
+      animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 12px; }
+    ::-webkit-scrollbar-track { background: #FFFDF7; border-left: 3px solid #111; }
+    ::-webkit-scrollbar-thumb { background: #FFD60A; border: 3px solid #111; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-electric selection:text-ink">
+
+  <!-- =========================================================================
+       1. TOP MARQUEE TICKER BANNER
+       ========================================================================= -->
+  <div class="sticky top-0 z-50 bg-ink text-electric border-b-[3px] border-ink overflow-hidden py-2">
+    <div id="marqueeTrack" class="marquee-track font-mono font-extrabold text-xs sm:text-sm tracking-widest uppercase">
+      <!-- Diisi otomatis oleh JavaScript -->
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. NAVBAR
+       ========================================================================= -->
+  <header class="sticky top-[38px] z-40 px-3 sm:px-6 pt-3">
+    <div class="max-w-6xl mx-auto bg-paper neo-box-sm px-4 py-2.5 flex items-center justify-between gap-2">
+      <a href="#hero" class="flex items-center gap-2 font-mono font-extrabold text-sm sm:text-base tracking-tight">
+        <span class="bg-electric px-2 py-0.5 border-2 border-ink">★</span>
+        <span id="navBrand">WRAPPED.26</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-2 font-mono text-xs font-bold uppercase">
+        <a href="#wrapped" class="px-2.5 py-1 hover:bg-electric border-2 border-transparent hover:border-ink transition">Wrapped</a>
+        <a href="#photobooth" class="px-2.5 py-1 hover:bg-coral hover:text-white border-2 border-transparent hover:border-ink transition">Photobooth</a>
+        <a href="#scratch" class="px-2.5 py-1 hover:bg-mint border-2 border-transparent hover:border-ink transition">Kupon</a>
+        <a href="#arcade" class="px-2.5 py-1 hover:bg-cobalt hover:text-white border-2 border-transparent hover:border-ink transition">Arcade</a>
+        <a href="#surat" class="px-2.5 py-1 hover:bg-electric border-2 border-transparent hover:border-ink transition">Surat</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="fireConfetti()" class="neo-btn bg-electric px-2.5 sm:px-3 py-1.5 font-mono text-xs font-extrabold uppercase" title="Sebar Konfeti">
+          🎉 <span class="hidden sm:inline">Party</span>
+        </button>
+        <button id="musicBtn" onclick="toggleMusic()" class="neo-btn bg-mint px-3 py-1.5 font-mono text-xs font-extrabold uppercase flex items-center gap-1.5">
+          <span id="musicIcon">▶</span>
+          <span id="musicLabel">8-Bit</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pb-20 space-y-16 sm:space-y-24">
+
+    <!-- =========================================================================
+         3. HERO SPLIT-SCREEN NEO-BRUTALIST
+         ========================================================================= -->
+    <section id="hero" class="pt-10 sm:pt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <!-- Left Column -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="bg-cobalt text-white font-mono text-xs font-extrabold uppercase px-3 py-1 border-[3px] border-ink shadow-[3px_3px_0_#111]">
+            BIRTHDAY WRAPPED
+          </span>
+          <span id="heroYearBadge" class="bg-paper font-mono text-xs font-extrabold uppercase px-3 py-1 border-[3px] border-ink">
+            EDISI 2026
+          </span>
+        </div>
+
+        <div class="relative">
+          <h1 class="font-display font-bold uppercase leading-[0.95] tracking-tight text-4xl sm:text-6xl lg:text-7xl">
+            <span class="block">HAPPY</span>
+            <span class="block">BIRTHDAY,</span>
+            <span id="heroName" class="inline-block bg-electric px-3 py-1 mt-2 border-[3px] border-ink shadow-[6px_6px_0_#111] -rotate-1">
+              nama anak yang ulang tahun
+            </span>
+          </h1>
+          <div id="heroAgeBadge" class="absolute -top-6 right-0 sm:right-6 bg-coral text-white font-mono font-extrabold text-xl sm:text-2xl px-4 py-2 border-[3px] border-ink shadow-[5px_5px_0_#111] rotate-6">
+            LVL 10!
+          </div>
+        </div>
+
+        <p id="heroTagline" class="font-mono text-sm sm:text-base font-bold bg-paper inline-block px-4 py-2.5 border-[3px] border-ink shadow-[4px_4px_0_#111]">
+          CHAPTER BARU, ENERGI BARU, LEGENDA BARU!
+        </p>
+
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#wrapped" class="neo-btn bg-coral text-white font-display font-bold text-base sm:text-lg uppercase px-7 py-3.5 inline-flex items-center gap-2">
+            <span>MULAI WRAPPED</span>
+            <span>▶</span>
+          </a>
+          <button onclick="toggleMusic()" class="neo-btn bg-paper font-mono font-bold text-sm sm:text-base uppercase px-5 py-3.5 inline-flex items-center gap-2">
+            <span>♪</span>
+            <span id="heroMusicText">PUTAR 8-BIT</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Tilted Frame + Stickers -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative w-72 sm:w-80 md:w-96">
+          <div class="bg-paper p-3 pb-5 neo-box-lg rotate-2 hover:rotate-0 transition duration-300">
+            <div class="bg-cobalt border-[3px] border-ink aspect-[4/5] overflow-hidden relative">
+              <img id="heroPhoto" src="" alt="Foto Profil Ulang Tahun" class="w-full h-full object-cover" />
+            </div>
+            <div class="mt-3 flex items-center justify-between font-mono text-xs font-extrabold uppercase">
+              <span id="heroNicknameTag">★ Jagoan / Bintang</span>
+              <span class="bg-mint px-2 py-0.5 border-2 border-ink">MVP</span>
+            </div>
+          </div>
+
+          <!-- Floating Brutalist Stickers -->
+          <div class="absolute -top-5 -left-5 bg-mint font-mono font-extrabold text-xs uppercase px-3 py-1.5 border-[3px] border-ink shadow-[4px_4px_0_#111] -rotate-12">
+            ★ 100% KEREN
+          </div>
+          <div class="absolute -bottom-4 -right-4 bg-electric font-mono font-extrabold text-xs uppercase px-3 py-1.5 border-[3px] border-ink shadow-[4px_4px_0_#111] rotate-6">
+            NO. 1 LEGENDA
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. SECTION: YEAR IN REVIEW (WRAPPED) — STORY SLIDES + GRID
+         ========================================================================= -->
+    <section id="wrapped" class="space-y-8 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-[4px] border-ink pb-4">
+        <div>
+          <span class="bg-ink text-electric font-mono text-xs font-bold uppercase px-2.5 py-1">01 // YEAR IN REVIEW</span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase mt-2 tracking-tight">
+            Birthday Wrapped
+          </h2>
+        </div>
+        <p class="font-mono text-xs sm:text-sm font-bold max-w-xs">
+          Highlight seru perjalanan tahun ini ala Spotify Wrapped. Klik tombol next buat lihat semua!
+        </p>
+      </div>
+
+      <!-- Interactive Story Slide Spotlight -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div id="storyCard" class="lg:col-span-7 neo-box-lg p-7 sm:p-10 flex flex-col justify-between min-h-[280px] pop-in" style="background-color: #FFD60A;">
+          <div class="flex items-center justify-between font-mono text-xs font-extrabold uppercase">
+            <span id="storyCounter" class="bg-ink text-paper px-2.5 py-1">SLIDE 01 / 04</span>
+            <span id="storyLabel" class="bg-paper px-2.5 py-1 border-2 border-ink">LABEL</span>
+          </div>
+
+          <div class="my-6">
+            <div id="storyValue" class="font-display font-bold text-5xl sm:text-7xl leading-none tracking-tight">
+              365+
+            </div>
+            <p id="storySubtext" class="font-mono text-sm sm:text-base font-bold mt-3 max-w-md">
+              Subteks statistik seru.
+            </p>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-4 border-t-[3px] border-ink">
+            <div id="storyDots" class="flex gap-2"></div>
+            <div class="flex gap-2">
+              <button onclick="prevSlide()" class="neo-btn bg-paper px-4 py-2 font-mono text-xs font-extrabold uppercase">← Prev</button>
+              <button onclick="nextSlide()" class="neo-btn bg-ink text-electric px-4 py-2 font-mono text-xs font-extrabold uppercase">Next →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Grid of All 4 Stats -->
+        <div id="wrappedGrid" class="lg:col-span-5 grid grid-cols-2 gap-4">
+          <!-- Diisi otomatis dari CONFIG.statistikWrapped -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. SECTION: PHOTOBOOTH STRIP
+         ========================================================================= -->
+    <section id="photobooth" class="space-y-8 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-[4px] border-ink pb-4">
+        <div>
+          <span class="bg-coral text-white font-mono text-xs font-bold uppercase px-2.5 py-1 border-2 border-ink">02 // ARCADE SNAP</span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase mt-2 tracking-tight">
+            Photobooth Strip
+          </h2>
+        </div>
+        <p class="font-mono text-xs sm:text-sm font-bold max-w-xs">
+          Klik foto di strip untuk membuka mode layar penuh (lightbox).
+        </p>
+      </div>
+
+      <!-- Arcade Photobooth Strip Container -->
+      <div class="bg-ink p-4 sm:p-6 neo-box-lg">
+        <div class="flex items-center justify-between text-electric font-mono text-xs font-extrabold uppercase mb-4 px-1">
+          <span>★ ARCADE_SNAP.EXE</span>
+          <span id="boothMeta">FILM 2026 // 35MM</span>
+        </div>
+
+        <div id="photoboothGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Diisi otomatis dari CONFIG.fotoPhotobooth -->
+        </div>
+
+        <div class="flex items-center justify-between text-paper/80 font-mono text-[11px] uppercase mt-4 px-1">
+          <span>© BIRTHDAY WRAPPED PRESS</span>
+          <span>DO NOT FOLD • KEEP FOREVER</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. SECTION: GOSOK KUPON HADIAH (HTML5 CANVAS SCRATCH CARD)
+         ========================================================================= -->
+    <section id="scratch" class="space-y-8 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-[4px] border-ink pb-4">
+        <div>
+          <span class="bg-mint text-ink font-mono text-xs font-bold uppercase px-2.5 py-1 border-2 border-ink">03 // SECRET REWARDS</span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase mt-2 tracking-tight">
+            Gosok Kupon Hadiah
+          </h2>
+        </div>
+        <button onclick="resetAllScratchCards()" class="neo-btn bg-paper px-4 py-2 font-mono text-xs font-extrabold uppercase self-start sm:self-auto">
+          ↺ Reset Gosok
+        </button>
+      </div>
+
+      <p class="font-mono text-xs sm:text-sm font-bold bg-electric inline-block px-3 py-1.5 border-[3px] border-ink">
+        Tahan &amp; geser mouse / jari di atas kotak abu-abu untuk menggosok hadiah rahasia!
+      </p>
+
+      <div id="scratchGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Diisi otomatis dari CONFIG.kuponGosok -->
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         7. SECTION: MINI-GAME ARCADE — TANGKAP BINTANG (15 DETIK)
+         ========================================================================= -->
+    <section id="arcade" class="space-y-8 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-[4px] border-ink pb-4">
+        <div>
+          <span class="bg-cobalt text-white font-mono text-xs font-bold uppercase px-2.5 py-1 border-2 border-ink">04 // MINI-ARCADE</span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase mt-2 tracking-tight">
+            Tangkap Bintang!
+          </h2>
+        </div>
+        <p class="font-mono text-xs sm:text-sm font-bold max-w-xs">
+          Klik/tap semua bintang (★) &amp; kado (🎁) yang jatuh dalam 15 detik buat dapetin predikat spesial!
+        </p>
+      </div>
+
+      <div class="bg-paper neo-box-lg overflow-hidden">
+        <!-- HUD -->
+        <div class="bg-ink text-paper p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 font-mono text-xs sm:text-sm font-extrabold uppercase">
+          <div class="flex items-center gap-4">
+            <span>SKOR: <span id="gameScore" class="text-electric text-lg">0</span></span>
+            <span>WAKTU: <span id="gameTimer" class="text-mint text-lg">15</span>s</span>
+          </div>
+          <button id="gameStartBtn" onclick="startGame()" class="neo-btn bg-electric text-ink px-4 py-1.5 text-xs font-extrabold uppercase">
+            MULAI GAME ▶
+          </button>
+        </div>
+
+        <!-- Arena -->
+        <div id="gameArena" class="relative h-[340px] w-full bg-[#1a1a2e] overflow-hidden select-none">
+          <!-- Subtle Arcade Grid -->
+          <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(#3A86FF 1px, transparent 1px), linear-gradient(90deg, #3A86FF 1px, transparent 1px); background-size: 32px 32px;"></div>
+
+          <!-- Overlay Start / Result -->
+          <div id="gameOverlay" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-20 bg-ink/60 backdrop-blur-[2px]">
+            <div class="bg-paper neo-box p-6 max-w-sm w-full space-y-3">
+              <div id="gameOverlayBadge" class="inline-block bg-electric font-mono text-xs font-extrabold uppercase px-2.5 py-1 border-2 border-ink">
+                READY PLAYER 1
+              </div>
+              <h3 id="gameOverlayTitle" class="font-display font-bold text-2xl sm:text-3xl uppercase">
+                Siap Tangkap Bintang?
+              </h3>
+              <p id="gameOverlayDesc" class="font-mono text-xs font-bold text-ink/80">
+                ★ = +10 poin &nbsp;|&nbsp; 🎁 = +25 poin &nbsp;|&nbsp; 💣 = -10 poin
+              </p>
+              <button onclick="startGame()" class="neo-btn bg-coral text-white font-display font-bold uppercase px-6 py-2.5 text-sm mt-2">
+                MAIN SEKARANG ▶
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         8. SECTION: SURAT SPESIAL (GAYA TIKET / NOTA RETRO-MODERN)
+         ========================================================================= -->
+    <section id="surat" class="space-y-8 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-[4px] border-ink pb-4">
+        <div>
+          <span class="bg-electric text-ink font-mono text-xs font-bold uppercase px-2.5 py-1 border-2 border-ink">05 // OFFICIAL RECEIPT</span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase mt-2 tracking-tight">
+            Surat Spesial
+          </h2>
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto">
+        <div class="bg-paper neo-box-lg overflow-hidden">
+          <!-- Ticket Top Header -->
+          <div class="bg-ink text-paper p-5 sm:p-6 flex items-center justify-between font-mono">
+            <div>
+              <p class="text-[11px] text-electric font-bold uppercase tracking-widest">OFFICIAL BIRTHDAY NOTE</p>
+              <p id="ticketId" class="font-extrabold text-sm sm:text-base mt-0.5">#BDAY-2026-VIP</p>
+            </div>
+            <div class="bg-mint text-ink px-3 py-1 border-2 border-paper font-extrabold text-xs uppercase">
+              LUNAS KASIH SAYANG
+            </div>
+          </div>
+
+          <!-- Ticket Body -->
+          <div class="p-6 sm:p-10 space-y-5 font-mono text-sm leading-relaxed">
+            <div class="border-b-2 border-dashed border-ink pb-4 flex flex-wrap justify-between gap-2 text-xs uppercase font-bold">
+              <span>KEPADA: <span id="letterTo" class="bg-electric px-1.5 py-0.5 border border-ink">nama anak yang ulang tahun</span></span>
+              <span>DARI: <span id="letterFrom">Ayah & Bunda</span></span>
+            </div>
+
+            <div id="letterBody" class="font-display text-base sm:text-lg font-medium leading-relaxed space-y-4">
+              <!-- Diisi otomatis dari CONFIG.pesanUtama -->
+            </div>
+
+            <div class="pt-6 border-t-2 border-dashed border-ink flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p class="text-[11px] uppercase font-bold opacity-70">STEMPEL RESMI</p>
+                <p id="letterSign" class="font-display font-bold text-xl uppercase">— Ayah & Bunda</p>
+              </div>
+              <button onclick="fireConfetti()" class="neo-btn bg-electric px-5 py-2.5 font-mono text-xs font-extrabold uppercase">
+                🎉 KLIK BUAT KONFETI
+              </button>
+            </div>
+          </div>
+
+          <!-- Barcode Footer -->
+          <div class="bg-ink text-paper/90 px-6 py-4 flex items-center justify-between font-mono text-[11px] uppercase">
+            <span>|||| || ||| |||| | ||| ||</span>
+            <span>KEEP FOREVER ★</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink text-paper border-t-[4px] border-ink py-8 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs uppercase text-center sm:text-left">
+      <p id="footerText" class="font-bold text-electric">★ BIRTHDAY WRAPPED — NAMA ANAK YANG ULANG TAHUN ★</p>
+      <p class="opacity-80">Template Komersial Siap Jual • Single HTML File</p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/85 p-4" onclick="closeLightbox()">
+    <div class="bg-paper neo-box-lg max-w-lg w-full p-4 sm:p-5 pop-in" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between font-mono text-xs font-extrabold uppercase mb-3">
+        <span id="lbCounter" class="bg-electric px-2 py-0.5 border-2 border-ink">01 / 04</span>
+        <button onclick="closeLightbox()" class="neo-btn bg-coral text-white px-3 py-1">TUTUP ✕</button>
+      </div>
+      <div class="border-[3px] border-ink bg-ink aspect-[4/3] overflow-hidden">
+        <img id="lbImg" src="" alt="" class="w-full h-full object-contain" />
+      </div>
+      <p id="lbCaption" class="font-mono text-xs sm:text-sm font-bold mt-3 text-center uppercase"></p>
+      <div class="flex justify-between mt-4 pt-3 border-t-2 border-ink">
+        <button onclick="prevPhoto()" class="neo-btn bg-paper px-4 py-1.5 font-mono text-xs font-extrabold uppercase">← Prev</button>
+        <button onclick="nextPhoto()" class="neo-btn bg-electric px-4 py-1.5 font-mono text-xs font-extrabold uppercase">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PUSAT KUSTOMISASI TEMPLATE (EDIT DI SINI SAJA!)
+       ========================================================================= -->
+  <script>
+    const CONFIG = {
+      // Identitas Utama
+      namaLengkap: "nama anak yang ulang tahun",
+      namaPanggilan: "Jagoan / Bintang",
+      umur: 10,
+      tanggal: "2026",
+      tagline: "CHAPTER BARU, ENERGI BARU, LEGENDA BARU!",
+      dari: "Ayah & Bunda",
+
+      // Foto Profil Hero (Ganti dengan URL atau file lokal di folder yang sama)
+      fotoHero: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80",
+
+      // Statistik ala Spotify Wrapped (4 kartu)
+      statistikWrapped: [
+        {
+          label: "TOTAL HARI SERU",
+          angka: "365",
+          subteks: "Hari penuh tawa, belajar hal baru, dan petualangan seru tanpa henti.",
+          warna: "#FFD60A",
+          teksGelap: true
+        },
+        {
+          label: "LEVEL KEGAULAN",
+          angka: "999+",
+          subteks: "Resmi masuk kategori anak paling keren, percaya diri, dan super baik hati.",
+          warna: "#FF4D6D",
+          teksGelap: false
+        },
+        {
+          label: "ENERGI HARIAN",
+          angka: "100%",
+          subteks: "Mood booster nomor satu di rumah. Bikin suasana selalu rame dan ceria!",
+          warna: "#06D6A0",
+          teksGelap: true
+        },
+        {
+          label: "MISI TAHUN BARU",
+          angka: "∞",
+          subteks: "Makin pintar, sehat selalu, rajin ibadah, dan semua cita-cita tercapai!",
+          warna: "#3A86FF",
+          teksGelap: false
+        }
+      ],
+
+      // 3 Kupon Gosok Rahasia (Scratch Card)
+      kuponGosok: [
+        {
+          judul: "BEBAS PILIH MAKAN MALAM",
+          deskripsi: "Berlaku 1x pilih restoran atau menu favorit sepuasnya!",
+          kode: "KUPON-MAKAN-01",
+          warna: "#FFD60A"
+        },
+        {
+          judul: "HADIAH SPESIAL RAHASIA",
+          deskripsi: "Tukar kupon ini ke Ayah & Bunda untuk klaim kado utama!",
+          kode: "KUPON-KADO-02",
+          warna: "#FF4D6D",
+          teksPutih: true
+        },
+        {
+          judul: "EXTRA PLAYTIME +1 JAM",
+          deskripsi: "Bonus waktu main game / jalan-jalan ekstra di akhir pekan!",
+          kode: "KUPON-MAIN-03",
+          warna: "#06D6A0"
+        }
+      ],
+
+      // Foto Photobooth Strip (4-6 foto direkomendasikan)
+      fotoPhotobooth: [
+        {
+          url: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=700&q=80",
+          caption: "CONFETTI MODE ON 🎉"
+        },
+        {
+          url: "https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=700&q=80",
+          caption: "CAKE TIME ★"
+        },
+        {
+          url: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=700&q=80",
+          caption: "GOOD VIBES ONLY ✨"
+        },
+        {
+          url: "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=700&q=80",
+          caption: "LEVEL UP LEGEND 🚀"
+        }
+      ],
+
+      // Surat Spesial (Array paragraf)
+      pesanUtama: [
+        "Selamat ulang tahun yang ke-10 ya, bintang kebanggaan kami! Tidak terasa kamu sudah tumbuh semakin besar, cerdas, dan penuh semangat.",
+        "Terima kasih sudah selalu membawa tawa, warna, dan energi positif ke dalam rumah setiap hari. Kami selalu bangga dengan setiap usaha dan langkah kecil yang kamu ambil.",
+        "Di tahun yang baru ini, semoga kamu selalu sehat, panjang umur, dikelilingi teman-teman yang baik, dan berani mengejar semua mimpi besarmu. Stay awesome!"
+      ]
+    };
+
+    // =========================================================================
+    // 1. RENDER KONTEN DARI CONFIG
+    // =========================================================================
+    function initContent() {
+      document.title = `BIRTHDAY WRAPPED — ${CONFIG.namaLengkap}`;
+      document.getElementById('navBrand').textContent = `WRAPPED.${String(CONFIG.tanggal).slice(-2)}`;
+      document.getElementById('heroYearBadge').textContent = `EDISI ${CONFIG.tanggal}`;
+      document.getElementById('heroName').textContent = CONFIG.namaLengkap;
+      document.getElementById('heroAgeBadge').textContent = `LVL ${CONFIG.umur}!`;
+      document.getElementById('heroTagline').textContent = CONFIG.tagline;
+      document.getElementById('heroPhoto').src = CONFIG.fotoHero;
+      document.getElementById('heroNicknameTag').textContent = `★ ${CONFIG.namaPanggilan}`;
+      document.getElementById('boothMeta').textContent = `FILM ${CONFIG.tanggal} // 35MM`;
+
+      document.getElementById('ticketId').textContent = `#BDAY-${CONFIG.tanggal}-LVL${CONFIG.umur}`;
+      document.getElementById('letterTo').textContent = CONFIG.namaLengkap;
+      document.getElementById('letterFrom').textContent = CONFIG.dari;
+      document.getElementById('letterSign').textContent = `— ${CONFIG.dari}`;
+      document.getElementById('letterBody').innerHTML = CONFIG.pesanUtama.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('footerText').textContent = `★ BIRTHDAY WRAPPED — ${CONFIG.namaLengkap.toUpperCase()} ★`;
+
+      // Marquee Ticker
+      const marqueeText = `★ HAPPY BIRTHDAY ★ LEVEL ${CONFIG.umur} UP ★ ${CONFIG.namaLengkap.toUpperCase()} ★ EDISI ${CONFIG.tanggal} `;
+      document.getElementById('marqueeTrack').innerHTML = `<span>${marqueeText.repeat(6)}</span><span>${marqueeText.repeat(6)}</span>`;
+
+      renderWrappedGrid();
+      renderSlide(0);
+      renderPhotobooth();
+      renderScratchCards();
+    }
+
+    // =========================================================================
+    // 2. WRAPPED STORY SLIDES
+    // =========================================================================
+    let currentSlide = 0;
+
+    function renderWrappedGrid() {
+      const grid = document.getElementById('wrappedGrid');
+      grid.innerHTML = CONFIG.statistikWrapped.map((item, idx) => `
+        <button onclick="renderSlide(${idx})" class="text-left p-4 neo-box-sm hover:-translate-y-1 transition flex flex-col justify-between min-h-[128px] ${item.teksGelap ? 'text-ink' : 'text-paper'}" style="background-color:${item.warna}">
+          <span class="font-mono text-[10px] font-extrabold uppercase opacity-90">${item.label}</span>
+          <span class="font-display font-bold text-3xl sm:text-4xl leading-none">${item.angka}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderSlide(index) {
+      currentSlide = (index + CONFIG.statistikWrapped.length) % CONFIG.statistikWrapped.length;
+      const item = CONFIG.statistikWrapped[currentSlide];
+      const card = document.getElementById('storyCard');
+
+      card.classList.remove('pop-in');
+      void card.offsetWidth;
+      card.classList.add('pop-in');
+
+      card.style.backgroundColor = item.warna;
+      card.style.color = item.teksGelap ? '#111111' : '#FFFDF7';
+
+      document.getElementById('storyCounter').textContent = `SLIDE 0${currentSlide + 1} / 0${CONFIG.statistikWrapped.length}`;
+      document.getElementById('storyLabel').textContent = item.label;
+      document.getElementById('storyLabel').style.color = '#111111';
+      document.getElementById('storyValue').textContent = item.angka;
+      document.getElementById('storySubtext').textContent = item.subteks;
+
+      document.getElementById('storyDots').innerHTML = CONFIG.statistikWrapped.map((_, i) => `
+        <button onclick="renderSlide(${i})" class="h-3 border-2 border-ink transition-all ${i === currentSlide ? 'w-7 bg-ink' : 'w-3 bg-paper'}"></button>
+      `).join('');
+    }
+
+    function nextSlide() { renderSlide(currentSlide + 1); }
+    function prevSlide() { renderSlide(currentSlide - 1); }
+
+    // =========================================================================
+    // 3. PHOTOBOOTH STRIP & LIGHTBOX
+    // =========================================================================
+    let currentPhotoIdx = 0;
+
+    function renderPhotobooth() {
+      const grid = document.getElementById('photoboothGrid');
+      grid.innerHTML = CONFIG.fotoPhotobooth.map((f, i) => `
+        <div onclick="openLightbox(${i})" class="bg-paper p-2.5 border-[3px] border-paper cursor-pointer group hover:-translate-y-1 transition">
+          <div class="aspect-[4/5] bg-ink overflow-hidden border-2 border-ink">
+            <img src="${f.url}" alt="${f.caption}" loading="lazy"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                 onerror="this.src='https://placehold.co/600x750/FFD60A/111111?text=FOTO+${i+1}'" />
+          </div>
+          <p class="font-mono text-[11px] font-extrabold uppercase mt-2 text-center truncate">${f.caption}</p>
+        </div>
+      `).join('');
+    }
+
+    function openLightbox(idx) {
+      currentPhotoIdx = idx;
+      updateLightbox();
+      const m = document.getElementById('lightboxModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateLightbox() {
+      const f = CONFIG.fotoPhotobooth[currentPhotoIdx];
+      document.getElementById('lbImg').src = f.url;
+      document.getElementById('lbCaption').textContent = f.caption;
+      document.getElementById('lbCounter').textContent = `0${currentPhotoIdx + 1} / 0${CONFIG.fotoPhotobooth.length}`;
+    }
+
+    function closeLightbox() {
+      const m = document.getElementById('lightboxModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function nextPhoto() { currentPhotoIdx = (currentPhotoIdx + 1) % CONFIG.fotoPhotobooth.length; updateLightbox(); }
+    function prevPhoto() { currentPhotoIdx = (currentPhotoIdx - 1 + CONFIG.fotoPhotobooth.length) % CONFIG.fotoPhotobooth.length; updateLightbox(); }
+
+    // =========================================================================
+    // 4. SCRATCH CARD (HTML5 CANVAS)
+    // =========================================================================
+    function renderScratchCards() {
+      const grid = document.getElementById('scratchGrid');
+      grid.innerHTML = CONFIG.kuponGosok.map((k, i) => `
+        <div class="neo-box bg-paper relative overflow-hidden h-48 select-none">
+          <!-- Prize Layer -->
+          <div class="absolute inset-0 p-5 flex flex-col justify-between ${k.teksPutih ? 'text-paper' : 'text-ink'}" style="background-color:${k.warna}">
+            <div class="flex items-center justify-between font-mono text-[10px] font-extrabold uppercase">
+              <span class="bg-ink text-electric px-2 py-0.5">KUPON #0${i + 1}</span>
+              <span>TERBUKA ★</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xl leading-tight uppercase">${k.judul}</h3>
+              <p class="font-mono text-xs font-bold mt-1 opacity-95">${k.deskripsi}</p>
+            </div>
+            <div class="font-mono text-[11px] font-extrabold bg-paper text-ink px-2 py-1 border-2 border-ink inline-block self-start">
+              KODE: ${k.kode}
+            </div>
+          </div>
+
+          <!-- Scratch Overlay Canvas -->
+          <canvas id="scratch-${i}" class="scratch-canvas absolute inset-0 w-full h-full z-10"></canvas>
+        </div>
+      `).join('');
+
+      CONFIG.kuponGosok.forEach((_, i) => initScratchCanvas(`scratch-${i}`));
+    }
+
+    function initScratchCanvas(id) {
+      const canvas = document.getElementById(id);
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width || 320;
+      canvas.height = rect.height || 192;
+      const ctx = canvas.getContext('2d');
+
+      // Draw brutalist scratch surface
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#D4D4D8';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Diagonal stripes
+      ctx.strokeStyle = '#A1A1AA';
+      ctx.lineWidth = 8;
+      for (let x = -canvas.height; x < canvas.width + canvas.height; x += 28) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x + canvas.height, canvas.height);
+        ctx.stroke();
+      }
+
+      // Label
+      ctx.fillStyle = '#111111';
+      ctx.font = '800 16px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('★ GOSOK DI SINI ★', canvas.width / 2, canvas.height / 2);
+
+      let isDrawing = false;
+
+      const getPos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - r.left) * (canvas.width / r.width),
+          y: (clientY - r.top) * (canvas.height / r.height)
+        };
+      };
+
+      const scratch = (e) => {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+        ctx.fill();
+      };
+
+      canvas.onmousedown = (e) => { isDrawing = true; scratch(e); };
+      canvas.onmousemove = scratch;
+      window.addEventListener('mouseup', () => { isDrawing = false; });
+
+      canvas.ontouchstart = (e) => { isDrawing = true; scratch(e); };
+      canvas.ontouchmove = scratch;
+      canvas.ontouchend = () => { isDrawing = false; };
+    }
+
+    function resetAllScratchCards() {
+      renderScratchCards();
+    }
+
+    // =========================================================================
+    // 5. MINI-GAME ARCADE: TANGKAP BINTANG (15 DETIK)
+    // =========================================================================
+    let gameScore = 0;
+    let gameTime = 15;
+    let gameInterval = null;
+    let spawnInterval = null;
+    let gameRunning = false;
+
+    function startGame() {
+      if (gameRunning) return;
+      gameRunning = true;
+      gameScore = 0;
+      gameTime = 15;
+
+      document.getElementById('gameScore').textContent = gameScore;
+      document.getElementById('gameTimer').textContent = gameTime;
+      document.getElementById('gameOverlay').classList.add('hidden');
+      document.getElementById('gameStartBtn').textContent = 'MAIN...';
+
+      const arena = document.getElementById('gameArena');
+      arena.querySelectorAll('.falling-item').forEach(el => el.remove());
+
+      spawnInterval = setInterval(spawnItem, 480);
+      gameInterval = setInterval(() => {
+        gameTime--;
+        document.getElementById('gameTimer').textContent = gameTime;
+        if (gameTime <= 0) endGame();
+      }, 1000);
+    }
+
+    function spawnItem() {
+      const arena = document.getElementById('gameArena');
+      const items = [
+        { emoji: '⭐', pts: 10, size: 'text-4xl' },
+        { emoji: '⭐', pts: 10, size: 'text-4xl' },
+        { emoji: '🎁', pts: 25, size: 'text-4xl' },
+        { emoji: '💣', pts: -10, size: 'text-3xl' }
+      ];
+      const pick = items[Math.floor(Math.random() * items.length)];
+      const el = document.createElement('div');
+      el.className = `falling-item ${pick.size}`;
+      el.textContent = pick.emoji;
+      el.style.left = `${Math.random() * (arena.clientWidth - 48)}px`;
+      el.style.top = '-40px';
+      const dur = 1.8 + Math.random() * 1.4;
+      el.style.animationDuration = `${dur}s`;
+
+      const hit = (e) => {
+        e.preventDefault();
+        if (!gameRunning) return;
+        gameScore = Math.max(0, gameScore + pick.pts);
+        document.getElementById('gameScore').textContent = gameScore;
+        el.remove();
+        if (pick.pts > 0) playBeep(pick.pts === 25 ? 880 : 660, 0.06);
+        else playBeep(180, 0.12);
+      };
+
+      el.addEventListener('mousedown', hit);
+      el.addEventListener('touchstart', hit, { passive: false });
+
+      arena.appendChild(el);
+      setTimeout(() => el.remove(), dur * 1000);
+    }
+
+    function endGame() {
+      gameRunning = false;
+      clearInterval(gameInterval);
+      clearInterval(spawnInterval);
+      document.getElementById('gameArena').querySelectorAll('.falling-item').forEach(el => el.remove());
+      document.getElementById('gameStartBtn').textContent = 'MAIN LAGI ▶';
+
+      let predikat = 'PEMAIN SERU ★';
+      if (gameScore >= 180) predikat = 'MVP ULANG TAHUN! 🏆';
+      else if (gameScore >= 100) predikat = 'PRO PLAYER BINTANG! ⚡';
+      else if (gameScore >= 50) predikat = 'REFLEKS KEREN! 🎉';
+
+      document.getElementById('gameOverlayBadge').textContent = `SKOR AKHIR: ${gameScore}`;
+      document.getElementById('gameOverlayTitle').textContent = predikat;
+      document.getElementById('gameOverlayDesc').textContent = 'Mantap! Mau pecahin rekor lagi?';
+      document.getElementById('gameOverlay').classList.remove('hidden');
+
+      if (gameScore >= 50) fireConfetti();
+    }
+
+    // =========================================================================
+    // 6. CONFETTI
+    // =========================================================================
+    function fireConfetti() {
+      confetti({
+        particleCount: 95,
+        spread: 85,
+        origin: { y: 0.65 },
+        colors: ['#FFD60A', '#FF4D6D', '#06D6A0', '#3A86FF', '#111111']
+      });
+    }
+
+    // =========================================================================
+    // 7. WEB AUDIO API 8-BIT CHIPTUNE ("HAPPY BIRTHDAY")
+    // =========================================================================
+    let audioCtx = null;
+    let isPlaying = false;
+    let chiptuneTimer = null;
+
+    const melody8Bit = [
+      [261.63, 0.2], [261.63, 0.2], [293.66, 0.4], [261.63, 0.4], [349.23, 0.4], [329.63, 0.75],
+      [261.63, 0.2], [261.63, 0.2], [293.66, 0.4], [261.63, 0.4], [392.00, 0.4], [349.23, 0.75],
+      [261.63, 0.2], [261.63, 0.2], [523.25, 0.4], [440.00, 0.4], [349.23, 0.4], [329.63, 0.4], [293.66, 0.65],
+      [466.16, 0.2], [466.16, 0.2], [440.00, 0.4], [349.23, 0.4], [392.00, 0.4], [349.23, 0.85]
+    ];
+
+    function ensureAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playBeep(freq, dur) {
+      ensureAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    }
+
+    function playChiptuneLoop() {
+      if (!isPlaying) return;
+      ensureAudio();
+      let t = audioCtx.currentTime + 0.05;
+      melody8Bit.forEach(([freq, dur]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.exponentialRampToValueAtTime(0.07, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur - 0.02);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + dur);
+        t += dur;
+      });
+      const totalMs = melody8Bit.reduce((s, n) => s + n[1], 0) * 1000 + 600;
+      chiptuneTimer = setTimeout(playChiptuneLoop, totalMs);
+    }
+
+    function toggleMusic() {
+      isPlaying = !isPlaying;
+      document.getElementById('musicIcon').textContent = isPlaying ? '■' : '▶';
+      document.getElementById('musicLabel').textContent = isPlaying ? 'Stop' : '8-Bit';
+      document.getElementById('heroMusicText').textContent = isPlaying ? 'STOP 8-BIT' : 'PUTAR 8-BIT';
+      if (isPlaying) playChiptuneLoop();
+      else clearTimeout(chiptuneTimer);
+    }
+
+    // INIT
+    window.addEventListener('DOMContentLoaded', () => {
+      initContent();
+    });
+  </script>
+</body>
+</html>
+```
