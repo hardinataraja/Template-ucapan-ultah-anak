@@ -7,6 +7,21 @@
       nama: 'Nama yang Berulang Tahun',
       umur: 12,          // dipakai juga untuk jumlah lilin (maks. 30)
       tahun: 2026,
+      dari: 'Papa & Mama',
+      prestasi: 'Juara Kelas',
+      tanggal: '17 Des 2026',
+      surat: [
+        "Selamat ulang tahun yang ke-{umur} ya, {nama}! Nggak terasa waktu berlalu begitu cepat. Dulu rasanya baru kemarin lihat {nama} kecil yang lucu, sekarang sudah tumbuh jadi gadis yang cerdas, ceria, dan penuh pesona.",
+        "Terima kasih sudah selalu menjadi sumber kebahagiaan di rumah. {dari} bangga banget sama usaha dan semangat {nama} di sekolah—terutama saat melihat {nama} berhasil meraih {prestasi}! Jangan pernah berhenti belajar dan bermimpi tinggi ya, Nak.",
+        "Di usia baru ini, doa terbaik kami selalu menyertai {nama}: semoga sehat selalu, panjang umur, makin rajin ibadahnya, hatinya tetap rendah hati dan penuh kasih sayang, serta selalu percaya diri menjadi diri sendiri.",
+        "Apa pun yang terjadi nanti, ingat ya: {dari} dan keluarga akan selalu jadi pendukung nomor satu {nama}!"
+],
+      keterangan: ['', '', '', '', '', '', '', '', ''], // keterangan Foto 1-9 (kosong = bawaan)
+      ucapan: [
+        { dari: 'Papa 💖', pesan: 'Happy Birthday {nama}! Tetap semangat dan jangan takut bermimpi besar ya. Love you!' },
+        { dari: 'Mama 🌸', pesan: 'Selamat ulang tahun yang ke-{umur} sayang. Sehat terus dan ceria terus ya.' },
+        { dari: 'Keluarga Besar 🎉', pesan: 'Barakallah fii umrik {nama}! Semoga semua cita-citamu tercapai.' }
+      ],
       fotoUtama: '',     // contoh: 'foto/utama.jpg' (kosong = placeholder)
       galeri: [          // urut Foto 1 sampai Foto 9
         '', '', '',
@@ -293,7 +308,7 @@
         <!-- Mini Quick Badges -->
         <div class="flex flex-wrap justify-center lg:justify-start gap-2 pt-3 text-xs font-bold text-purple-700">
           <span class="bg-pink-100 px-3 py-1 rounded-full">💖 Kesayangan Keluarga</span>
-          <span class="bg-amber-100 px-3 py-1 rounded-full">🏆 Juara [Prestasi]</span>
+          <span class="bg-amber-100 px-3 py-1 rounded-full">🏆 {prestasi}</span>
           <span class="bg-sky-100 px-3 py-1 rounded-full">✨ Si Paling Slay</span>
         </div>
       </div>
@@ -420,8 +435,8 @@
         <div class="glass-card rounded-3xl p-6 hover:-translate-y-2 transition duration-300 border-b-4 border-b-amber-400">
           <div class="w-12 h-12 rounded-2xl bg-amber-100 flex items-center justify-center text-2xl mb-4 shadow-sm">🏆</div>
           <p class="text-xs font-bold uppercase tracking-wider text-amber-600">Prestasi</p>
-          <h3 class="font-fredoka text-2xl font-bold text-deepBerry mt-1">[Prestasi]</h3>
-          <p class="text-sm text-purple-900/75 mt-2">Rajin belajar & selalu bikin Ayah Bunda bangga banget! Pertahankan ya.</p>
+          <h3 class="font-fredoka text-2xl font-bold text-deepBerry mt-1">{prestasi}</h3>
+          <p class="text-sm text-purple-900/75 mt-2">Rajin belajar & selalu bikin {dari} bangga banget! Pertahankan ya.</p>
           <div class="w-full bg-amber-100 h-2.5 rounded-full mt-4 overflow-hidden">
             <div class="bg-gradient-to-r from-amber-400 to-orange-400 h-full w-[95%] rounded-full"></div>
           </div>
@@ -454,7 +469,7 @@
           <div class="w-12 h-12 rounded-2xl bg-sky-100 flex items-center justify-center text-2xl mb-4 shadow-sm">🎂</div>
           <p class="text-xs font-bold uppercase tracking-wider text-sky-600">Usia Baru</p>
           <h3 class="font-fredoka text-2xl font-bold text-deepBerry mt-1">{umur} Tahun</h3>
-          <p class="text-sm text-purple-900/75 mt-2">Resmi masuk babak baru! Makin dewasa, makin sholehah, dan makin bahagia.</p>
+          <p class="text-sm text-purple-900/75 mt-2">Resmi masuk babak baru! Makin dewasa, makin baik hati, dan makin bahagia.</p>
           <div class="w-full bg-sky-100 h-2.5 rounded-full mt-4 overflow-hidden">
             <div class="bg-gradient-to-r from-sky-400 to-cyan-400 h-full w-[100%] rounded-full"></div>
           </div>
@@ -505,7 +520,7 @@
           Special Message
         </span>
         <h2 class="font-fredoka text-3xl sm:text-4xl font-bold text-deepBerry">
-          Surat Cinta dari Papa & Mama 💌
+          Surat Cinta dari {dari} 💌
         </h2>
         <p class="text-sm sm:text-base text-purple-900/75 mt-2">
           Ketuk amplop di bawah untuk membuka pesan spesial buat {nama}!
@@ -519,7 +534,7 @@
           <h3 class="font-fredoka text-2xl font-bold text-deepBerry">Untuk: {nama}</h3>
           <p class="text-purple-800/80 text-sm mt-1">Klik untuk membuka surat ✨</p>
           <span class="inline-block mt-4 bg-white text-hotPink font-fredoka font-bold text-xs px-4 py-1.5 rounded-full shadow">
-            Dari: Papa & Mama ❤️
+            Dari: {dari} ❤️
           </span>
         </div>
 
@@ -537,24 +552,16 @@
           </h3>
 
           <div class="space-y-4 text-purple-900/90 leading-relaxed text-sm sm:text-base">
-            <p>
-              Selamat ulang tahun yang ke-{umur} ya, <strong>{nama}</strong>! Nggak terasa waktu berlalu begitu cepat. Dulu rasanya baru kemarin lihat {nama} kecil yang lucu, sekarang sudah tumbuh jadi gadis yang cerdas, ceria, dan penuh pesona.
-            </p>
-            <p>
-              Terima kasih sudah selalu menjadi sumber kebahagiaan di rumah. Ayah & Bunda bangga banget sama usaha dan semangat {nama} di sekolah—terutama saat melihat {nama} berhasil meraih <strong>[Prestasi]</strong>! Jangan pernah berhenti belajar dan bermimpi tinggi ya, Nak.
-            </p>
-            <p>
-              Di usia baru ini, doa terbaik kami selalu menyertai {nama}: semoga sehat selalu, panjang umur, makin rajin ibadahnya, hatinya tetap rendah hati dan penuh kasih sayang, serta selalu percaya diri menjadi diri sendiri.
-            </p>
-            <p class="font-semibold text-hotPink">
-              Apa pun yang terjadi nanti, ingat ya: Papa, Mama, dan keluarga akan selalu jadi pendukung nomor satu {nama}!
-            </p>
+            <p>{surat1}</p>
+            <p>{surat2}</p>
+            <p>{surat3}</p>
+            <p class="font-semibold text-hotPink">{surat4}</p>
           </div>
 
           <div class="mt-8 pt-6 border-t-2 border-dashed border-pink-200 flex items-center justify-between flex-wrap gap-3">
             <div>
               <p class="text-xs text-purple-500 uppercase font-bold tracking-wider">With endless love,</p>
-              <p class="font-caveat text-3xl font-bold text-deepBerry">Papa, Mama & Keluarga 💖</p>
+              <p class="font-caveat text-3xl font-bold text-deepBerry">{dari} 💖</p>
             </div>
             <button onclick="fireConfettiBig()" class="bg-pink-100 hover:bg-pink-200 text-hotPink font-fredoka font-bold text-xs sm:text-sm px-4 py-2 rounded-full transition">
               Kirim Peluk & Konfeti 🤗
@@ -643,7 +650,7 @@
     const photos = [
       {
         src: PENGATURAN.galeri[0] || 'https://placehold.co/600x800/FFD1DC/4A1D4E?text=Foto+1',
-        caption: 'Momen seru pertama ✨',
+        caption: PENGATURAN.keterangan[0] || 'Momen seru pertama ✨',
         category: 'kocak',
         badge: 'Kocak & Gemes',
         tape: 'tape-pink',
@@ -651,7 +658,7 @@
       },
       {
         src: PENGATURAN.galeri[1] || 'https://placehold.co/600x800/FFD1DC/4A1D4E?text=Foto+2',
-        caption: 'Pose andalan 📸',
+        caption: PENGATURAN.keterangan[1] || 'Pose andalan 📸',
         category: 'aesthetic',
         badge: 'Aesthetic',
         tape: 'tape-lav',
@@ -659,7 +666,7 @@
       },
       {
         src: PENGATURAN.galeri[2] || 'https://placehold.co/600x800/FFD1DC/4A1D4E?text=Foto+3',
-        caption: 'Jalan-jalan bareng keluarga 🛍️',
+        caption: PENGATURAN.keterangan[2] || 'Jalan-jalan bareng keluarga 🛍️',
         category: 'aesthetic',
         badge: 'Aesthetic',
         tape: 'tape-blue',
@@ -667,7 +674,7 @@
       },
       {
         src: PENGATURAN.galeri[3] || 'https://placehold.co/600x800/FFD1DC/4A1D4E?text=Foto+4',
-        caption: 'Semangat ke sekolah 🎒',
+        caption: PENGATURAN.keterangan[3] || 'Semangat ke sekolah 🎒',
         category: 'prestasi',
         badge: 'Prestasi & Sekolah',
         tape: 'tape',
@@ -675,7 +682,7 @@
       },
       {
         src: PENGATURAN.galeri[4] || 'https://placehold.co/600x800/FFD1DC/4A1D4E?text=Foto+5',
-        caption: 'Selfie manis 🌸',
+        caption: PENGATURAN.keterangan[4] || 'Selfie manis 🌸',
         category: 'aesthetic',
         badge: 'Aesthetic',
         tape: 'tape-pink',
@@ -683,7 +690,7 @@
       },
       {
         src: PENGATURAN.galeri[5] || 'https://placehold.co/600x800/FFD1DC/4A1D4E?text=Foto+6',
-        caption: 'Bareng teman tersayang 💛',
+        caption: PENGATURAN.keterangan[5] || 'Bareng teman tersayang 💛',
         category: 'kocak',
         badge: 'Kocak & Gemes',
         tape: 'tape',
@@ -691,7 +698,7 @@
       },
       {
         src: PENGATURAN.galeri[6] || 'https://placehold.co/600x800/FFD1DC/4A1D4E?text=Foto+7',
-        caption: 'Ekspresi paling lucu 😆',
+        caption: PENGATURAN.keterangan[6] || 'Ekspresi paling lucu 😆',
         category: 'kocak',
         badge: 'Kocak & Gemes',
         tape: 'tape-blue',
@@ -699,7 +706,7 @@
       },
       {
         src: PENGATURAN.galeri[7] || 'https://placehold.co/600x800/FFD1DC/4A1D4E?text=Foto+8',
-        caption: 'Prestasi yang membanggakan 🏆',
+        caption: PENGATURAN.keterangan[7] || 'Prestasi yang membanggakan 🏆',
         category: 'prestasi',
         badge: 'Prestasi & Sekolah',
         tape: 'tape-lav',
@@ -707,7 +714,7 @@
       },
       {
         src: PENGATURAN.galeri[8] || 'https://placehold.co/600x800/FFD1DC/4A1D4E?text=Foto+9',
-        caption: 'Selamat ulang tahun! 🎂',
+        caption: PENGATURAN.keterangan[8] || 'Selamat ulang tahun! 🎂',
         category: 'aesthetic',
         badge: 'Birthday Star',
         tape: 'tape-pink',
@@ -928,23 +935,11 @@
       'bg-purple-100 border-purple-200 rotate-1'
     ];
 
-    const defaultWishes = [
-      {
-        author: 'Papa 💖',
-        message: `Happy Birthday ${PENGATURAN.nama}! Tetap jadi anak sholehah, kebanggaan Papa, dan jangan pernah takut bermimpi besar ya Nak. Love you always!`,
-        time: '[Tanggal]'
-      },
-      {
-        author: 'Mama 🌸',
-        message: `Selamat ulang tahun yang ke-${PENGATURAN.umur} sayang. Bangga banget sama ${PENGATURAN.nama} yang sudah dapat [prestasi]. Sehat terus, ceria terus, dan selalu dalam lindungan Allah SWT.`,
-        time: '[Tanggal]'
-      },
-      {
-        author: 'Keluarga Besar 🎉',
-        message: `Barakallah fii umrik ${PENGATURAN.nama}! Makin pinter, makin cantik, makin gaul, dan semoga semua cita-citanya tercapai. Aamiin!`,
-        time: '[Tanggal]'
-      }
-    ];
+    const defaultWishes = PENGATURAN.ucapan.map((w) => ({
+      author: w.dari,
+      message: w.pesan.replace(/\{nama\}/g, () => PENGATURAN.nama).replace(/\{umur\}/g, () => PENGATURAN.umur),
+      time: PENGATURAN.tanggal
+    }));
 
     function getWishes() {
       try {
@@ -1076,8 +1071,9 @@
     }
 
     function terapkanPengaturan() {
-      const { nama, umur, tahun, fotoUtama } = PENGATURAN;
-      const isi = (t) => t.replace(/\{nama\}/g, () => nama).replace(/\{NAMA\}/g, () => nama.toUpperCase())
+      const { nama, umur, tahun, fotoUtama, dari, prestasi, surat } = PENGATURAN;
+      const isi = (t) => t.replace(/\{surat([1-4])\}/g, (_, i) => surat[i - 1] || '')
+        .replace(/\{dari\}/g, () => dari).replace(/\{prestasi\}/g, () => prestasi).replace(/\{nama\}/g, () => nama).replace(/\{NAMA\}/g, () => nama.toUpperCase())
         .replace(/\{umur\}/g, () => umur).replace(/\{tahun\}/g, () => tahun);
       document.title = isi(document.title);
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -1102,4 +1098,3 @@
   </script>
 </body>
 </html>
-```
