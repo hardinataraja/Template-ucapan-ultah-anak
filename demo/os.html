@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BIRTHDAY OS — Nama Anak Yang Ulang Tahun</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & WALLPAPER THEMES
+       ========================================================================= */
+    :root {
+      --os-bg-1: #ffcfdf;
+      --os-bg-2: #e0c3fc;
+      --os-bg-3: #b8e1ff;
+      --os-accent: #ff5c8a;
+      --os-accent-2: #7c3aed;
+      --os-win-bg: rgba(255, 252, 254, 0.92);
+      --os-win-border: #2b213a;
+      --os-win-shadow: 6px 6px 0px rgba(43, 33, 58, 0.85);
+      --os-bar-bg: linear-gradient(90deg, #ff7aa2, #a78bfa);
+      --os-taskbar-bg: rgba(255, 248, 252, 0.88);
+      --os-text: #2b213a;
+      --os-muted: #6b5b7d;
+      --os-grid: rgba(255, 255, 255, 0.35);
+      --font-ui: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'Space Mono', monospace;
+      --font-pixel: 'VT323', monospace;
+    }
+
+    body[data-theme="mint"] {
+      --os-bg-1: #b8f2e6;
+      --os-bg-2: #d8f3dc;
+      --os-bg-3: #a2d2ff;
+      --os-accent: #0ea5a4;
+      --os-accent-2: #0284c7;
+      --os-win-bg: rgba(248, 255, 253, 0.94);
+      --os-win-border: #133c3b;
+      --os-win-shadow: 6px 6px 0px rgba(19, 60, 59, 0.85);
+      --os-bar-bg: linear-gradient(90deg, #2dd4bf, #38bdf8);
+      --os-taskbar-bg: rgba(240, 253, 250, 0.9);
+      --os-text: #133c3b;
+      --os-muted: #3d6b69;
+    }
+
+    body[data-theme="midnight"] {
+      --os-bg-1: #0f172a;
+      --os-bg-2: #1e1b4b;
+      --os-bg-3: #3b0764;
+      --os-accent: #f472b6;
+      --os-accent-2: #22d3ee;
+      --os-win-bg: rgba(23, 23, 44, 0.94);
+      --os-win-border: #c084fc;
+      --os-win-shadow: 6px 6px 0px rgba(244, 114, 182, 0.55);
+      --os-bar-bg: linear-gradient(90deg, #ec4899, #6366f1);
+      --os-taskbar-bg: rgba(15, 23, 42, 0.92);
+      --os-text: #f8fafc;
+      --os-muted: #cbd5e1;
+      --os-grid: rgba(192, 132, 252, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-ui);
+      color: var(--os-text);
+      user-select: none;
+    }
+
+    /* =========================================================================
+       2. DESKTOP WALLPAPER & DECORATIONS
+       ========================================================================= */
+    .desktop {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      background: linear-gradient(135deg, var(--os-bg-1) 0%, var(--os-bg-2) 50%, var(--os-bg-3) 100%);
+      overflow: hidden;
+      padding-bottom: 52px; /* space for taskbar */
+      transition: background 0.5s ease;
+    }
+
+    .desktop-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--os-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--os-grid) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    /* Floating clouds / stars */
+    .decor-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .float-item {
+      position: absolute;
+      opacity: 0.65;
+      animation: floatY 6s ease-in-out infinite;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(4deg); }
+    }
+
+    /* Boot Splash */
+    #boot-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #140f23;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #boot-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .boot-logo {
+      font-family: var(--font-pixel);
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, #ff7aa2, #ffd166, #72efdd, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .boot-bar {
+      width: min(300px, 78vw);
+      height: 16px;
+      border: 2px solid #c084fc;
+      padding: 2px;
+      background: #1f1735;
+    }
+
+    .boot-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff5c8a, #a78bfa, #38bdf8);
+      animation: bootLoad 1.1s ease-out forwards;
+    }
+
+    @keyframes bootLoad {
+      to { width: 100%; }
+    }
+
+    /* =========================================================================
+       3. DESKTOP ICONS
+       ========================================================================= */
+    .icon-grid {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 14px;
+      padding: 20px;
+      height: calc(100% - 10px);
+      width: fit-content;
+    }
+
+    .desktop-icon {
+      width: 88px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 4px;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .desktop-icon:hover {
+      background: rgba(255, 255, 255, 0.35);
+      border-color: rgba(255, 255, 255, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .desktop-icon:active {
+      transform: scale(0.95);
+    }
+
+    .icon-emoji {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      background: var(--os-win-bg);
+      border: 2.5px solid var(--os-win-border);
+      box-shadow: 3px 3px 0px var(--os-win-border);
+    }
+
+    .icon-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.25;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.72);
+      color: #1f172a;
+      word-break: break-word;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    body[data-theme="midnight"] .icon-label {
+      background: rgba(15, 23, 42, 0.75);
+      color: #f8fafc;
+    }
+
+    /* =========================================================================
+       4. FLOATING STICKY NOTE (WIDGET)
+       ========================================================================= */
+    .sticky-note {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 220px;
+      background: #fff3b0;
+      color: #2b213a;
+      border: 2.5px solid #2b213a;
+      box-shadow: 5px 5px 0px rgba(43, 33, 58, 0.85);
+      border-radius: 4px 16px 4px 14px;
+      padding: 14px;
+      z-index: 3;
+      transform: rotate(2deg);
+      transition: transform 0.2s ease;
+    }
+
+    .sticky-note:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .sticky-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 64px;
+      height: 18px;
+      background: rgba(255, 160, 190, 0.75);
+      border: 1.5px solid rgba(43, 33, 58, 0.35);
+    }
+
+    .sticky-age {
+      font-family: var(--font-pixel);
+      font-size: 2rem;
+      line-height: 1;
+      color: #d946ef;
+    }
+
+    .sticky-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 7px 10px;
+      border: 2px solid #2b213a;
+      border-radius: 8px;
+      background: #ff7aa2;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #2b213a;
+      transition: transform 0.1s ease;
+    }
+
+    .sticky-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 #2b213a;
+    }
+
+    /* =========================================================================
+       5. WINDOWS (APPS)
+       ========================================================================= */
+    .os-window {
+      position: absolute;
+      display: none;
+      flex-direction: column;
+      background: var(--os-win-bg);
+      border: 2.5px solid var(--os-win-border);
+      border-radius: 14px;
+      box-shadow: var(--os-win-shadow);
+      overflow: hidden;
+      min-width: 290px;
+      max-width: 94vw;
+      max-height: calc(100dvh - 80px);
+      backdrop-filter: blur(10px);
+      animation: winPop 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+
+    .os-window.open {
+      display: flex;
+    }
+
+    @keyframes winPop {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .win-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: var(--os-bar-bg);
+      color: #fff;
+      border-bottom: 2.5px solid var(--os-win-border);
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .win-titlebar:active {
+      cursor: grabbing;
+    }
+
+    .win-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.2);
+    }
+
+    .win-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .win-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #2b213a;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #2b213a;
+      background: #fef3c7;
+      transition: transform 0.1s ease;
+    }
+
+    .win-btn.close {
+      background: #fda4af;
+    }
+
+    .win-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .win-body {
+      padding: 16px;
+      overflow-y: auto;
+      user-select: text;
+      flex: 1;
+    }
+
+    /* App 1: README.txt */
+    .notepad-content {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      background: rgba(255,255,255,0.55);
+      border: 1.5px dashed var(--os-win-border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    body[data-theme="midnight"] .notepad-content {
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    /* App 2: Gallery.app */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .photo-card {
+      background: #fff;
+      color: #1f172a;
+      border: 2px solid var(--os-win-border);
+      border-radius: 10px;
+      padding: 6px 6px 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      box-shadow: 3px 3px 0 rgba(0,0,0,0.12);
+    }
+
+    .photo-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .photo-caption {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .gallery-preview {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gallery-preview.active {
+      display: flex;
+    }
+
+    .gallery-preview img {
+      width: 100%;
+      max-height: 270px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid var(--os-win-border);
+    }
+
+    /* App 3: Birthday_Player.mp3 */
+    .player-screen {
+      background: #141422;
+      color: #72efdd;
+      border: 2px solid var(--os-win-border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: var(--font-pixel);
+      text-align: center;
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5px;
+      height: 36px;
+      margin-top: 8px;
+    }
+
+    .eq-bar {
+      width: 8px;
+      height: 6px;
+      background: linear-gradient(to top, #ff5c8a, #ffd166, #72efdd);
+      border-radius: 2px;
+      transition: height 0.12s ease;
+    }
+
+    .player-playing .eq-bar {
+      animation: eqBounce 0.6s ease-in-out infinite alternate;
+    }
+
+    .player-playing .eq-bar:nth-child(2) { animation-delay: 0.1s; }
+    .player-playing .eq-bar:nth-child(3) { animation-delay: 0.25s; }
+    .player-playing .eq-bar:nth-child(4) { animation-delay: 0.05s; }
+    .player-playing .eq-bar:nth-child(5) { animation-delay: 0.3s; }
+    .player-playing .eq-bar:nth-child(6) { animation-delay: 0.18s; }
+    .player-playing .eq-bar:nth-child(7) { animation-delay: 0.08s; }
+
+    @keyframes eqBounce {
+      from { height: 6px; }
+      to { height: 34px; }
+    }
+
+    .player-controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+
+    /* App 4: Cake_Maker.exe */
+    .cake-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 8px 6px;
+      gap: 10px;
+    }
+
+    .cake-wrap {
+      position: relative;
+      width: 210px;
+      height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .candles-row {
+      display: flex;
+      gap: 18px;
+      margin-bottom: -4px;
+      z-index: 3;
+    }
+
+    .candle {
+      position: relative;
+      width: 14px;
+      height: 44px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 5px, #ff7aa2 5px, #ff7aa2 10px);
+      border: 2px solid #2b213a;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .flame {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 20px;
+      background: radial-gradient(circle at 50% 70%, #fff 10%, #ffd166 45%, #ff5c8a 90%);
+      border-radius: 50% 50% 40% 40%;
+      box-shadow: 0 0 12px #ffd166;
+      animation: flicker 0.18s infinite alternate;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .candle.out .flame {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1) rotate(-3deg); }
+      to { transform: translateX(-50%) scale(1.08) rotate(3deg); }
+    }
+
+    .cake-top {
+      width: 165px;
+      height: 36px;
+      background: #fff0f6;
+      border: 2.5px solid #2b213a;
+      border-radius: 14px 14px 6px 6px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cake-top::after {
+      content: '🍓  ✨  🍓';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .cake-base {
+      width: 190px;
+      height: 54px;
+      background: linear-gradient(180deg, #ff9ebb, #ff5c8a);
+      border: 2.5px solid #2b213a;
+      border-radius: 8px 8px 14px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: var(--font-pixel);
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+    }
+
+    .cake-plate {
+      width: 214px;
+      height: 12px;
+      background: #e2e8f0;
+      border: 2px solid #2b213a;
+      border-radius: 999px;
+      margin-top: -2px;
+    }
+
+    /* App 5: Gift_Box.zip */
+    .gift-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gift-item {
+      border: 2px solid var(--os-win-border);
+      border-radius: 10px;
+      padding: 12px;
+      background: rgba(255,255,255,0.65);
+      color: #1f172a;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .gift-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .gift-progress {
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      border: 1.5px solid #2b213a;
+      overflow: hidden;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .gift-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff5c8a, #ffd166, #10b981);
+      transition: width 0.9s linear;
+    }
+
+    .coupon-revealed {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #fff3b0;
+      border: 2px dashed #2b213a;
+      font-size: 12px;
+      display: none;
+    }
+
+    /* App 6: Wish_Terminal.sh */
+    .terminal-box {
+      background: #0f172a;
+      color: #4ade80;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      border: 2px solid var(--os-win-border);
+      border-radius: 10px;
+      padding: 12px;
+      min-height: 185px;
+      max-height: 230px;
+      overflow-y: auto;
+      line-height: 1.6;
+    }
+
+    .term-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    /* Shared Buttons */
+    .os-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 2px solid var(--os-win-border);
+      background: #fff;
+      color: #1f172a;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--os-win-border);
+      transition: transform 0.1s ease;
+      font-family: var(--font-ui);
+    }
+
+    .os-btn.primary {
+      background: var(--os-accent);
+      color: #fff;
+    }
+
+    .os-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--os-win-border);
+    }
+
+    /* =========================================================================
+       6. TASKBAR & START MENU
+       ========================================================================= */
+    .taskbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 52px;
+      z-index: 1000;
+      background: var(--os-taskbar-bg);
+      border-top: 2.5px solid var(--os-win-border);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      gap: 8px;
+    }
+
+    .start-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--os-win-border);
+      background: var(--os-bar-bg);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--os-win-border);
+    }
+
+    .start-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 0 0 0 var(--os-win-border);
+    }
+
+    .taskbar-apps {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    .task-pill {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 2px solid var(--os-win-border);
+      background: rgba(255,255,255,0.75);
+      color: #1f172a;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .task-pill.active {
+      background: #fde68a;
+    }
+
+    .taskbar-clock {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 2px solid var(--os-win-border);
+      background: rgba(255,255,255,0.7);
+      color: #1f172a;
+      white-space: nowrap;
+    }
+
+    /* Start Menu Popup */
+    .start-menu {
+      position: fixed;
+      left: 10px;
+      bottom: 60px;
+      width: min(290px, calc(100vw - 20px));
+      background: var(--os-win-bg);
+      border: 2.5px solid var(--os-win-border);
+      border-radius: 14px;
+      box-shadow: var(--os-win-shadow);
+      z-index: 1001;
+      display: none;
+      overflow: hidden;
+      animation: winPop 0.16s ease;
+    }
+
+    .start-menu.open {
+      display: block;
+    }
+
+    .start-header {
+      padding: 12px 14px;
+      background: var(--os-bar-bg);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      border-bottom: 2px solid var(--os-win-border);
+    }
+
+    .start-list {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .start-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--os-text);
+      text-align: left;
+      width: 100%;
+    }
+
+    .start-item:hover {
+      background: rgba(167, 139, 250, 0.25);
+    }
+
+    .theme-row {
+      display: flex;
+      gap: 6px;
+      padding: 8px 10px 12px;
+      border-top: 1.5px dashed var(--os-win-border);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .theme-dot {
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 2px solid var(--os-win-border);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #1f172a;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9000;
+    }
+
+    /* =========================================================================
+       7. MOBILE RESPONSIVE
+       ========================================================================= */
+    @media (max-width: 700px) {
+      .icon-grid {
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: 100%;
+        height: auto;
+        justify-content: flex-start;
+        padding: 14px;
+        gap: 8px;
+      }
+
+      .desktop-icon {
+        width: calc(33.33% - 6px);
+      }
+
+      .sticky-note {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: calc(100% - 28px);
+        margin: 4px 14px 0;
+        transform: rotate(0deg);
+      }
+
+      .os-window {
+        left: 3vw !important;
+        top: 12px !important;
+        width: 94vw !important;
+        max-height: calc(100dvh - 76px) !important;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body data-theme="pastel">
+
+  <!-- Confetti Overlay -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Boot Screen -->
+  <div id="boot-screen">
+    <div class="boot-logo" id="boot-title">BIRTHDAY OS</div>
+    <div style="font-size: 13px; color: #e2e8f0;" id="boot-sub">Loading happy memories...</div>
+    <div class="boot-bar"><div class="boot-fill"></div></div>
+  </div>
+
+  <!-- Desktop Environment -->
+  <main class="desktop" id="desktop">
+    <div class="desktop-grid"></div>
+
+    <!-- Floating Ambient Elements -->
+    <div class="decor-layer" aria-hidden="true">
+      <div class="float-item" style="top: 10%; left: 26%; font-size: 38px;">☁️</div>
+      <div class="float-item" style="top: 22%; right: 26%; font-size: 28px; animation-delay: 1s;">✨</div>
+      <div class="float-item" style="bottom: 22%; left: 18%; font-size: 34px; animation-delay: 2s;">☁️</div>
+      <div class="float-item" style="bottom: 18%; right: 12%; font-size: 26px; animation-delay: 0.5s;">⭐</div>
+      <div class="float-item" style="top: 52%; left: 48%; font-size: 22px; animation-delay: 1.7s;">💖</div>
+    </div>
+
+    <!-- Desktop Icons -->
+    <div class="icon-grid" id="icon-grid">
+      <div class="desktop-icon" data-open="win-readme">
+        <div class="icon-emoji">📝</div>
+        <div class="icon-label">README.txt</div>
+      </div>
+      <div class="desktop-icon" data-open="win-gallery">
+        <div class="icon-emoji">📸</div>
+        <div class="icon-label">Gallery.app</div>
+      </div>
+      <div class="desktop-icon" data-open="win-player">
+        <div class="icon-emoji">🎵</div>
+        <div class="icon-label">Birthday_Player.mp3</div>
+      </div>
+      <div class="desktop-icon" data-open="win-cake">
+        <div class="icon-emoji">🎂</div>
+        <div class="icon-label">Cake_Maker.exe</div>
+      </div>
+      <div class="desktop-icon" data-open="win-gifts">
+        <div class="icon-emoji">🎁</div>
+        <div class="icon-label">Gift_Box.zip</div>
+      </div>
+      <div class="desktop-icon" data-open="win-terminal">
+        <div class="icon-emoji">💻</div>
+        <div class="icon-label">Wish_Terminal.sh</div>
+      </div>
+    </div>
+
+    <!-- Floating Sticky Note -->
+    <aside class="sticky-note" id="sticky-note">
+      <div class="sticky-tape"></div>
+      <div style="font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;">🎉 Special Day!</div>
+      <div class="sticky-age" id="sticky-age">v12.0</div>
+      <p id="sticky-text" style="font-size: 12px; line-height: 1.45; margin-top: 4px; font-weight: 600;"></p>
+      <button class="sticky-btn" id="btn-burst">✨ Celebration Burst!</button>
+    </aside>
+
+    <!-- =================== APP 1: README.txt =================== -->
+    <section class="os-window" id="win-readme" style="width: 440px; top: 52px; left: 150px;">
+      <div class="win-titlebar" data-drag="win-readme">
+        <div class="win-title">📝 README.txt — Notepad</div>
+        <div class="win-controls">
+          <button class="win-btn" data-min="win-readme" title="Minimize">_</button>
+          <button class="win-btn close" data-close="win-readme" title="Close">×</button>
+        </div>
+      </div>
+      <div class="win-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+          <span style="font-size:11px; font-family:var(--font-mono); color:var(--os-muted);" id="readme-meta"></span>
+          <button class="os-btn" id="btn-retype" style="font-size:11px; padding:4px 8px;">⌨️ Replay Typing</button>
+        </div>
+        <div class="notepad-content" id="readme-text"></div>
+      </div>
+    </section>
+
+    <!-- =================== APP 2: Gallery.app =================== -->
+    <section class="os-window" id="win-gallery" style="width: 480px; top: 70px; left: 260px;">
+      <div class="win-titlebar" data-drag="win-gallery">
+        <div class="win-title">📸 Gallery.app — Album Foto</div>
+        <div class="win-controls">
+          <button class="win-btn" data-min="win-gallery">_</button>
+          <button class="win-btn close" data-close="win-gallery">×</button>
+        </div>
+      </div>
+      <div class="win-body">
+        <div class="gallery-grid" id="gallery-grid"></div>
+        <div class="gallery-preview" id="gallery-preview">
+          <img id="preview-img" src="" alt="Preview Foto" />
+          <div style="text-align:center;">
+            <div id="preview-caption" style="font-weight:700; font-size:13px;"></div>
+            <div id="preview-date" style="font-size:11px; color:var(--os-muted); font-family:var(--font-mono); margin-top:2px;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            <button class="os-btn" id="btn-prev-photo">← Prev</button>
+            <button class="os-btn" id="btn-back-grid">Grid</button>
+            <button class="os-btn" id="btn-next-photo">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== APP 3: Birthday_Player.mp3 =================== -->
+    <section class="os-window" id="win-player" style="width: 340px; bottom: 72px; right: 26px;">
+      <div class="win-titlebar" data-drag="win-player">
+        <div class="win-title">🎵 Birthday_Player.mp3</div>
+        <div class="win-controls">
+          <button class="win-btn" data-min="win-player">_</button>
+          <button class="win-btn close" data-close="win-player">×</button>
+        </div>
+      </div>
+      <div class="win-body">
+        <div class="player-screen" id="player-screen">
+          <div style="font-size: 1.35rem; letter-spacing: 1px;" id="player-track">Happy Birthday (Music Box)</div>
+          <div style="font-size: 0.95rem; color: #ffd166;" id="player-status">● STOPPED — Press PLAY</div>
+          <div class="eq-bars">
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+          </div>
+        </div>
+        <div class="player-controls">
+          <button class="os-btn primary" id="btn-play-music">▶ Play</button>
+          <button class="os-btn" id="btn-stop-music">■ Stop</button>
+          <button class="os-btn" id="btn-player-confetti">🎉 Pop</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== APP 4: Cake_Maker.exe =================== -->
+    <section class="os-window" id="win-cake" style="width: 360px; top: 90px; left: 320px;">
+      <div class="win-titlebar" data-drag="win-cake">
+        <div class="win-title">🎂 Cake_Maker.exe</div>
+        <div class="win-controls">
+          <button class="win-btn" data-min="win-cake">_</button>
+          <button class="win-btn close" data-close="win-cake">×</button>
+        </div>
+      </div>
+      <div class="win-body">
+        <div class="cake-stage">
+          <p style="font-size:12px; text-align:center; font-weight:600; color:var(--os-muted);" id="cake-hint">
+            Klik setiap lilin untuk meniupnya & buka pesan rahasia!
+          </p>
+          <div class="cake-wrap">
+            <div class="candles-row" id="candles-row">
+              <div class="candle" data-candle><div class="flame"></div></div>
+              <div class="candle" data-candle><div class="flame"></div></div>
+              <div class="candle" data-candle><div class="flame"></div></div>
+            </div>
+            <div class="cake-top"></div>
+            <div class="cake-base" id="cake-label">HAPPY BDAY</div>
+            <div class="cake-plate"></div>
+          </div>
+          <div id="cake-message" style="display:none; text-align:center; font-size:12.5px; font-weight:700; padding:10px; border-radius:10px; background:#fff3b0; color:#2b213a; border:2px dashed #2b213a; width:100%;"></div>
+          <div style="display:flex; gap:8px;">
+            <button class="os-btn primary" id="btn-blow-all">💨 Tiup Semua</button>
+            <button class="os-btn" id="btn-relight">🔥 Nyalakan Lagi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== APP 5: Gift_Box.zip =================== -->
+    <section class="os-window" id="win-gifts" style="width: 390px; top: 110px; left: 220px;">
+      <div class="win-titlebar" data-drag="win-gifts">
+        <div class="win-title">🎁 Gift_Box.zip — Extractor</div>
+        <div class="win-controls">
+          <button class="win-btn" data-min="win-gifts">_</button>
+          <button class="win-btn close" data-close="win-gifts">×</button>
+        </div>
+      </div>
+      <div class="win-body">
+        <p style="font-size:12px; color:var(--os-muted); margin-bottom:10px; font-weight:600;">
+          Klik file hadiah di bawah untuk mengekstrak kupon spesial!
+        </p>
+        <div class="gift-list" id="gift-list"></div>
+      </div>
+    </section>
+
+    <!-- =================== APP 6: Wish_Terminal.sh =================== -->
+    <section class="os-window" id="win-terminal" style="width: 440px; top: 120px; left: 190px;">
+      <div class="win-titlebar" data-drag="win-terminal">
+        <div class="win-title">💻 Wish_Terminal.sh</div>
+        <div class="win-controls">
+          <button class="win-btn" data-min="win-terminal">_</button>
+          <button class="win-btn close" data-close="win-terminal">×</button>
+        </div>
+      </div>
+      <div class="win-body">
+        <div class="terminal-box" id="terminal-output"></div>
+        <div class="term-btns">
+          <button class="os-btn primary" data-cmd="wish">run wish</button>
+          <button class="os-btn" data-cmd="stats">show stats</button>
+          <button class="os-btn" data-cmd="confetti">confetti</button>
+          <button class="os-btn" data-cmd="clear">clear</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Start Menu Popup -->
+  <div class="start-menu" id="start-menu">
+    <div class="start-header" id="start-header">🎉 BIRTHDAY OS</div>
+    <div class="start-list">
+      <button class="start-item" data-open="win-readme"><span>📝</span> README.txt</button>
+      <button class="start-item" data-open="win-gallery"><span>📸</span> Gallery.app</button>
+      <button class="start-item" data-open="win-player"><span>🎵</span> Birthday_Player.mp3</button>
+      <button class="start-item" data-open="win-cake"><span>🎂</span> Cake_Maker.exe</button>
+      <button class="start-item" data-open="win-gifts"><span>🎁</span> Gift_Box.zip</button>
+      <button class="start-item" data-open="win-terminal"><span>💻</span> Wish_Terminal.sh</button>
+    </div>
+    <div class="theme-row">
+      <span style="font-size:11px; font-weight:700;">Tema:</span>
+      <div style="display:flex; gap:5px;">
+        <button class="theme-dot" data-set-theme="pastel" style="background:#ffcfdf;">Pastel</button>
+        <button class="theme-dot" data-set-theme="mint" style="background:#b8f2e6;">Mint</button>
+        <button class="theme-dot" data-set-theme="midnight" style="background:#c084fc;">Night</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Taskbar -->
+  <footer class="taskbar">
+    <button class="start-btn" id="btn-start">✨ Start</button>
+    <div class="taskbar-apps" id="taskbar-apps"></div>
+    <div class="taskbar-clock" id="taskbar-clock">--:--</div>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       CONFIG — CUKUP EDIT BAGIAN INI UNTUK KUSTOMISASI TEMPLATE
+       ========================================================================= */
+    const CONFIG = {
+      name: "Nama Anak Yang Ulang Tahun",
+      nickname: "Panggilan",
+      age: 12,
+      date: "17 Desember 2026",
+      osVersion: "v12.0",
+      from: "Ayah & Bunda",
+      heroNote: "Selamat bertambah usia! Klik ikon di desktop untuk membuka kejutan & kado spesialmu hari ini.",
+      letter: `Halo, Nama Anak Yang Ulang Tahun! 🎂
+
+Selamat ulang tahun yang ke-12 ya, Panggilan!
+Tidak terasa sekarang kamu sudah resmi naik level ke v12.0.
+
+Terima kasih sudah selalu menjadi kebanggaan dan sumber tawa di rumah. Semoga di usia yang baru ini kamu selalu sehat, panjang umur, makin rajin belajar, makin ceria, dan semua cita-citamu bisa terwujud satu per satu.
+
+Tetap jadi anak yang baik hati, percaya diri, dan penuh semangat ya!
+
+Dengan penuh kasih sayang,
+Ayah & Bunda 💖`,
+      photos: [
+        { src: "https://picsum.photos/seed/bday1/600/450", caption: "Momen Ceria & Tawa", date: "17 Des 2026" },
+        { src: "https://picsum.photos/seed/bday2/600/450", caption: "Petualangan Seru", date: "10 Okt 2026" },
+        { src: "https://picsum.photos/seed/bday3/600/450", caption: "Hari Spesial Keluarga", date: "05 Agu 2026" },
+        { src: "https://picsum.photos/seed/bday4/600/450", caption: "Senyum Paling Manis", date: "22 Jun 2026" },
+        { src: "https://picsum.photos/seed/bday5/600/450", caption: "Prestasi Membanggakan", date: "14 Apr 2026" },
+        { src: "https://picsum.photos/seed/bday6/600/450", caption: "Best Memories!", date: "01 Jan 2026" }
+      ],
+      coupons: [
+        { file: "kado_makan_enak.pdf", title: "Kupon Traktir Makanan Favorit", desc: "Bebas pilih menu makan malam favoritmu bareng keluarga!" },
+        { file: "kado_jalan_jalan.zip", title: "Kupon Jalan-Jalan Akhir Pekan", desc: "Satu hari penuh seru ke tempat wisata / playground pilihanmu." },
+        { file: "kado_rahasia_vip.rar", title: "Kupon Hadiah Rahasia VIP", desc: "Tunjukkan kupon ini ke Ayah & Bunda untuk klaim kado utama!" }
+      ],
+      wishes: [
+        "Semoga makin pinter, sholeh/sholehah, dan selalu bikin bangga!",
+        "Statistik hari ini: Level Bahagia 100%, Energi Ceria 999+!",
+        "Jangan takut bermimpi besar — Ayah & Bunda selalu mendukungmu.",
+        "Wish unlocked: Kesehatan, keberkahan, dan teman-teman yang baik!",
+        "Reminder: Kamu itu spesial, keren, dan sangat disayangi!"
+      ]
+    };
+
+    /* =========================================================================
+       INITIALIZATION & UI POPULATION
+       ========================================================================= */
+    const APP_TITLES = {
+      'win-readme': '📝 README.txt',
+      'win-gallery': '📸 Gallery.app',
+      'win-player': '🎵 Player',
+      'win-cake': '🎂 Cake',
+      'win-gifts': '🎁 Gifts',
+      'win-terminal': '💻 Terminal'
+    };
+
+    let highestZ = 20;
+    let typingTimer = null;
+    let currentPhotoIdx = 0;
+
+    function applyConfig() {
+      document.title = `BIRTHDAY OS ${CONFIG.osVersion} — ${CONFIG.name}`;
+      document.getElementById('boot-title').textContent = `BIRTHDAY OS ${CONFIG.osVersion}`;
+      document.getElementById('boot-sub').textContent = `Preparing surprise for ${CONFIG.nickname}...`;
+      document.getElementById('start-header').textContent = `🎉 ${CONFIG.name} (${CONFIG.osVersion})`;
+      document.getElementById('sticky-age').textContent = `${CONFIG.osVersion} • ${CONFIG.age} Thn`;
+      document.getElementById('sticky-text').textContent = CONFIG.heroNote;
+      document.getElementById('readme-meta').textContent = `From: ${CONFIG.from} | ${CONFIG.date}`;
+      document.getElementById('cake-label').textContent = `HAPPY ${CONFIG.age}TH`;
+
+      renderGallery();
+      renderGifts();
+      initTerminal();
+      startTypingLetter();
+    }
+
+    /* =========================================================================
+       WINDOW MANAGER (OPEN, CLOSE, MINIMIZE, FOCUS, DRAG)
+       ========================================================================= */
+    function focusWindow(win) {
+      highestZ += 1;
+      win.style.zIndex = highestZ;
+      updateTaskbar();
+    }
+
+    function openWindow(id) {
+      const win = document.getElementById(id);
+      if (!win) return;
+      win.classList.add('open');
+      focusWindow(win);
+      document.getElementById('start-menu').classList.remove('open');
+    }
+
+    function closeWindow(id) {
+      const win = document.getElementById(id);
+      if (!win) return;
+      win.classList.remove('open');
+      updateTaskbar();
+    }
+
+    function updateTaskbar() {
+      const container = document.getElementById('taskbar-apps');
+      container.innerHTML = '';
+      const wins = Array.from(document.querySelectorAll('.os-window.open'));
+      wins.forEach(w => {
+        const pill = document.createElement('button');
+        pill.className = 'task-pill' + (parseInt(w.style.zIndex || 0, 10) === highestZ ? ' active' : '');
+        pill.textContent = APP_TITLES[w.id] || w.id;
+        pill.onclick = () => focusWindow(w);
+        container.appendChild(pill);
+      });
+    }
+
+    // Drag & Drop for Desktop Windows
+    function initDrag() {
+      document.querySelectorAll('[data-drag]').forEach(bar => {
+        const winId = bar.getAttribute('data-drag');
+        const win = document.getElementById(winId);
+        let dragging = false, offsetX = 0, offsetY = 0;
+
+        bar.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('button')) return;
+          if (window.innerWidth <= 700) return; // Disable free drag on mobile
+          dragging = true;
+          focusWindow(win);
+          const rect = win.getBoundingClientRect();
+          offsetX = e.clientX - rect.left;
+          offsetY = e.clientY - rect.top;
+          bar.setPointerCapture(e.pointerId);
+        });
+
+        bar.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const x = Math.max(0, Math.min(window.innerWidth - 120, e.clientX - offsetX));
+          const y = Math.max(0, Math.min(window.innerHeight - 90, e.clientY - offsetY));
+          win.style.left = x + 'px';
+          win.style.top = y + 'px';
+          win.style.right = 'auto';
+          win.style.bottom = 'auto';
+        });
+
+        bar.addEventListener('pointerup', () => { dragging = false; });
+        bar.addEventListener('pointercancel', () => { dragging = false; });
+      });
+
+      document.querySelectorAll('.os-window').forEach(win => {
+        win.addEventListener('pointerdown', () => focusWindow(win));
+      });
+    }
+
+    /* =========================================================================
+       APP 1: README.txt (TYPING EFFECT)
+       ========================================================================= */
+    function startTypingLetter() {
+      const target = document.getElementById('readme-text');
+      clearInterval(typingTimer);
+      target.textContent = '';
+      let i = 0;
+      const text = CONFIG.letter;
+      typingTimer = setInterval(() => {
+        target.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(typingTimer);
+      }, 16);
+    }
+
+    /* =========================================================================
+       APP 2: GALLERY.APP
+       ========================================================================= */
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = CONFIG.photos.map((p, idx) => `
+        <div class="photo-card" data-photo-idx="${idx}">
+          <img src="${p.src}" alt="${p.caption}" loading="lazy" />
+          <div class="photo-caption">${p.caption}</div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.photo-card').forEach(card => {
+        card.addEventListener('click', () => {
+          showPhotoPreview(Number(card.dataset.photoIdx));
+        });
+      });
+    }
+
+    function showPhotoPreview(idx) {
+      currentPhotoIdx = (idx + CONFIG.photos.length) % CONFIG.photos.length;
+      const p = CONFIG.photos[currentPhotoIdx];
+      document.getElementById('gallery-grid').style.display = 'none';
+      document.getElementById('gallery-preview').classList.add('active');
+      document.getElementById('preview-img').src = p.src;
+      document.getElementById('preview-caption').textContent = p.caption;
+      document.getElementById('preview-date').textContent = `${p.date} • (${currentPhotoIdx + 1}/${CONFIG.photos.length})`;
+    }
+
+    /* =========================================================================
+       APP 3: BIRTHDAY_PLAYER.MP3 (WEB AUDIO API)
+       ========================================================================= */
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicLoopTimer = null;
+
+    const MELODY = [
+      [261.63, 0.25], [261.63, 0.25], [293.66, 0.45], [261.63, 0.45], [349.23, 0.45], [329.63, 0.8],
+      [261.63, 0.25], [261.63, 0.25], [293.66, 0.45], [261.63, 0.45], [392.00, 0.45], [349.23, 0.8],
+      [261.63, 0.25], [261.63, 0.25], [523.25, 0.45], [440.00, 0.45], [349.23, 0.45], [329.63, 0.45], [293.66, 0.7],
+      [466.16, 0.25], [466.16, 0.25], [440.00, 0.45], [349.23, 0.45], [392.00, 0.45], [349.23, 0.9]
+    ];
+
+    function playMelodyLoop() {
+      if (!musicPlaying) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      let now = audioCtx.currentTime + 0.05;
+      MELODY.forEach(([freq, dur]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur - 0.02);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur);
+        now += dur;
+      });
+
+      const totalMs = MELODY.reduce((acc, n) => acc + n[1] * 1000, 0) + 500;
+      musicLoopTimer = setTimeout(playMelodyLoop, totalMs);
+    }
+
+    function startMusic() {
+      if (musicPlaying) return;
+      musicPlaying = true;
+      document.getElementById('player-screen').classList.add('player-playing');
+      document.getElementById('player-status').textContent = '♫ PLAYING — Music Box Mode';
+      playMelodyLoop();
+    }
+
+    function stopMusic() {
+      musicPlaying = false;
+      clearTimeout(musicLoopTimer);
+      document.getElementById('player-screen').classList.remove('player-playing');
+      document.getElementById('player-status').textContent = '● STOPPED — Press PLAY';
+    }
+
+    /* =========================================================================
+       APP 4: CAKE_MAKER.EXE
+       ========================================================================= */
+    function checkCandles() {
+      const allOut = Array.from(document.querySelectorAll('[data-candle]')).every(c => c.classList.contains('out'));
+      const msg = document.getElementById('cake-message');
+      if (allOut) {
+        msg.style.display = 'block';
+        msg.textContent = `🎉 Yeay! Semoga semua harapan ${CONFIG.nickname} di usia ${CONFIG.age} tahun terkabul! Aamiin 💖`;
+        launchConfetti();
+      }
+    }
+
+    function initCake() {
+      document.querySelectorAll('[data-candle]').forEach(c => {
+        c.addEventListener('click', () => {
+          c.classList.add('out');
+          checkCandles();
+        });
+      });
+
+      document.getElementById('btn-blow-all').addEventListener('click', () => {
+        document.querySelectorAll('[data-candle]').forEach(c => c.classList.add('out'));
+        checkCandles();
+      });
+
+      document.getElementById('btn-relight').addEventListener('click', () => {
+        document.querySelectorAll('[data-candle]').forEach(c => c.classList.remove('out'));
+        document.getElementById('cake-message').style.display = 'none';
+      });
+    }
+
+    /* =========================================================================
+       APP 5: GIFT_BOX.ZIP
+       ========================================================================= */
+    function renderGifts() {
+      const list = document.getElementById('gift-list');
+      list.innerHTML = CONFIG.coupons.map((c, idx) => `
+        <div class="gift-item" data-gift="${idx}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span style="font-family:var(--font-mono); font-size:12px; font-weight:700;">📦 ${c.file}</span>
+            <span class="gift-status" style="font-size:11px; font-weight:700; color:#7c3aed;">Klik buka</span>
+          </div>
+          <div class="gift-progress"><div class="gift-progress-fill"></div></div>
+          <div class="coupon-revealed">
+            <div style="font-weight:800;">🎟️ ${c.title}</div>
+            <div style="margin-top:3px;">${c.desc}</div>
+          </div>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('.gift-item').forEach(item => {
+        item.addEventListener('click', () => {
+          if (item.dataset.opened === '1') return;
+          item.dataset.opened = '1';
+          const status = item.querySelector('.gift-status');
+          const barWrap = item.querySelector('.gift-progress');
+          const barFill = item.querySelector('.gift-progress-fill');
+          const coupon = item.querySelector('.coupon-revealed');
+
+          status.textContent = 'Extracting...';
+          barWrap.style.display = 'block';
+          requestAnimationFrame(() => { barFill.style.width = '100%'; });
+
+          setTimeout(() => {
+            status.textContent = 'Unlocked!';
+            status.style.color = '#059669';
+            coupon.style.display = 'block';
+            launchConfetti();
+          }, 950);
+        });
+      });
+    }
+
+    /* =========================================================================
+       APP 6: WISH_TERMINAL.SH
+       ========================================================================= */
+    let wishCursor = 0;
+
+    function termPrint(text, color = '#4ade80') {
+      const out = document.getElementById('terminal-output');
+      const line = document.createElement('div');
+      line.style.color = color;
+      line.textContent = text;
+      out.appendChild(line);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function initTerminal() {
+      const out = document.getElementById('terminal-output');
+      out.innerHTML = '';
+      termPrint(`BIRTHDAY OS Terminal ${CONFIG.osVersion} ready.`, '#72efdd');
+      termPrint(`User: ${CONFIG.name} | Age: ${CONFIG.age}`, '#fde68a');
+      termPrint(`Klik tombol perintah di bawah untuk mulai...`, '#cbd5e1');
+    }
+
+    function runTermCmd(cmd) {
+      if (cmd === 'clear') {
+        initTerminal();
+        return;
+      }
+      termPrint(`$ ${cmd}`, '#f472b6');
+      if (cmd === 'wish') {
+        const w = CONFIG.wishes[wishCursor % CONFIG.wishes.length];
+        wishCursor++;
+        termPrint(`> ${w}`, '#4ade80');
+      } else if (cmd === 'stats') {
+        termPrint(`> Name      : ${CONFIG.name}`, '#fde68a');
+        termPrint(`> Level     : ${CONFIG.age} (${CONFIG.osVersion})`, '#fde68a');
+        termPrint(`> Happiness : 100% OVERLOAD`, '#72efdd');
+      } else if (cmd === 'confetti') {
+        termPrint(`> Launching celebration burst...`, '#72efdd');
+        launchConfetti();
+      }
+    }
+
+    /* =========================================================================
+       CONFETTI ENGINE (VANILLA CANVAS)
+       ========================================================================= */
+    const confCanvas = document.getElementById('confetti-canvas');
+    const confCtx = confCanvas.getContext('2d');
+    let particles = [];
+    let confAnim = null;
+
+    function resizeConfetti() {
+      confCanvas.width = window.innerWidth;
+      confCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti() {
+      const colors = ['#ff5c8a', '#ffd166', '#72efdd', '#a78bfa', '#38bdf8', '#fb7185'];
+      for (let i = 0; i < 85; i++) {
+        particles.push({
+          x: Math.random() * confCanvas.width,
+          y: -15 - Math.random() * 60,
+          w: 6 + Math.random() * 6,
+          h: 6 + Math.random() * 8,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.25,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+      if (!confAnim) animateConfetti();
+    }
+
+    function animateConfetti() {
+      confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        confCtx.save();
+        confCtx.translate(p.x, p.y);
+        confCtx.rotate(p.rot);
+        confCtx.fillStyle = p.color;
+        confCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        confCtx.restore();
+      });
+      particles = particles.filter(p => p.y < confCanvas.height + 20);
+      if (particles.length > 0) {
+        confAnim = requestAnimationFrame(animateConfetti);
+      } else {
+        confAnim = null;
+      }
+    }
+
+    /* =========================================================================
+       CLOCK & EVENT BINDINGS
+       ========================================================================= */
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('taskbar-clock').textContent = `${hh}:${mm}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyConfig();
+      initDrag();
+      initCake();
+      updateClock();
+      setInterval(updateClock, 15000);
+
+      // Open Icons / Start Menu Items
+      document.querySelectorAll('[data-open]').forEach(el => {
+        el.addEventListener('click', () => openWindow(el.dataset.open));
+      });
+
+      // Close / Minimize buttons
+      document.querySelectorAll('[data-close], [data-min]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeWindow(btn.dataset.close || btn.dataset.min);
+        });
+      });
+
+      // Start Menu Toggle
+      document.getElementById('btn-start').addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('start-menu').classList.toggle('open');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#start-menu') && !e.target.closest('#btn-start')) {
+          document.getElementById('start-menu').classList.remove('open');
+        }
+      });
+
+      // Theme Switcher
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.body.setAttribute('data-theme', btn.dataset.setTheme);
+        });
+      });
+
+      // Buttons
+      document.getElementById('btn-burst').addEventListener('click', launchConfetti);
+      document.getElementById('btn-player-confetti').addEventListener('click', launchConfetti);
+      document.getElementById('btn-retype').addEventListener('click', startTypingLetter);
+      document.getElementById('btn-play-music').addEventListener('click', startMusic);
+      document.getElementById('btn-stop-music').addEventListener('click', stopMusic);
+
+      // Gallery Navigation
+      document.getElementById('btn-back-grid').addEventListener('click', () => {
+        document.getElementById('gallery-preview').classList.remove('active');
+        document.getElementById('gallery-grid').style.display = 'grid';
+      });
+      document.getElementById('btn-prev-photo').addEventListener('click', () => showPhotoPreview(currentPhotoIdx - 1));
+      document.getElementById('btn-next-photo').addEventListener('click', () => showPhotoPreview(currentPhotoIdx + 1));
+
+      // Terminal Commands
+      document.querySelectorAll('[data-cmd]').forEach(btn => {
+        btn.addEventListener('click', () => runTermCmd(btn.dataset.cmd));
+      });
+
+      // Boot sequence -> auto open README.txt & Birthday_Player.mp3
+      setTimeout(() => {
+        document.getElementById('boot-screen').classList.add('hidden');
+        openWindow('win-readme');
+        if (window.innerWidth > 700) {
+          openWindow('win-player');
+        }
+        launchConfetti();
+      }, 1250);
+    });
+  </script>
+</body>
+</html>
