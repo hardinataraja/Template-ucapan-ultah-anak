@@ -34,15 +34,18 @@ input,select{width:100%;padding:13px 16px;border-radius:14px;border:2px solid va
 details{border-bottom:2px solid var(--ink);padding:16px 0}summary{font-weight:700;cursor:pointer}
 footer{text-align:center;padding:32px 20px}
 @media(prefers-reduced-motion:reduce){.tape span{animation:none}html{scroll-behavior:auto}}
+.tabs{display:flex;gap:12px;justify-content:center;margin:0 0 32px;flex-wrap:wrap}
+.tab[aria-selected=true]{background:var(--ink);color:var(--cream)}[hidden]{display:none!important}
+.tag{display:inline-block;font:700 .78rem 'Plus Jakarta Sans';background:var(--lime);border:2px solid var(--ink);border-radius:99px;padding:2px 10px;margin-top:14px}
 </style>
 </head>
 <body>
 <nav class="wrap"><a class="logo" href="#">KadoLink 🎁</a><a class="btn lime" href="#pesan">Pesan</a></nav>
 
 <header class="hero wrap">
-<h1>Kado ultah yang bisa di-klik ✨</h1>
-<p>Web ucapan pakai nama, usia, dan foto dia. Tinggal kirim link, siap bikin senyum-senyum sendiri.</p>
-<div class="row"><a class="btn pink" href="#template">Pilih template</a><a class="btn" href="#pesan">Cuma Rp50.000</a></div>
+<h1>Kado digital yang bisa di-klik ✨</h1>
+<p>Web ucapan untuk ulang tahun dan anniversary: pakai nama, foto, dan cerita kalian. Tinggal kirim link, siap bikin senyum-senyum sendiri.</p>
+<div class="row"><a class="btn pink" href="#template">Pilih template</a><a class="btn" href="#template" data-tab="anniv">Untuk anniversary 💍</a><a class="btn" href="#pesan">Cuma Rp50.000</a></div>
 </header>
 
 <div class="tape" aria-hidden="true"><span id="tape"></span></div>
@@ -54,6 +57,8 @@ footer{text-align:center;padding:32px 20px}
 
 <section id="template" class="wrap">
 <h2>Pilih vibes-nya</h2>
+<div class="tabs" role="tablist" aria-label="Jenis momen"><button class="btn tab" role="tab" id="t-ultah" aria-selected="true" aria-controls="tab-ultah" data-tab="ultah">🎂 Ulang Tahun</button><button class="btn tab" role="tab" id="t-anniv" aria-selected="false" aria-controls="tab-anniv" data-tab="anniv">💍 Anniversary</button></div>
+<div id="tab-ultah" role="tabpanel" aria-labelledby="t-ultah">
 <div class="grid">
 <article class="card">
 <div class="screen"><iframe src="demo/pink.html" loading="lazy" tabindex="-1" title="Pratinjau Sweet Pink"></iframe></div>
@@ -76,6 +81,31 @@ footer{text-align:center;padding:32px 20px}
 <div class="row"><a class="btn" href="demo/starlight.html" target="_blank">Lihat demo</a><button class="btn lime" data-t="Starlight">Pilih ini</button></div>
 </article>
 </div>
+</div>
+<div id="tab-anniv" role="tabpanel" aria-labelledby="t-anniv" hidden>
+<div class="grid">
+<article class="card">
+<div class="screen"><iframe data-src="demo/maison.html" tabindex="-1" title="Pratinjau Maison d'Amour"></iframe></div>
+<h3>Maison d'Amour 🖼️</h3><p>Galeri pribadi yang mewah: tirai beludru, pameran kenangan, surat bersegel lilin, dan voucher privilese. Ada 3 pilihan tema.</p>
+<div class="row"><a class="btn" href="demo/maison.html" target="_blank" rel="noopener">Lihat demo</a><button class="btn pink" data-t="Maison d'Amour">Pilih ini</button></div>
+</article>
+<article class="card">
+<div class="screen"><iframe data-src="demo/anime-arc.html" tabindex="-1" title="Pratinjau Our Anime Arc"></iframe></div>
+<h3>Our Anime Arc 🌸</h3><p>Seperti anime favorit: visual novel interaktif, episode kenangan, panel komik, dan gacha kupon kencan.</p>
+<div class="row"><a class="btn" href="demo/anime-arc.html" target="_blank" rel="noopener">Lihat demo</a><button class="btn lime" data-t="Our Anime Arc">Pilih ini</button></div>
+</article>
+<article class="card">
+<div class="screen"><iframe data-src="demo/mixtape.html" tabindex="-1" title="Pratinjau Side A / Side B"></iframe></div>
+<h3>Side A / Side B 📼</h3><p>Kaset mixtape vintage: tiap lagu bercerita, polaroid, kupon gosok, dan kapsul harapan.</p>
+<div class="row"><a class="btn" href="demo/mixtape.html" target="_blank" rel="noopener">Lihat demo</a><button class="btn pink" data-t="Side A / Side B">Pilih ini</button></div>
+</article>
+<article class="card">
+<div class="screen"><iframe data-src="demo/velvet.html" tabindex="-1" title="Pratinjau Velvet & Champagne Club"></iframe></div>
+<h3>Velvet &amp; Champagne Club 🥂</h3><p>VIP lounge romantis: mini-game, roda kencan, love deck, dan brankas rahasia ber-PIN.</p>
+<div class="row"><a class="btn" href="demo/velvet.html" target="_blank" rel="noopener">Lihat demo</a><button class="btn lime" data-t="Velvet & Champagne Club">Pilih ini</button></div>
+</article>
+</div>
+</div>
 </section>
 
 <section class="wrap">
@@ -87,9 +117,9 @@ footer{text-align:center;padding:32px 20px}
 <div class="wrap grid">
 <div><h2>Satu harga, no drama</h2><div class="price">50rb</div><p>Per web ucapan. Isi form, lalu lanjut ngobrol di WhatsApp.</p><ul style="margin-top:18px;padding-left:20px"><li>⏱️ Jadi kurang lebih 1 jam (tergantung antrean)</li><li>🔗 Link aktif 30 hari</li><li>✏️ Revisi 1x, tanpa mengubah template</li></ul></div>
 <form id="form">
-<label>Nama yang ultah<input id="nama" required maxlength="50"></label>
-<label>Usia<input id="umur" type="number" min="1" max="120" required></label>
-<label>Template<select id="tpl"><option>Sweet Pink</option><option>Wrapped</option><option>Birthday OS</option><option>Starlight</option></select></label>
+<label><span id="lbl-nama">Nama yang ultah</span><input id="nama" required maxlength="50"></label>
+<label><span id="lbl-umur">Usia</span><input id="umur" type="number" min="1" max="120" required></label>
+<label>Template<select id="tpl"><optgroup label="Ulang Tahun"><option>Sweet Pink</option><option>Wrapped</option><option>Birthday OS</option><option>Starlight</option></optgroup><optgroup label="Anniversary"><option>Maison d'Amour</option><option>Our Anime Arc</option><option>Side A / Side B</option><option>Velvet &amp; Champagne Club</option></optgroup></select></label>
 <button class="btn lime">Pesan via WhatsApp 💬</button>
 </form>
 </div>
@@ -102,6 +132,7 @@ footer{text-align:center;padding:32px 20px}
 <details><summary>Bisa revisi?</summary><p>Bisa, 1x. Revisi tidak boleh mengubah template sama sekali, jadi pastikan pilihan template sudah cocok sebelum pesan.</p></details>
 <details><summary>Fotonya dikirim kapan?</summary><p>Setelah form terkirim, lampirkan fotonya langsung di chat WhatsApp.</p></details>
 <details><summary>Harus install aplikasi?</summary><p>Tidak. Hasilnya berupa link yang dibuka di browser.</p></details>
+<details><summary>Bisa untuk anniversary?</summary><p>Bisa. Ada 4 template khusus anniversary di tab Anniversary. Pilih salah satu di form, lalu isi nama kalian berdua dan anniversary yang ke berapa.</p></details>
 <details><summary>Bisa buat orang dewasa?</summary><p>Bisa. Tulisan di template kami sesuaikan dengan yang berulang tahun.</p></details>
 </section>
 
@@ -109,14 +140,25 @@ footer{text-align:center;padding:32px 20px}
 
 <script>
 document.getElementById('tape').textContent='HBD ★ MAKE A WISH ★ TIUP LILINNYA ★ '.repeat(12);
+const ANN=['Maison d\'Amour','Our Anime Arc','Side A / Side B','Velvet & Champagne Club'];
+const isAnn=()=>ANN.includes(document.getElementById('tpl').value);
+function syncForm(){const a=isAnn();document.getElementById('lbl-nama').textContent=a?'Nama kalian berdua':'Nama yang ultah';document.getElementById('lbl-umur').textContent=a?'Anniversary yang ke-':'Usia';document.getElementById('umur').max=a?'100':'120'}
+document.getElementById('tpl').onchange=syncForm;
+function showTab(t){document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  document.getElementById('tab-ultah').hidden=t!=='ultah';document.getElementById('tab-anniv').hidden=t!=='anniv';
+  if(t==='anniv')loadPreviews()}
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=e.target;f.src=f.dataset.src;io.unobserve(f)}}),{rootMargin:'200px'}):null;
+function loadPreviews(){document.querySelectorAll('iframe[data-src]').forEach(f=>{if(f.src)return;io?io.observe(f):f.src=f.dataset.src})}
+document.querySelectorAll('.tab,[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+if(location.hash==='#anniversary'){showTab('anniv');document.getElementById('template').scrollIntoView()}
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{
-  document.getElementById('tpl').value=b.dataset.t;
+  document.getElementById('tpl').value=b.dataset.t;syncForm();
   document.getElementById('pesan').scrollIntoView();
 });
 document.getElementById('form').onsubmit=e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
-  const text=`Halo, saya mau pesan web ulang tahun.\nTemplate: ${v('tpl')}\nNama: ${v('nama')}\nUsia: ${v('umur')}`;
+  const a=isAnn();const text=a?`Halo, saya mau pesan web anniversary.\nTemplate: ${v('tpl')}\nNama kami: ${v('nama')}\nAnniversary ke-: ${v('umur')}`:`Halo, saya mau pesan web ulang tahun.\nTemplate: ${v('tpl')}\nNama: ${v('nama')}\nUsia: ${v('umur')}`;
   location.href='https://wa.me/6282111887939?text='+encodeURIComponent(text);
 };
 </script>
