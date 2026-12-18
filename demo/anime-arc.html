@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OUR ANIME ARC — Interactive Manga &amp; Visual Novel Anniversary</title>
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & 3 ANIME THEMES (ZERO HEAVY BLUR, SUPER LIGHTWEIGHT)
+       ========================================================================= */
+    :root,
+    [data-theme="sakura"] {
+      --bg: #fff5f8;
+      --bg-dots: #f7c7d6;
+      --surface: #ffffff;
+      --surface-alt: #ffe6ee;
+      --ink: #241921;
+      --ink-soft: #63495b;
+      --primary: #ff4f87;
+      --primary-dark: #d62d64;
+      --secondary: #7c5cff;
+      --accent: #ffbe0b;
+      --border: #241921;
+      --shadow-comic: 4px 4px 0px #241921;
+      --ssr-bg: linear-gradient(135deg, #ffe066, #ff9f1c);
+      --sr-bg: linear-gradient(135deg, #c792ea, #7c5cff);
+      --r-bg: linear-gradient(135deg, #90e0ef, #00b4d8);
+      --petal: #ff85ad;
+    }
+
+    [data-theme="cyber"] {
+      --bg: #0f1021;
+      --bg-dots: #252852;
+      --surface: #1a1c36;
+      --surface-alt: #24274d;
+      --ink: #f4f6ff;
+      --ink-soft: #b2b8e0;
+      --primary: #00f5d4;
+      --primary-dark: #00c4aa;
+      --secondary: #ff2a85;
+      --accent: #fee440;
+      --border: #00f5d4;
+      --shadow-comic: 4px 4px 0px #ff2a85;
+      --ssr-bg: linear-gradient(135deg, #fee440, #ff6b6b);
+      --sr-bg: linear-gradient(135deg, #ff2a85, #8338ec);
+      --r-bg: linear-gradient(135deg, #00f5d4, #3a86ff);
+      --petal: #00f5d4;
+    }
+
+    [data-theme="shonen"] {
+      --bg: #fff8ed;
+      --bg-dots: #ffd1a3;
+      --surface: #ffffff;
+      --surface-alt: #ffe8cc;
+      --ink: #24140e;
+      --ink-soft: #6e4736;
+      --primary: #ff5e1a;
+      --primary-dark: #d94306;
+      --secondary: #e63946;
+      --accent: #ffb703;
+      --border: #24140e;
+      --shadow-comic: 4px 4px 0px #24140e;
+      --ssr-bg: linear-gradient(135deg, #ffd166, #ff5e1a);
+      --sr-bg: linear-gradient(135deg, #ff758f, #c9184a);
+      --r-bg: linear-gradient(135deg, #64dfdf, #48bfe3);
+      --petal: #ff8c42;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      /* Pure CSS comic halftone dot background (super fast) */
+      background-image: radial-gradient(var(--bg-dots) 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Lightweight Petal / Heart Canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Reusable Manga Card & Buttons */
+    .manga-box {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-comic);
+      padding: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 2.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 3px 3px 0px var(--border);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--border);
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--border);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    [data-theme="cyber"] .btn-primary {
+      color: #0f1021;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #241921;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--accent);
+      color: #241921;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* =========================================================================
+       2. TOP BAR (BRAND, 3 THEME SWITCHER, MUSIC BOX)
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      max-width: 980px;
+      margin: 10px auto 0;
+      padding: 0 16px;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      box-shadow: var(--shadow-comic);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .theme-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .theme-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    [data-theme="cyber"] .theme-btn.active {
+      color: #0f1021;
+    }
+
+    .music-btn {
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      border-radius: 999px;
+    }
+
+    .music-btn.playing {
+      background: var(--secondary);
+      color: #fff;
+    }
+
+    /* =========================================================================
+       3. SECTION HEADERS
+       ========================================================================= */
+    section {
+      margin-top: 44px;
+    }
+
+    .sec-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    .sec-head p {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      max-width: 560px;
+      margin: 4px auto 0;
+    }
+
+    /* =========================================================================
+       4. HERO VISUAL NOVEL SCENE
+       ========================================================================= */
+    .vn-stage {
+      margin-top: 22px;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .vn-backdrop {
+      padding: 26px 20px 16px;
+      background: var(--surface-alt);
+      border-bottom: 3px solid var(--border);
+      text-align: center;
+      position: relative;
+    }
+
+    .vn-ep-badge {
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .vn-title {
+      font-size: clamp(1.7rem, 5vw, 2.7rem);
+      font-weight: 900;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .vn-title span {
+      color: var(--primary);
+    }
+
+    .vn-characters {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 20px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .chibi-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chibi-label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      box-shadow: 2px 2px 0px var(--border);
+    }
+
+    .vn-heart-mid {
+      font-size: 2rem;
+      margin-bottom: 36px;
+      animation: bounceHeart 1.4s ease-in-out infinite;
+    }
+
+    @keyframes bounceHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+
+    /* Visual Novel Dialog Box */
+    .vn-dialog {
+      padding: 20px;
+      background: var(--surface);
+    }
+
+    .vn-speaker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .vn-speaker {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .vn-text {
+      min-height: 58px;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .vn-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 16px;
+      background: var(--primary);
+      vertical-align: middle;
+      margin-left: 3px;
+      animation: blinkCursor 0.8s steps(1) infinite;
+    }
+
+    @keyframes blinkCursor {
+      50% { opacity: 0; }
+    }
+
+    .vn-choices {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .vn-choices {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* =========================================================================
+       5. ANIME STATUS CARD (LIVE RELATIONSHIP COUNTER + BOND LEVEL BAR)
+       ========================================================================= */
+    .status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .bond-wrap {
+      margin-bottom: 18px;
+    }
+
+    .bond-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .bond-bar-bg {
+      height: 18px;
+      background: var(--surface-alt);
+      border: 2.5px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bond-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.6s ease;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .counter-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .cnt-box {
+      background: var(--surface-alt);
+      border: 2.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .cnt-val {
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .cnt-unit {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    /* =========================================================================
+       6. EPISODE GUIDE / STORY ARC TIMELINE
+       ========================================================================= */
+    .episode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ep-card {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-comic);
+      overflow: hidden;
+    }
+
+    .ep-head {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink);
+    }
+
+    .ep-head:hover {
+      background: var(--surface-alt);
+    }
+
+    .ep-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ep-num {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.76rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    [data-theme="cyber"] .ep-num {
+      color: #0f1021;
+    }
+
+    .ep-title {
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .ep-date {
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+
+    .ep-arrow {
+      font-size: 1.2rem;
+      font-weight: 900;
+      transition: transform 0.2s ease;
+    }
+
+    .ep-card.open .ep-arrow {
+      transform: rotate(180deg);
+    }
+
+    .ep-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 2px dashed var(--border);
+      padding-top: 12px;
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+    }
+
+    .ep-card.open .ep-body {
+      display: block;
+    }
+
+    /* =========================================================================
+       7. MANGA PANEL GALLERY & LIGHTBOX
+       ========================================================================= */
+    .manga-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 600px) {
+      .manga-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 3.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: var(--shadow-comic);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.18s ease;
+    }
+
+    .panel-card:nth-child(odd) { transform: rotate(-1.2deg); }
+    .panel-card:nth-child(even) { transform: rotate(1.2deg); }
+    .panel-card:hover {
+      transform: rotate(0deg) scale(1.02);
+      z-index: 5;
+    }
+
+    .panel-img-wrap {
+      position: relative;
+      border: 2.5px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-alt);
+    }
+
+    .panel-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .speech-bubble {
+      position: relative;
+      margin-top: 10px;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .panel-meta {
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 10, 18, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lb-card {
+      background: var(--surface);
+      border: 3.5px solid var(--border);
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      padding: 14px;
+      box-shadow: 6px 6px 0px var(--primary);
+      position: relative;
+    }
+
+    .lb-card img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      border: 2.5px solid var(--border);
+      border-radius: 10px;
+      display: block;
+      background: var(--surface-alt);
+    }
+
+    .lb-close {
+      position: absolute;
+      top: -14px;
+      right: -12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2.5px solid var(--border);
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       8. MINI-GAME GACHA KUPON KENCAN (SSR / SR / R)
+       ========================================================================= */
+    .gacha-stage {
+      text-align: center;
+    }
+
+    .gacha-rates {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+
+    .rate-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      color: #1f1419;
+    }
+
+    .rate-ssr { background: #ffe066; }
+    .rate-sr { background: #d0a8ff; }
+    .rate-r { background: #90e0ef; }
+
+    .gacha-machine {
+      margin: 0 auto 18px;
+      max-width: 380px;
+      min-height: 150px;
+      border: 3px dashed var(--border);
+      border-radius: 16px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .gacha-machine.shaking {
+      animation: gachaShake 0.45s ease-in-out;
+    }
+
+    @keyframes gachaShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-8px) rotate(-3deg); }
+      40% { transform: translateX(8px) rotate(3deg); }
+      60% { transform: translateX(-6px) rotate(-2deg); }
+      80% { transform: translateX(6px) rotate(2deg); }
+    }
+
+    .gacha-result-card {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 3px solid var(--border);
+      color: #1f1419;
+      box-shadow: 3px 3px 0px #241921;
+    }
+
+    .gacha-result-card.SSR { background: var(--ssr-bg); }
+    .gacha-result-card.SR { background: var(--sr-bg); color: #fff; }
+    .gacha-result-card.R { background: var(--r-bg); }
+
+    .inv-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 22px 0 10px;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .inventory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      text-align: left;
+    }
+
+    .inv-item {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: var(--surface-alt);
+      font-size: 0.84rem;
+    }
+
+    .inv-item .inv-rarity {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      margin-bottom: 4px;
+      color: #1f1419;
+    }
+
+    /* =========================================================================
+       9. SECRET LOVE LETTER (SCROLL / ENVELOPE)
+       ========================================================================= */
+    .scroll-trigger {
+      text-align: center;
+      background: var(--surface-alt);
+      border: 3px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 18px;
+      cursor: pointer;
+      box-shadow: var(--shadow-comic);
+    }
+
+    .scroll-trigger:hover {
+      background: var(--surface);
+    }
+
+    .letter-content {
+      display: none;
+      margin-top: 16px;
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow-comic);
+      white-space: pre-line;
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+
+    .letter-content.open {
+      display: block;
+    }
+
+    /* =========================================================================
+       10. NEXT SEASON ARC (WISH LIST / LOCALSTORAGE)
+       ========================================================================= */
+    .wish-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .wish-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .wish-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wish-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .wish-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .wish-item.done .wish-text {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    .wish-del {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 16px 56px;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+    @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body data-theme="sakura">
+  <!-- Lightweight Sakura / Heart FX Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================================
+       TOP BAR
+       ========================================================================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span>⛩️</span>
+        <span>OUR ANIME ARC</span>
+      </a>
+
+      <div class="controls">
+        <div class="theme-group" role="group" aria-label="Pilih Tema Anime">
+          <button type="button" class="theme-btn active" data-theme-choice="sakura">🌸 Sakura</button>
+          <button type="button" class="theme-btn" data-theme-choice="cyber">⚡ Cyber</button>
+          <button type="button" class="theme-btn" data-theme-choice="shonen">🔥 Sunset</button>
+        </div>
+
+        <button type="button" class="btn music-btn" id="music-toggle">
+          <span id="music-icon">▶</span>
+          <span id="music-label">BGM</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- =======================================================================
+         1. HERO VISUAL NOVEL SCENE
+         ======================================================================= -->
+    <section class="manga-box vn-stage">
+      <div class="vn-backdrop">
+        <span class="tag-pill vn-ep-badge" id="hero-arc-badge">★ SEASON ANNIVERSARY</span>
+        <h1 class="vn-title">
+          OUR <span>ANIME</span> ARC
+        </h1>
+        <p style="font-size: 0.92rem; color: var(--ink-soft); font-weight: 700; margin-top: 4px;" id="hero-subtitle"></p>
+
+        <!-- Lightweight Inline SVG Anime-Style Chibi Avatars -->
+        <div class="vn-characters">
+          <div class="chibi-card">
+            <svg width="86" height="86" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="44" fill="#ffe6ee" stroke="var(--border)" stroke-width="4" />
+              <circle cx="50" cy="54" r="24" fill="#ffe0cc" stroke="#241921" stroke-width="3" />
+              <path d="M26 48 Q50 18 74 48 Q68 32 50 32 Q32 32 26 48 Z" fill="#3b2f4a" stroke="#241921" stroke-width="3" />
+              <circle cx="41" cy="54" r="3.5" fill="#241921" />
+              <circle cx="59" cy="54" r="3.5" fill="#241921" />
+              <path d="M44 65 Q50 71 56 65" fill="none" stroke="#241921" stroke-width="3" stroke-linecap="round" />
+            </svg>
+            <span class="chibi-label" id="char1-name">Nama Kamu</span>
+          </div>
+
+          <div class="vn-heart-mid" aria-hidden="true">💖</div>
+
+          <div class="chibi-card">
+            <svg width="86" height="86" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="44" fill="#e6f4ff" stroke="var(--border)" stroke-width="4" />
+              <circle cx="50" cy="54" r="24" fill="#ffe0cc" stroke="#241921" stroke-width="3" />
+              <path d="M24 52 Q50 14 76 52 Q72 28 50 28 Q28 28 24 52 Z" fill="#ff5c8a" stroke="#241921" stroke-width="3" />
+              <circle cx="41" cy="54" r="3.5" fill="#241921" />
+              <circle cx="59" cy="54" r="3.5" fill="#241921" />
+              <circle cx="34" cy="60" r="3" fill="#ff85a1" opacity="0.7" />
+              <circle cx="66" cy="60" r="3" fill="#ff85a1" opacity="0.7" />
+              <path d="M44 65 Q50 72 56 65" fill="none" stroke="#241921" stroke-width="3" stroke-linecap="round" />
+            </svg>
+            <span class="chibi-label" id="char2-name">Nama Pasangan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Novel Dialog Box -->
+      <div class="vn-dialog">
+        <div class="vn-speaker-row">
+          <span class="vn-speaker" id="vn-speaker">NARRATOR</span>
+          <span style="font-size: 0.72rem; font-weight: 800; color: var(--ink-soft);">▼ AUTO-TYPING</span>
+        </div>
+        <div class="vn-text">
+          <span id="vn-text-output"></span><span class="vn-cursor"></span>
+        </div>
+        <div class="vn-choices" id="vn-choices"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         2. LIVE RELATIONSHIP COUNTER (ANIME STATUS CARD + BOND LEVEL BAR)
+         ======================================================================= -->
+    <section class="manga-box" id="status">
+      <div class="status-top">
+        <div>
+          <span class="tag-pill">📊 Status Card</span>
+          <h2 style="font-size: 1.4rem; font-weight: 900; margin-top: 6px;">Relationship Stats</h2>
+        </div>
+        <div style="text-align: right;">
+          <div style="font-size: 0.72rem; font-weight: 800; color: var(--ink-soft);">CLASS: SOULMATE</div>
+          <div style="font-size: 1.1rem; font-weight: 900; color: var(--primary);" id="bond-level-text">BOND LV. 1</div>
+        </div>
+      </div>
+
+      <div class="bond-wrap">
+        <div class="bond-label">
+          <span>EXP Menuju Anniversary Berikutnya</span>
+          <span id="bond-pct-text">0%</span>
+        </div>
+        <div class="bond-bar-bg">
+          <div class="bond-bar-fill" id="bond-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="counter-grid">
+        <div class="cnt-box">
+          <div class="cnt-val" id="cnt-days">0</div>
+          <div class="cnt-unit">Hari</div>
+        </div>
+        <div class="cnt-box">
+          <div class="cnt-val" id="cnt-hours">00</div>
+          <div class="cnt-unit">Jam</div>
+        </div>
+        <div class="cnt-box">
+          <div class="cnt-val" id="cnt-minutes">00</div>
+          <div class="cnt-unit">Menit</div>
+        </div>
+        <div class="cnt-box">
+          <div class="cnt-val" id="cnt-seconds">00</div>
+          <div class="cnt-unit">Detik</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         3. EPISODE GUIDE / STORY ARC TIMELINE
+         ======================================================================= -->
+    <section id="episodes">
+      <div class="sec-head">
+        <span class="tag-pill">📺 Story Arc</span>
+        <h2>Episode Guide Kita</h2>
+        <p>Klik tiap episode buat baca sinopsis momen-momen paling ikonik di perjalanan kita.</p>
+      </div>
+      <div class="episode-list" id="episode-list"></div>
+    </section>
+
+    <!-- =======================================================================
+         4. MANGA PANEL GALLERY & LIGHTBOX
+         ======================================================================= -->
+    <section id="gallery">
+      <div class="sec-head">
+        <span class="tag-pill">📖 Manga Panels</span>
+        <h2>Galeri Komik Kenangan</h2>
+        <p>Tap panel komik mana aja untuk memperbesar gambarnya!</p>
+      </div>
+      <div class="manga-grid" id="manga-grid"></div>
+    </section>
+
+    <!-- =======================================================================
+         5. MINI-GAME GACHA KUPON KENCAN (SSR / SR / R)
+         ======================================================================= -->
+    <section class="manga-box gacha-stage" id="gacha">
+      <span class="tag-pill">🎰 Mini-Game</span>
+      <h2 style="font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 900; margin-top: 8px; text-transform: uppercase;">
+        Gacha Kupon Kencan!
+      </h2>
+      <p style="font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 14px;">
+        Coba keberuntunganmu! Tarik kupon random buat dipakai kencan bareng nanti.
+      </p>
+
+      <div class="gacha-rates">
+        <span class="rate-badge rate-ssr">SSR 15%</span>
+        <span class="rate-badge rate-sr">SR 35%</span>
+        <span class="rate-badge rate-r">R 50%</span>
+      </div>
+
+      <div class="gacha-machine" id="gacha-machine">
+        <div style="font-size: 2.2rem; margin-bottom: 6px;">🎁</div>
+        <div style="font-weight: 800; font-size: 0.92rem; color: var(--ink-soft);">
+          Klik tombol di bawah untuk Summon Kupon!
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="btn-summon" style="font-size: 1rem; padding: 12px 26px;">
+        ✨ Summon Kupon!
+      </button>
+
+      <div class="inv-head">
+        <span>🎒 Inventory Kupon (<span id="inv-count">0</span>)</span>
+        <button type="button" class="btn" id="btn-clear-inv" style="padding: 4px 10px; font-size: 0.72rem;">Reset</button>
+      </div>
+      <div class="inventory-grid" id="inventory-grid"></div>
+    </section>
+
+    <!-- =======================================================================
+         6. SECRET LOVE LETTER (SCROLL / AMPLOP)
+         ======================================================================= -->
+    <section id="letter">
+      <div class="sec-head">
+        <span class="tag-pill">💌 Secret Scroll</span>
+        <h2>Surat Cinta Rahasia</h2>
+        <p>Ada pesan rahasia yang disegel khusus buat kamu hari ini.</p>
+      </div>
+
+      <div class="scroll-trigger" id="letter-trigger" role="button" tabindex="0">
+        <div style="font-size: 2.4rem;">📜</div>
+        <h3 style="font-weight: 900; font-size: 1.15rem; margin-top: 6px;" id="letter-cta">
+          Klik untuk Membuka Scroll Surat Cinta
+        </h3>
+        <p style="font-size: 0.82rem; color: var(--ink-soft); margin-top: 4px;">
+          Rank: Special Episode Bonus
+        </p>
+      </div>
+
+      <div class="letter-content" id="letter-content"></div>
+    </section>
+
+    <!-- =======================================================================
+         7. NEXT SEASON ARC (WISH LIST / LOCALSTORAGE)
+         ======================================================================= -->
+    <section class="manga-box" id="wishlist">
+      <div class="sec-head" style="margin-bottom: 16px;">
+        <span class="tag-pill">🗺️ Next Season</span>
+        <h2>Rencana Kencan Berikutnya</h2>
+        <p>Tulis quest &amp; bucket list seru buat kita tamatin di season depan!</p>
+      </div>
+
+      <form class="wish-form" id="wish-form">
+        <input type="text" class="wish-input" id="wish-input" placeholder="Contoh: Nonton bioskop bareng + makan ramen..." required maxlength="120" />
+        <button type="submit" class="btn btn-accent">+ Tambah Quest</button>
+      </form>
+
+      <ul class="wish-list" id="wish-list"></ul>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Perbesar Panel Manga">
+    <div class="lb-card">
+      <button type="button" class="lb-close" id="lb-close" aria-label="Tutup">×</button>
+      <img id="lb-img" src="" alt="Panel manga diperbesar" />
+      <div class="speech-bubble" id="lb-bubble" style="margin-top: 12px;"></div>
+      <div class="panel-meta" id="lb-meta" style="margin-top: 8px;"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       PUSAT KUSTOMISASI PEMBELI (EDIT BAGIAN INI SAJA, TANPA SENTUH HTML!)
+       ========================================================================= */
+        /* === Helper umum (perbaikan) === */
+    const parseStart = (v) => new Date(/T/.test(String(v)) ? v : v + "T00:00:00");
+    const __cv = {};
+    function cachedVar(el, name, fb) {
+      const now = performance.now(), c = __cv[name];
+      if (c && now - c.t < 1000) return c.v;
+      const v = getComputedStyle(el).getPropertyValue(name).trim() || fb;
+      __cv[name] = { v, t: now };
+      return v;
+    }
+    const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const CONFIG = {
+      nameYou: "Nama Kamu",
+      namePartner: "Nama Pasangan",
+      startDate: "2024-12-18T00:00:00", // Format ISO: YYYY-MM-DDTHH:mm:ss
+      defaultTheme: "sakura", // "sakura" | "cyber" | "shonen"
+      heroArcBadge: "★ ANNIVERSARY SPECIAL EPISODE",
+      heroSubtitle: "Satu tahun lagi bareng karakter utama terbaik di hidupku!",
+
+      // Dialog Visual Novel & 2 Pilihan Balasan Interaktif
+      visualNovel: {
+        speaker: "Nama Pasangan",
+        openingLine:
+          "Hei, makasih ya udah selalu nemenin aku sampai episode hari ini! Menurutmu, scene favorit kita tuh yang mana?",
+        choices: [
+          {
+            label: "💬 \"Tiap ketawa bareng kamu!\"",
+            responseSpeaker: "Nama Pasangan",
+            responseText:
+              "Aaaah manis banget sih!! Fix kamu dapet +999 Love EXP hari ini! Janji ya kita terus bikin episode seru bareng-bareng!"
+          },
+          {
+            label: "🔥 \"Semua arc pas kita berjuang bareng!\"",
+            responseSpeaker: "Nama Pasangan",
+            responseText:
+              "Keren banget jawabannya kayak MC shonen! Makasih udah jadi partner terbaik yang nggak pernah ninggalin tim kita!"
+          }
+        ]
+      },
+
+      // Daftar Episode / Story Arc Timeline
+      episodes: [
+        {
+          ep: "EP 01",
+          date: "Desember 2024",
+          title: "First Encounter — Awal Mula Cerita",
+          synopsis:
+            "Dari obrolan santai yang nggak disangka-sangka, eh ternyata malah jadi awal dari anime favorit yang nggak pengen tamat-tamat."
+        },
+        {
+          ep: "EP 02",
+          date: "Februari 2025",
+          title: "Date Arc — Jajan & Ketawa Nonstop",
+          synopsis:
+            "Petualangan pertama nyari makan enak, ngobrol ngalor-ngidul sampai lupa waktu, dan pulang bawa senyum paling lebar."
+        },
+        {
+          ep: "EP 03",
+          date: "Agustus 2025",
+          title: "Power-Up Arc — Saling Support Terus",
+          synopsis:
+            "Meski ada side quest yang bikin capek, kita tetap saling semangatin. Beneran duo paling solid di semesta!"
+        },
+        {
+          ep: "EP 04",
+          date: "Hari Ini",
+          title: "Anniversary Special — To Be Continued!",
+          synopsis:
+            "Selamat hari jadi! Semoga season berikutnya makin penuh tawa, rezeki lancar, dan makin banyak momen manis."
+        }
+      ],
+
+      // Galeri Panel Manga (Kosongkan src untuk auto SVG estetik, atau isi URL foto/path lokal)
+      mangaPanels: [
+        {
+          src: "",
+          chapter: "CH. 01",
+          date: "Awal Jadian",
+          title: "First Date Vibes",
+          bubble: "\"Eh, nggak nyangka bisa senyaman ini ngobrol sama kamu!\"",
+          colors: ["#ffd6e5", "#ff85ad"],
+          emoji: "🌸"
+        },
+        {
+          src: "",
+          chapter: "CH. 02",
+          date: "Momen Seru",
+          title: "Partner Jajan",
+          bubble: "\"Misi hari ini: cobain semua makanan enak di kota!\"",
+          colors: ["#fff3b0", "#ff9f1c"],
+          emoji: "🍜"
+        },
+        {
+          src: "",
+          chapter: "CH. 03",
+          date: "Support System",
+          title: "Always Got Your Back",
+          bubble: "\"Capek dikit nggak apa-apa, yang penting bareng kamu!\"",
+          colors: ["#d8bbff", "#7c5cff"],
+          emoji: "⭐"
+        },
+        {
+          src: "",
+          chapter: "CH. 04",
+          date: "Today",
+          title: "Forever Duo",
+          bubble: "\"Happy Anniversary! Next season kita makin seru ya!\"",
+          colors: ["#caf0f8", "#00b4d8"],
+          emoji: "💖"
+        }
+      ],
+
+      // Pool Kupon Gacha Kencan (Rarity: SSR / SR / R)
+      gachaPool: [
+        { rarity: "SSR", title: "Staycation / Road Trip Impian", desc: "Bebas pilih destinasi liburan seru berdua!" },
+        { rarity: "SSR", title: "All-You-Can-Eat Traktiran", desc: "Makan sepuasnya tanpa mikir dompet malam ini!" },
+        { rarity: "SR", title: "Bioskop + Snack Komplit", desc: "Kamu yang pilih film & kursi paling nyaman." },
+        { rarity: "SR", title: "Ramen & Cafe Hopping Date", desc: "Berburu ramen enak lanjut nongkrong santai." },
+        { rarity: "SR", title: "Bebas Marah 1x Kartu Sakti", desc: "Kartu damai instan + peluk hangat wajib!" },
+        { rarity: "R", title: "Es Krim & Jalan Sore", desc: "Jajan es krim favorit sambil ngobrol santai." },
+        { rarity: "R", title: "Movie Marathon di Rumah", desc: "Nonton anime/series pilihanmu bareng camilan." },
+        { rarity: "R", title: "Pijat Bahu 15 Menit", desc: "Layanan spesial anti pegal khusus buat kamu." }
+      ],
+
+      // Isi Surat Cinta Rahasia
+      letter: `Halo {namePartner},
+
+Happy Anniversary ya! Makasih banyak udah bertahan, sabar, dan selalu jadi alasan aku senyum sampai hari ini.
+
+Kalau hidup ini kayak anime, kamu tuh karakter utama yang bikin setiap episodenya selalu ditunggu-tunggu. Dari hal-hal receh sampai mimpi besar, semuanya terasa jauh lebih ringan kalau dijalani bareng kamu.
+
+Semoga di season-season berikutnya kita makin kompak, makin sehat, makin banyak ketawa, dan semua rencana baik kita bisa satu per satu kejadian.
+
+Sayang kamu selalu!
+— {nameYou} 💖`,
+
+      // Wish List / Next Season Arc Bawaan
+      defaultWishes: [
+        { text: "Nonton festival / konser bareng tahun ini", done: false },
+        { text: "Foto photobooth gaya anime lucu", done: true },
+        { text: "Trip ke tempat baru yang belum pernah dikunjungi", done: false }
+      ]
+    };
+
+    /* =========================================================================
+       HELPERS
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function createMangaSvg(panel, idx) {
+      const [c1, c2] = panel.colors || ["#ffd6e5", "#ff85ad"];
+      const safeTitle = escapeHtml(panel.title || "Manga Panel");
+      const safeEmoji = panel.emoji || "✨";
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+          <defs>
+            <linearGradient id="mg${idx}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="450" fill="url(#mg${idx})"/>
+          <path d="M0 0 L600 450 M600 0 L0 450" stroke="#ffffff" stroke-opacity="0.25" stroke-width="6"/>
+          <circle cx="300" cy="185" r="72" fill="#ffffff" fill-opacity="0.85" stroke="#241921" stroke-width="6"/>
+          <text x="300" y="195" font-size="64" text-anchor="middle" dominant-baseline="middle">${safeEmoji}</text>
+          <rect x="85" y="295" width="430" height="72" rx="14" fill="#ffffff" stroke="#241921" stroke-width="5"/>
+          <text x="300" y="339" font-family="system-ui, sans-serif" font-size="26" font-weight="900" fill="#241921" text-anchor="middle">${safeTitle}</text>
+        </svg>
+      `.trim();
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    /* =========================================================================
+       1. THEME SWITCHER
+       ========================================================================= */
+    function setTheme(theme) {
+      const valid = ["sakura", "cyber", "shonen"];
+      const chosen = valid.includes(theme) ? theme : "sakura";
+      document.body.setAttribute("data-theme", chosen);
+      document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.themeChoice === chosen);
+      });
+      try { localStorage.setItem("anime_arc_theme", chosen); } catch (e) {}
+    }
+
+    /* =========================================================================
+       2. APPLY CONFIG & VISUAL NOVEL TYPEWRITER
+       ========================================================================= */
+    let typeTimer = null;
+
+    function typeText(text, targetEl) {
+      clearInterval(typeTimer);
+      targetEl.textContent = "";
+      let i = 0;
+      typeTimer = setInterval(() => {
+        if (i < text.length) {
+          targetEl.textContent += text.charAt(i);
+          i++;
+        } else {
+          clearInterval(typeTimer);
+        }
+      }, 24);
+    }
+
+    function applyConfig() {
+      document.title = `OUR ANIME ARC — ${CONFIG.nameYou} & ${CONFIG.namePartner}`;
+      document.getElementById("hero-arc-badge").textContent = CONFIG.heroArcBadge;
+      document.getElementById("hero-subtitle").textContent = CONFIG.heroSubtitle;
+      document.getElementById("char1-name").textContent = CONFIG.nameYou;
+      document.getElementById("char2-name").textContent = CONFIG.namePartner;
+      document.getElementById("letter-content").textContent = CONFIG.letter.replace(/\{namePartner\}/g, CONFIG.namePartner).replace(/\{nameYou\}/g, CONFIG.nameYou);
+      document.getElementById("site-footer").innerHTML =
+        `⛩️ OUR ANIME ARC — Made with 💖 for ${escapeHtml(CONFIG.nameYou)} &amp; ${escapeHtml(CONFIG.namePartner)} • To Be Continued`;
+
+      // Init Visual Novel
+      const vnSpeaker = document.getElementById("vn-speaker");
+      const vnOut = document.getElementById("vn-text-output");
+      const vnChoices = document.getElementById("vn-choices");
+
+      vnSpeaker.textContent = CONFIG.visualNovel.speaker || CONFIG.namePartner;
+      typeText(CONFIG.visualNovel.openingLine, vnOut);
+
+      vnChoices.innerHTML = CONFIG.visualNovel.choices
+        .map(
+          (ch, idx) => `
+          <button type="button" class="btn ${idx === 0 ? "btn-primary" : "btn-accent"}" data-choice-idx="${idx}">
+            ${escapeHtml(ch.label)}
+          </button>
+        `
+        )
+        .join("");
+
+      vnChoices.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const picked = CONFIG.visualNovel.choices[Number(btn.dataset.choiceIdx)];
+          if (!picked) return;
+          vnSpeaker.textContent = picked.responseSpeaker || CONFIG.namePartner;
+          typeText(picked.responseText, vnOut);
+          spawnBurst(18);
+        });
+      });
+    }
+
+    /* =========================================================================
+       3. LIVE RELATIONSHIP COUNTER & BOND LEVEL BAR
+       ========================================================================= */
+    function updateStatusCounter() {
+      const start = parseStart(CONFIG.startDate).getTime();
+      const now = Date.now();
+      const diff = Math.max(0, now - start);
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById("cnt-days").textContent = days;
+      document.getElementById("cnt-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cnt-minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("cnt-seconds").textContent = String(seconds).padStart(2, "0");
+
+      // Bond level = years + 1, progress = % through current 365-day year
+      const sD = parseStart(CONFIG.startDate), nD = new Date();
+      const at = (y) => { const a = new Date(sD); a.setFullYear(sD.getFullYear() + y); return a; };
+      let yrs = Math.max(0, nD.getFullYear() - sD.getFullYear());
+      if (yrs > 0 && at(yrs) > nD) yrs -= 1;
+      const bondLevel = yrs + 1;
+      const pct = Math.min(100, Math.max(0, Math.floor(((nD - at(yrs)) / (at(yrs + 1) - at(yrs))) * 100)));
+      document.getElementById("bond-level-text").textContent = `BOND LV. ${bondLevel}`;
+      document.getElementById("bond-pct-text").textContent = `${pct}%`;
+      document.getElementById("bond-bar-fill").style.width = `${pct}%`;
+    }
+
+    /* =========================================================================
+       4. EPISODE GUIDE / STORY ARC
+       ========================================================================= */
+    function renderEpisodes() {
+      const list = document.getElementById("episode-list");
+      list.innerHTML = CONFIG.episodes
+        .map(
+          (item, i) => `
+          <article class="ep-card ${i === 0 ? "open" : ""}">
+            <button type="button" class="ep-head">
+              <div class="ep-left">
+                <span class="ep-num">${escapeHtml(item.ep)}</span>
+                <div>
+                  <div class="ep-title">${escapeHtml(item.title)}</div>
+                  <div class="ep-date">${escapeHtml(item.date)}</div>
+                </div>
+              </div>
+              <span class="ep-arrow">▾</span>
+            </button>
+            <div class="ep-body">${escapeHtml(item.synopsis)}</div>
+          </article>
+        `
+        )
+        .join("");
+
+      list.querySelectorAll(".ep-head").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.parentElement.classList.toggle("open");
+        });
+      });
+    }
+
+    /* =========================================================================
+       5. MANGA PANEL GALLERY & LIGHTBOX
+       ========================================================================= */
+    function renderMangaGallery() {
+      const grid = document.getElementById("manga-grid");
+      grid.innerHTML = CONFIG.mangaPanels
+        .map((panel, idx) => {
+          const imgSrc = panel.src && panel.src.trim() !== ""
+            ? panel.src
+            : createMangaSvg(panel, idx);
+          return `
+            <article class="panel-card" data-panel-idx="${idx}">
+              <div class="panel-img-wrap">
+                <img src="${imgSrc}" alt="${escapeHtml(panel.title)}" loading="lazy" />
+              </div>
+              <div class="speech-bubble">${escapeHtml(panel.bubble)}</div>
+              <div class="panel-meta">
+                <span>${escapeHtml(panel.chapter)} • ${escapeHtml(panel.title)}</span>
+                <span>${escapeHtml(panel.date)}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      const lb = document.getElementById("lightbox");
+      grid.querySelectorAll(".panel-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.panelIdx);
+          const p = CONFIG.mangaPanels[idx];
+          document.getElementById("lb-img").src =
+            p.src && p.src.trim() !== "" ? p.src : createMangaSvg(p, idx);
+          document.getElementById("lb-bubble").textContent = p.bubble;
+          document.getElementById("lb-meta").innerHTML =
+            `<span>${escapeHtml(p.chapter)} • ${escapeHtml(p.title)}</span><span>${escapeHtml(p.date)}</span>`;
+          lb.classList.add("open");
+        });
+      });
+
+      document.getElementById("lb-close").addEventListener("click", () => lb.classList.remove("open"));
+      lb.addEventListener("click", (e) => {
+        if (e.target === lb) lb.classList.remove("open");
+      });
+    }
+
+    /* =========================================================================
+       6. MINI-GAME GACHA KUPON KENCAN (LOCALSTORAGE)
+       ========================================================================= */
+    const GACHA_KEY = "anime_arc_gacha_inv_v1";
+
+    function loadInventory() {
+      try {
+        const raw = localStorage.getItem(GACHA_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveInventory(list) {
+      try { localStorage.setItem(GACHA_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function rarityColor(r) {
+      if (r === "SSR") return "#ffe066";
+      if (r === "SR") return "#d0a8ff";
+      return "#90e0ef";
+    }
+
+    function renderInventory() {
+      const inv = loadInventory();
+      document.getElementById("inv-count").textContent = String(inv.length);
+      const grid = document.getElementById("inventory-grid");
+      if (inv.length === 0) {
+        grid.innerHTML = `<div style="font-size: 0.84rem; color: var(--ink-soft);">Belum ada kupon. Yuk summon sekarang!</div>`;
+        return;
+      }
+      grid.innerHTML = inv
+        .map(
+          (item) => `
+          <div class="inv-item">
+            <span class="inv-rarity" style="background: ${rarityColor(item.rarity)};">${escapeHtml(item.rarity)}</span>
+            <div style="font-weight: 900;">${escapeHtml(item.title)}</div>
+            <div style="font-size: 0.78rem; color: var(--ink-soft); margin-top: 2px;">${escapeHtml(item.desc)}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function rollRarity() {
+      const roll = Math.random() * 100;
+      if (roll < 15) return "SSR";
+      if (roll < 50) return "SR";
+      return "R";
+    }
+
+    function initGacha() {
+      renderInventory();
+      const machine = document.getElementById("gacha-machine");
+      const btn = document.getElementById("btn-summon");
+
+      btn.addEventListener("click", () => {
+        btn.disabled = true;
+        machine.classList.remove("shaking");
+        void machine.offsetWidth;
+        machine.classList.add("shaking");
+
+        setTimeout(() => {
+          const r = rollRarity();
+          const candidates = CONFIG.gachaPool.filter((c) => c.rarity === r);
+          const pick = candidates[Math.floor(Math.random() * candidates.length)] || CONFIG.gachaPool[0];
+
+          machine.innerHTML = `
+            <div class="gacha-result-card ${pick.rarity}">
+              <div style="font-size: 0.75rem; font-weight: 900; letter-spacing: 0.1em;">★ ${pick.rarity} REWARD ★</div>
+              <div style="font-size: 1.15rem; font-weight: 900; margin: 4px 0;">${escapeHtml(pick.title)}</div>
+              <div style="font-size: 0.84rem; font-weight: 600;">${escapeHtml(pick.desc)}</div>
+            </div>
+          `;
+
+          const inv = loadInventory();
+          inv.unshift(pick);
+          saveInventory(inv.slice(0, 30));
+          renderInventory();
+          spawnBurst(pick.rarity === "SSR" ? 28 : 14);
+          btn.disabled = false;
+        }, 460);
+      });
+
+      document.getElementById("btn-clear-inv").addEventListener("click", () => {
+        saveInventory([]);
+        renderInventory();
+      });
+    }
+
+    /* =========================================================================
+       7. SECRET LOVE LETTER SCROLL
+       ========================================================================= */
+    function initLetter() {
+      const trigger = document.getElementById("letter-trigger");
+      const content = document.getElementById("letter-content");
+      const cta = document.getElementById("letter-cta");
+
+      const toggle = () => {
+        const isOpen = content.classList.toggle("open");
+        cta.textContent = isOpen
+          ? "Scroll Terbuka — Klik untuk Menutup"
+          : "Klik untuk Membuka Scroll Surat Cinta";
+        if (isOpen) spawnBurst(16);
+      };
+
+      trigger.addEventListener("click", toggle);
+      trigger.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    }
+
+    /* =========================================================================
+       8. NEXT SEASON ARC (WISH LIST / LOCALSTORAGE)
+       ========================================================================= */
+    const WISH_KEY = "anime_arc_wishes_v1";
+
+    function loadWishes() {
+      try {
+        const raw = localStorage.getItem(WISH_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [...CONFIG.defaultWishes];
+    }
+
+    function saveWishes(list) {
+      try { localStorage.setItem(WISH_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function renderWishes() {
+      const items = loadWishes();
+      const ul = document.getElementById("wish-list");
+      ul.innerHTML = items
+        .map(
+          (w, i) => `
+          <li class="wish-item ${w.done ? "done" : ""}">
+            <div class="wish-left" data-wish-toggle="${i}">
+              <span>${w.done ? "✅" : "⬜"}</span>
+              <span class="wish-text">${escapeHtml(w.text)}</span>
+            </div>
+            <button type="button" class="wish-del" data-wish-del="${i}" aria-label="Hapus">×</button>
+          </li>
+        `
+        )
+        .join("");
+
+      ul.querySelectorAll("[data-wish-toggle]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const data = loadWishes();
+          const idx = Number(el.dataset.wishToggle);
+          data[idx].done = !data[idx].done;
+          saveWishes(data);
+          renderWishes();
+        });
+      });
+
+      ul.querySelectorAll("[data-wish-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const data = loadWishes();
+          data.splice(Number(btn.dataset.wishDel), 1);
+          saveWishes(data);
+          renderWishes();
+        });
+      });
+    }
+
+    function initWishList() {
+      renderWishes();
+      document.getElementById("wish-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("wish-input");
+        const val = input.value.trim();
+        if (!val) return;
+        const data = loadWishes();
+        data.unshift({ text: val, done: false });
+        saveWishes(data);
+        input.value = "";
+        renderWishes();
+      });
+    }
+
+    /* =========================================================================
+       9. LIGHTWEIGHT SAKURA / HEART FX CANVAS (MAX 24 PARTICLES)
+       ========================================================================= */
+    const fxCanvas = document.getElementById("fx-canvas");
+    const fxCtx = fxCanvas.getContext("2d");
+    let petals = [];
+
+    function resizeFx() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+
+    function initPetals() {
+      if (prefersReducedMotion) return;
+      resizeFx();
+      window.addEventListener("resize", resizeFx);
+      petals = Array.from({ length: 16 }, () => ({
+        x: Math.random() * fxCanvas.width,
+        y: Math.random() * fxCanvas.height,
+        r: 4 + Math.random() * 4,
+        vy: 0.5 + Math.random() * 0.9,
+        vx: (Math.random() - 0.5) * 0.6,
+        rot: Math.random() * Math.PI * 2,
+        heart: false
+      }));
+      animatePetals();
+    }
+
+    function spawnBurst(count) {
+      for (let i = 0; i < count; i++) {
+        petals.push({
+          x: fxCanvas.width * (0.3 + Math.random() * 0.4),
+          y: fxCanvas.height * 0.35,
+          r: 6 + Math.random() * 5,
+          vy: -2.5 - Math.random() * 2.5,
+          vx: (Math.random() - 0.5) * 5,
+          rot: 0,
+          heart: true,
+          life: 70
+        });
+      }
+      if (petals.length > 55) petals = petals.slice(-55);
+    }
+
+    function animatePetals() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      const color = cachedVar(document.body, "--petal", "#ff85ad");
+
+      for (let i = petals.length - 1; i >= 0; i--) {
+        const p = petals[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += 0.025;
+
+        if (p.heart) {
+          p.vy += 0.14;
+          p.life -= 1;
+          if (p.life <= 0) {
+            petals.splice(i, 1);
+            continue;
+          }
+          fxCtx.font = `${p.r * 2}px sans-serif`;
+          fxCtx.fillText("💖", p.x, p.y);
+        } else {
+          if (p.y > fxCanvas.height + 12) {
+            p.y = -12;
+            p.x = Math.random() * fxCanvas.width;
+          }
+          fxCtx.save();
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate(p.rot);
+          fxCtx.fillStyle = color;
+          fxCtx.globalAlpha = 0.55;
+          fxCtx.beginPath();
+          fxCtx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+        }
+      }
+      requestAnimationFrame(animatePetals);
+    }
+
+    /* =========================================================================
+       10. BUILT-IN MUSIC BOX (WEB AUDIO API — SOFT ANIME MELODY)
+       ========================================================================= */
+    let audioCtx = null;
+    let isBgmPlaying = false;
+    let bgmTimer = null;
+
+    const ANIME_MELODY = [
+      [523.25, 0.35], [587.33, 0.35], [659.25, 0.5], [783.99, 0.5],
+      [659.25, 0.35], [587.33, 0.35], [523.25, 0.7],
+      [440.00, 0.35], [523.25, 0.35], [659.25, 0.5], [587.33, 0.7],
+      [493.88, 0.35], [523.25, 0.35], [587.33, 0.5], [523.25, 0.9]
+    ];
+
+    function playBgmLoop() {
+      if (!isBgmPlaying) return;
+      const AudioC = window.AudioContext || window.webkitAudioContext;
+      if (!AudioC) return;
+      if (!audioCtx) audioCtx = new AudioC();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+
+      let cursor = audioCtx.currentTime + 0.05;
+      ANIME_MELODY.forEach(([freq, dur]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, cursor);
+
+        gain.gain.setValueAtTime(0.0001, cursor);
+        gain.gain.exponentialRampToValueAtTime(0.08, cursor + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, cursor + dur - 0.02);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(cursor);
+        osc.stop(cursor + dur);
+        cursor += dur;
+      });
+
+      const ms = ANIME_MELODY.reduce((s, n) => s + n[1] * 1000, 0) + 500;
+      bgmTimer = setTimeout(playBgmLoop, ms);
+    }
+
+    function initMusicBox() {
+      const btn = document.getElementById("music-toggle");
+      const icon = document.getElementById("music-icon");
+      const label = document.getElementById("music-label");
+
+      btn.addEventListener("click", () => {
+        isBgmPlaying = !isBgmPlaying;
+        btn.classList.toggle("playing", isBgmPlaying);
+        icon.textContent = isBgmPlaying ? "❚❚" : "▶";
+        label.textContent = isBgmPlaying ? "ON" : "BGM";
+        if (isBgmPlaying) playBgmLoop();
+        else clearTimeout(bgmTimer);
+      });
+    }
+
+    /* =========================================================================
+       BOOTSTRAP
+       ========================================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+        btn.addEventListener("click", () => setTheme(btn.dataset.themeChoice));
+      });
+      try {
+        setTheme(localStorage.getItem("anime_arc_theme") || CONFIG.defaultTheme);
+      } catch (e) {
+        setTheme(CONFIG.defaultTheme);
+      }
+
+      applyConfig();
+      updateStatusCounter();
+      setInterval(updateStatusCounter, 1000);
+      renderEpisodes();
+      renderMangaGallery();
+      initGacha();
+      initLetter();
+      initWishList();
+      initPetals();
+      initMusicBox();
+    });
+  </script>
+</body>
+</html>

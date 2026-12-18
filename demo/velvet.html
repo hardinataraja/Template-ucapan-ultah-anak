@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELVET &amp; CHAMPAGNE CLUB — VIP Anniversary Lounge</title>
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & 3 GLAMOUR THEMES (GPU-FRIENDLY, ZERO BLUR OVERHEAD)
+       ========================================================================= */
+    :root,
+    [data-theme="noir"] {
+      --bg: #0b090c;
+      --bg-grad: radial-gradient(circle at 20% 0%, #261422 0%, #0b090c 58%);
+      --surface: #161219;
+      --surface-2: #211a26;
+      --ink: #faf5f0;
+      --ink-soft: #b9acb8;
+      --gold: #e7c27d;
+      --gold-bright: #fff0c2;
+      --accent: #d45d79;
+      --border: rgba(231, 194, 125, 0.34);
+      --border-strong: rgba(231, 194, 125, 0.72);
+      --shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      --btn-ink: #120d14;
+      --particle: #e7c27d;
+    }
+
+    [data-theme="couture"] {
+      --bg: #1a0d14;
+      --bg-grad: radial-gradient(circle at 80% 0%, #4b1d35 0%, #1a0d14 60%);
+      --surface: #281420;
+      --surface-2: #361c2c;
+      --ink: #fff4f8;
+      --ink-soft: #dfb8c9;
+      --gold: #f5b8c8;
+      --gold-bright: #ffe6ee;
+      --accent: #ff5c8a;
+      --border: rgba(245, 184, 200, 0.36);
+      --border-strong: rgba(245, 184, 200, 0.8);
+      --shadow: 0 14px 32px rgba(15, 3, 10, 0.55);
+      --btn-ink: #220b15;
+      --particle: #f5b8c8;
+    }
+
+    [data-theme="gala"] {
+      --bg: #081512;
+      --bg-grad: radial-gradient(circle at 50% 0%, #163b32 0%, #081512 60%);
+      --surface: #0f241f;
+      --surface-2: #17352e;
+      --ink: #f3f7f4;
+      --ink-soft: #adc4ba;
+      --gold: #d9be75;
+      --gold-bright: #f7ebc2;
+      --accent: #2ec4b6;
+      --border: rgba(217, 190, 117, 0.34);
+      --border-strong: rgba(217, 190, 117, 0.78);
+      --shadow: 0 14px 32px rgba(2, 10, 8, 0.58);
+      --btn-ink: #081512;
+      --particle: #d9be75;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Optima", "Didot", "Palatino Linotype", "Book Antiqua", Georgia, system-ui, serif;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh; min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .sans {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    #spark-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* =========================================================================
+       2. TOP VIP BAR
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      max-width: 1040px;
+      margin: 10px auto 0;
+      padding: 0 16px;
+    }
+
+    .topbar-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 8px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .nav-mini {
+      display: none;
+      gap: 14px;
+    }
+
+    .nav-mini a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    .nav-mini a:hover {
+      color: var(--gold-bright);
+    }
+
+    @media (min-width: 820px) {
+      .nav-mini { display: flex; }
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .theme-switch {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .theme-btn.active {
+      background: var(--gold);
+      color: var(--btn-ink);
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--gold-bright);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .chip-btn:hover {
+      background: var(--gold);
+      color: var(--btn-ink);
+    }
+
+    .chip-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* =========================================================================
+       3. CARDS, BUTTONS & SECTION HEADERS
+       ========================================================================= */
+    section {
+      margin-top: 44px;
+      scroll-margin-top: 84px;
+    }
+
+    .lounge-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    @media (min-width: 720px) {
+      .lounge-card { padding: 32px 30px; }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .sec-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.65rem, 4vw, 2.45rem);
+      font-weight: 600;
+      margin-top: 10px;
+      line-height: 1.15;
+    }
+
+    .sec-head p {
+      margin-top: 6px;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-bright);
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--btn-ink);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(231, 194, 125, 0.28);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.16s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* =========================================================================
+       4. VIP PASS / BOARDING GATE HERO
+       ========================================================================= */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    @media (min-width: 840px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 34px;
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 5.2vw, 3.55rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin-top: 14px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-bright);
+    }
+
+    .hero-sub {
+      margin-top: 12px;
+      font-size: 0.98rem;
+      color: var(--ink-soft);
+      max-width: 520px;
+    }
+
+    .counter-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+      max-width: 440px;
+    }
+
+    .cnt-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .cnt-num {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+
+    .cnt-lbl {
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* Interactive VIP Pass Ticket */
+    .vip-pass {
+      background: linear-gradient(145deg, var(--surface-2), var(--surface));
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px 20px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+
+    .vip-pass:hover {
+      transform: translateY(-3px);
+    }
+
+    .vip-pass-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed var(--border-strong);
+      padding-bottom: 12px;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .vip-pass-names {
+      font-size: 1.65rem;
+      font-weight: 600;
+      margin-top: 16px;
+      color: var(--ink);
+    }
+
+    .vip-pass-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    .vip-stamp {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      border: 2.5px solid var(--accent);
+      color: var(--accent);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transform: rotate(-14deg) scale(0.75);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+      pointer-events: none;
+      background: rgba(11, 9, 12, 0.75);
+    }
+
+    .vip-pass.stamped .vip-stamp {
+      opacity: 1;
+      transform: rotate(-14deg) scale(1);
+    }
+
+    .vip-hint {
+      margin-top: 14px;
+      font-size: 0.74rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.08em;
+    }
+
+    /* =========================================================================
+       5. INTERACTIVE LOVE DECK (FLIP & SWIPE-FRIENDLY)
+       ========================================================================= */
+    .deck-shell {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .deck-stage {
+      perspective: 1000px;
+      min-height: 290px;
+      position: relative;
+      touch-action: pan-y;
+    }
+
+    .deck-card {
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      border: 1.5px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 28px 24px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-style: preserve-3d;
+      transition: transform 0.48s cubic-bezier(0.34, 1.3, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .deck-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .deck-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .deck-face.back {
+      position: absolute;
+      inset: 0;
+      padding: 28px 24px;
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(160deg, var(--surface), var(--surface-2));
+      border-radius: 20px;
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* =========================================================================
+       6. MINI-GAME 1: CHAMPAGNE & HEART CATCH (30s ARCADE)
+       ========================================================================= */
+    .game-arena {
+      position: relative;
+      height: 300px;
+      border-radius: 18px;
+      border: 1.5px solid var(--border-strong);
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--bg) 100%);
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .hud-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: var(--gold-bright);
+    }
+
+    .drop-item {
+      position: absolute;
+      top: -42px;
+      font-size: 1.9rem;
+      line-height: 1;
+      padding: 6px;
+      cursor: pointer;
+      will-change: transform;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+    }
+
+    .game-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 9, 12, 0.82);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 10px;
+    }
+
+    .game-overlay.hidden {
+      display: none;
+    }
+
+    .vip-unlock-banner {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1.5px solid var(--gold);
+      background: var(--surface-2);
+      color: var(--gold-bright);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .vip-unlock-banner.show {
+      display: block;
+    }
+
+    /* =========================================================================
+       7. MINI-GAME 2: GLAMOUR WHEEL OF DATES (SVG SPIN)
+       ========================================================================= */
+    .wheel-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 760px) {
+      .wheel-layout { grid-template-columns: 1fr 1fr; }
+    }
+
+    .wheel-box {
+      position: relative;
+      width: 270px;
+      height: 270px;
+      margin: 0 auto;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 13px solid transparent;
+      border-right: 13px solid transparent;
+      border-top: 24px solid var(--gold-bright);
+      z-index: 4;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+    }
+
+    #date-wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      transition: transform 3.4s cubic-bezier(0.17, 0.89, 0.24, 1);
+      will-change: transform;
+    }
+
+    .wheel-result {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* =========================================================================
+       8. EDITORIAL PHOTO SHOWCASE + FILTER TABS + LIGHTBOX
+       ========================================================================= */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 16px;
+    }
+
+    .photo-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .photo-title {
+      margin-top: 9px;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .photo-cat {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 5, 8, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lb-box {
+      background: var(--surface);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      padding: 16px;
+      position: relative;
+    }
+
+    .lb-box img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+      background: var(--surface-2);
+    }
+
+    .lb-close {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       9. SECRET VAULT LETTER & WISH LIST (LOCALSTORAGE)
+       ========================================================================= */
+    .vault-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .pass-input {
+      width: 150px;
+      text-align: center;
+      letter-spacing: 0.25em;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--gold-bright);
+      outline: none;
+    }
+
+    .vault-letter {
+      display: none;
+      margin-top: 18px;
+      padding: 22px;
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      white-space: pre-line;
+      font-size: 0.98rem;
+      line-height: 1.8;
+    }
+
+    .vault-letter.open { display: block; }
+
+    .wish-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .wish-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .wish-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wish-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.92rem;
+    }
+
+    .wish-item.done span {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--gold);
+      color: var(--btn-ink);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      z-index: 200;
+      transition: transform 0.25s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    footer {
+      text-align: center;
+      padding: 36px 16px 56px;
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+    }
+    @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body data-theme="noir">
+  <canvas id="spark-canvas" aria-hidden="true"></canvas>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-box">
+      <a href="#top" class="brand">
+        <span>🥂</span>
+        <span id="brand-name">Velvet &amp; Champagne</span>
+      </a>
+
+      <nav class="nav-mini sans">
+        <a href="#deck">Love Deck</a>
+        <a href="#arcade">Arcade</a>
+        <a href="#wheel">Wheel</a>
+        <a href="#gallery">Galeri</a>
+        <a href="#vault">Vault</a>
+      </nav>
+
+      <div class="top-actions sans">
+        <div class="theme-switch" role="group" aria-label="Tema Glamour">
+          <button type="button" class="theme-btn active" data-theme-val="noir">Champagne Noir</button>
+          <button type="button" class="theme-btn" data-theme-val="couture">Rose Couture</button>
+          <button type="button" class="theme-btn" data-theme-val="gala">Emerald Gala</button>
+        </div>
+        <button type="button" class="chip-btn" id="audio-btn">♪ Lounge</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <!-- 1. VIP PASS / BOARDING GATE HERO -->
+    <section class="lounge-card">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow" id="hero-eyebrow">VIP Lounge • Private Anniversary</span>
+          <h1 class="hero-title" id="hero-headline">
+            Malam Paling <em>Glamour</em> untuk Kita Berdua
+          </h1>
+          <p class="hero-sub" id="hero-sub"></p>
+
+          <div class="counter-row sans">
+            <div class="cnt-pill"><div class="cnt-num" id="c-days">0</div><div class="cnt-lbl">Hari</div></div>
+            <div class="cnt-pill"><div class="cnt-num" id="c-hours">00</div><div class="cnt-lbl">Jam</div></div>
+            <div class="cnt-pill"><div class="cnt-num" id="c-mins">00</div><div class="cnt-lbl">Menit</div></div>
+          </div>
+
+          <div class="hero-cta sans">
+            <a href="#arcade" class="btn-gold">Main Champagne Catch</a>
+            <a href="#wheel" class="btn-ghost">Spin Date Wheel</a>
+          </div>
+        </div>
+
+        <div class="vip-pass" id="vip-pass" role="button" tabindex="0">
+          <div class="vip-pass-top sans">
+            <span>ALL-ACCESS VIP PASS</span>
+            <span id="pass-code">VC-2026</span>
+          </div>
+          <div class="vip-pass-names" id="pass-names">Nama Kamu &amp; Pasangan</div>
+          <div class="vip-pass-meta sans">
+            <span id="pass-nicknames">Panggilan: Sayang</span>
+            <span id="pass-date">Sejak 18 Des 2023</span>
+          </div>
+          <div class="vip-hint sans" id="vip-hint">Tap kartu ini untuk memberi stempel VIP ✨</div>
+          <div class="vip-stamp" id="vip-stamp">VIP VERIFIED</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE LOVE DECK -->
+    <section class="lounge-card" id="deck">
+      <div class="sec-head">
+        <span class="eyebrow">Interactive Deck</span>
+        <h2>Love Deck — Flip &amp; Swipe</h2>
+        <p>Tap kartu untuk membalik memori rahasia, atau geser kiri/kanan di layar sentuh.</p>
+      </div>
+
+      <div class="deck-shell">
+        <div class="deck-stage" id="deck-stage">
+          <div class="deck-card" id="deck-card">
+            <div class="deck-face">
+              <div class="eyebrow" id="deck-tag">Chapter 01</div>
+              <h3 style="font-size: 1.55rem; margin-top: 12px;" id="deck-title"></h3>
+              <p style="color: var(--ink-soft); margin-top: 10px;" id="deck-story"></p>
+              <div class="sans" style="font-size: 0.76rem; color: var(--gold); margin-top: 16px;">
+                Tap untuk buka Secret Memory ↻
+              </div>
+            </div>
+            <div class="deck-face back">
+              <div>
+                <div class="eyebrow">Secret Memory</div>
+                <p style="font-size: 1.05rem; font-style: italic; margin-top: 14px;" id="deck-secret"></p>
+              </div>
+              <div class="sans" style="font-size: 0.76rem; color: var(--gold);">
+                Tap lagi untuk kembali ke depan ↻
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-controls sans">
+          <button type="button" class="btn-ghost" id="deck-prev">← Prev</button>
+          <span id="deck-counter" style="font-size: 0.82rem; color: var(--gold-bright); font-weight: 700;">1 / 4</span>
+          <button type="button" class="btn-gold" id="deck-next">Next Card →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MINI-GAME 1: CHAMPAGNE & HEART CATCH -->
+    <section class="lounge-card" id="arcade">
+      <div class="sec-head">
+        <span class="eyebrow">Mini-Game 01 • 30 Detik</span>
+        <h2>Champagne &amp; Heart Catch</h2>
+        <p>Tap hati emas &amp; gelas sampanye untuk combo skor! Hindari pecahan kaca (💔).</p>
+      </div>
+
+      <div class="game-hud sans">
+        <span class="hud-pill">Skor: <span id="g-score">0</span></span>
+        <span class="hud-pill">Combo: <span id="g-combo">0</span>x</span>
+        <span class="hud-pill">Waktu: <span id="g-time">30</span>s</span>
+        <span class="hud-pill">Best: <span id="g-best">0</span></span>
+      </div>
+
+      <div class="game-arena" id="game-arena">
+        <div class="game-overlay" id="game-overlay">
+          <div style="font-size: 2rem;">🥂✨</div>
+          <div style="font-size: 1.25rem; font-weight: 700;" id="game-overlay-title">Siap Raih Skor 120+ VIP?</div>
+          <p class="sans" style="font-size: 0.86rem; color: var(--ink-soft); max-width: 340px;">
+            Tangkap 🥂 (+15) dan 💛 (+20). Jangan sentuh 💔 (-15 &amp; reset combo).
+          </p>
+          <button type="button" class="btn-gold sans" id="start-game-btn">Mulai 30s Arcade</button>
+        </div>
+      </div>
+
+      <div class="vip-unlock-banner" id="vip-unlock-banner"></div>
+    </section>
+
+    <!-- 4. MINI-GAME 2: GLAMOUR WHEEL OF DATES -->
+    <section class="lounge-card" id="wheel">
+      <div class="sec-head">
+        <span class="eyebrow">Mini-Game 02 • Spin to Win</span>
+        <h2>Glamour Wheel of Dates</h2>
+        <p>Putar roda keberuntungan untuk menentukan rencana kencan malam ini.</p>
+      </div>
+
+      <div class="wheel-layout">
+        <div class="wheel-box">
+          <div class="wheel-pointer"></div>
+          <svg id="date-wheel" viewBox="0 0 240 240" aria-label="Roda Date Night"></svg>
+        </div>
+
+        <div class="wheel-result">
+          <div class="eyebrow">Pilihan Malam Ini</div>
+          <h3 id="wheel-result-title" style="font-size: 1.45rem; margin-top: 12px;">Belum Diputar</h3>
+          <p id="wheel-result-desc" class="sans" style="font-size: 0.88rem; color: var(--ink-soft); margin-top: 6px;">
+            Klik tombol Spin untuk mengacak ide kencan fancy.
+          </p>
+          <div class="vault-row sans">
+            <button type="button" class="btn-gold" id="spin-wheel-btn">🎡 Spin Wheel</button>
+            <button type="button" class="btn-ghost" id="save-wheel-btn">+ Simpan ke Wish List</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EDITORIAL PHOTO SHOWCASE -->
+    <section class="lounge-card" id="gallery">
+      <div class="sec-head">
+        <span class="eyebrow">Editorial Showcase</span>
+        <h2>Galeri Kenangan Glamour</h2>
+        <p>Filter momen favorit lalu klik foto untuk melihat detail.</p>
+      </div>
+
+      <div class="filter-tabs sans" id="filter-tabs"></div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- 6. SECRET VAULT LETTER & WISH LIST -->
+    <section class="lounge-card" id="vault">
+      <div class="sec-head">
+        <span class="eyebrow">Private Vault</span>
+        <h2>Surat Rahasia &amp; Wish List</h2>
+        <p>Masukkan PIN 4-digit (atau klik Break Gold Seal) untuk membuka surat cinta.</p>
+      </div>
+
+      <div class="vault-row sans">
+        <input type="text" class="pass-input" id="vault-pin" maxlength="4" placeholder="PIN" aria-label="PIN 4 digit" />
+        <button type="button" class="btn-gold" id="unlock-pin-btn">Buka Vault</button>
+        <button type="button" class="btn-ghost" id="break-seal-btn">Break Gold Seal</button>
+      </div>
+      <div class="sans" style="text-align: center; font-size: 0.78rem; color: var(--gold); margin-top: 8px;" id="vault-hint"></div>
+      <div class="vault-letter" id="vault-letter"></div>
+
+      <hr style="border: none; border-top: 1px solid var(--border); margin: 28px 0 22px;" />
+
+      <h3 style="font-size: 1.35rem; margin-bottom: 10px;">✨ Future Wish List &amp; Itinerary</h3>
+      <form class="wish-form sans" id="wish-form">
+        <input type="text" class="wish-input" id="wish-input" placeholder="Tambah rencana kencan atau impian..." required maxlength="140" />
+        <button type="submit" class="btn-gold">+ Tambah</button>
+      </form>
+      <ul class="wish-list sans" id="wish-list"></ul>
+      <div class="vault-row sans" style="justify-content: flex-start; margin-top: 14px;">
+        <button type="button" class="btn-ghost" id="export-wish-btn">Export TXT</button>
+        <button type="button" class="btn-ghost" id="reset-wish-btn">Reset Bawaan</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-box">
+      <button type="button" class="lb-close" id="lb-close">×</button>
+      <img id="lb-img" src="" alt="Foto diperbesar" />
+      <h3 id="lb-title" style="font-size: 1.35rem; margin-top: 12px;"></h3>
+      <p id="lb-caption" class="sans" style="font-size: 0.88rem; color: var(--ink-soft); margin-top: 4px;"></p>
+    </div>
+  </div>
+
+  <div class="toast sans" id="toast" role="status"></div>
+  <footer id="footer" class="sans"></footer>
+
+  <script>
+    /* =========================================================================
+       PUSAT KUSTOMISASI PEMBELI (CONFIG) — EDIT BAGIAN INI SAJA!
+       ========================================================================= */
+        /* === Helper umum (perbaikan) === */
+    const parseStart = (v) => new Date(/T/.test(String(v)) ? v : v + "T00:00:00");
+    const __cv = {};
+    function cachedVar(el, name, fb) {
+      const now = performance.now(), c = __cv[name];
+      if (c && now - c.t < 1000) return c.v;
+      const v = getComputedStyle(el).getPropertyValue(name).trim() || fb;
+      __cv[name] = { v, t: now };
+      return v;
+    }
+    const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const CONFIG = {
+      coupleNames: "Nama Pasangan 1 & Nama Pasangan 2",
+      nicknames: "Beb, Sayang",
+      anniversaryDate: "2023-12-18T00:00:00",
+      headline: "Malam Paling <em>Glamour</em> untuk Kita Berdua",
+      subtitle: "Selamat datang di VIP Lounge pribadi kita. Mainkan mini-game, putar roda kencan, dan buka surat di vault.",
+      vipPassCode: "VC-2026",
+      vaultPin: "", // kosongkan = otomatis BULAN+TANGGAL (MMDD) dari anniversaryDate,
+      vaultHint: "Petunjuk PIN: bulan & tanggal anniversary kita (4 angka, MMDD)",
+      defaultTheme: "noir", // "noir" | "couture" | "gala"
+      musicLabel: "Lounge",
+      bonusVipMessage: "🥂 VIP UNLOCKED! Kamu berhak atas 1x cocktail/mocktail spesial + peluk VIP tanpa batas malam ini!",
+
+      chapters: [
+        {
+          tag: "Chapter 01",
+          title: "First Spark di Rooftop",
+          story: "Obrolan singkat yang berubah jadi malam panjang penuh tawa dan lampu kota.",
+          secret: "Jujur, aku sempat grogi pas pertama kali nyapa kamu—tapi senyummu langsung bikin tenang."
+        },
+        {
+          tag: "Chapter 02",
+          title: "Midnight Drive & Playlist",
+          story: "Kaca mobil terbuka, lagu favorit diputar berulang, dan tidak ada tujuan yang terlalu jauh.",
+          secret: "Setiap kali dengar lagu akustik malam, pikiranku otomatis balik ke perjalanan itu."
+        },
+        {
+          tag: "Chapter 03",
+          title: "Tim Paling Solid",
+          story: "Saling backup saat hari berat, merayakan kemenangan kecil, dan tetap memilih satu sama lain.",
+          secret: "Terima kasih sudah selalu jadi rumah paling elegan dan hangat buatku pulang."
+        },
+        {
+          tag: "Chapter 04",
+          title: "Encore Tahun Ini",
+          story: "Masih banyak meja makan, tiket pesawat, dan perayaan baru yang menunggu kita.",
+          secret: "Happy anniversary, sayang. Best chapters are still ahead of us."
+        }
+      ],
+
+      gallery: [
+        { title: "Golden Hour Toast", category: "Party", caption: "Bersulang untuk satu tahun penuh cerita manis.", src: "", colors: ["#2b1a29", "#e7c27d"] },
+        { title: "Velvet Suit & Dress", category: "Style", caption: "Dress code malam paling berkesan tahun ini.", src: "", colors: ["#3b162a", "#f5b8c8"] },
+        { title: "City Lights Walk", category: "Travel", caption: "Menyusuri sudut kota setelah dinner.", src: "", colors: ["#13352d", "#d9be75"] },
+        { title: "Private Booth", category: "Party", caption: "Foto candid yang paling sering kulihat ulang.", src: "", colors: ["#251b33", "#d45d79"] }
+      ],
+
+      wheelDates: [
+        { label: "Rooftop Dinner", desc: "Candlelight dinner dengan pemandangan lampu kota." },
+        { label: "Jazz & Mocktail", desc: "Live music lounge + minuman favorit berdua." },
+        { label: "Luxury Staycation", desc: "Menginap di hotel impian + sarapan di ranjang." },
+        { label: "Midnight Cinema", desc: "Nonton film pilihan + popcorn truffle." },
+        { label: "Spa & Massage", desc: "Couple spa seharian penuh relaksasi." },
+        { label: "Chef's Table", desc: "Cicipi tasting menu kejutan malam ini." }
+      ],
+
+      secretLetter: `Untuk ${"Sayang"},
+
+Selamat anniversary! Terima kasih sudah membuat setiap hari biasa terasa seperti malam gala yang istimewa.
+
+Kita tidak butuh panggung besar untuk merasa meriah—cukup dua gelas, cerita yang jujur, dan genggaman yang tidak pernah melemah.
+
+Sampai di semua perayaan berikutnya,
+VIP Partner-mu 🥂✨`,
+
+      defaultWishes: [
+        "Dinner di rooftop restoran favorit",
+        "Trip ke Bali / Kyoto berdua",
+        "Foto studio formal hitam-emas"
+      ]
+    };
+
+    /* =========================================================================
+       HELPERS & AUDIO SYNTH (WEB AUDIO API — ZERO EXTERNAL FILES)
+       ========================================================================= */
+    const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+
+    const showToast = (msg) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._tm);
+      showToast._tm = setTimeout(() => t.classList.remove("show"), 2400);
+    };
+
+    let audioCtx = null;
+    let loungeTimer = null;
+    let loungeOn = false;
+
+    function ensureAudio() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playChime(freq = 659.25, dur = 0.22, vol = 0.06) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+
+    const LOUNGE_NOTES = [261.63, 329.63, 392.0, 493.88, 587.33, 493.88, 392.0, 329.63];
+    let loungeIdx = 0;
+    function runLounge() {
+      if (!loungeOn) return;
+      playChime(LOUNGE_NOTES[loungeIdx % LOUNGE_NOTES.length], 0.9, 0.04);
+      loungeIdx++;
+      loungeTimer = setTimeout(runLounge, 650);
+    }
+
+    /* =========================================================================
+       1. THEME & CONFIG INIT
+       ========================================================================= */
+    function setTheme(theme) {
+      const ok = ["noir", "couture", "gala"].includes(theme) ? theme : "noir";
+      document.body.setAttribute("data-theme", ok);
+      document.querySelectorAll(".theme-btn").forEach((b) => b.classList.toggle("active", b.dataset.themeVal === ok));
+      try { localStorage.setItem("vc_theme", ok); } catch {}
+    }
+
+    function applyConfig() {
+      if (!CONFIG.vaultPin) { const d = parseStart(CONFIG.anniversaryDate); CONFIG.vaultPin = String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0"); }
+      document.title = `VELVET & CHAMPAGNE CLUB — ${CONFIG.coupleNames}`;
+      document.getElementById("hero-headline").innerHTML = escapeHtml(CONFIG.headline).replace(/&lt;(\/?)em&gt;/g, "<$1em>");
+      document.getElementById("hero-sub").textContent = CONFIG.subtitle;
+      document.getElementById("pass-code").textContent = CONFIG.vipPassCode;
+      document.getElementById("pass-names").textContent = CONFIG.coupleNames;
+      document.getElementById("pass-nicknames").textContent = `Panggilan: ${CONFIG.nicknames}`;
+      const d = parseStart(CONFIG.anniversaryDate);
+      document.getElementById("pass-date").textContent = isNaN(d)
+        ? "VIP Member"
+        : `Sejak ${d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })}`;
+      document.getElementById("vault-hint").textContent = CONFIG.vaultHint || "";
+      document.getElementById("vault-letter").textContent = CONFIG.secretLetter;
+      document.getElementById("audio-btn").textContent = `♪ ${CONFIG.musicLabel || "Lounge"}`;
+      document.getElementById("footer").textContent =
+        `🥂 ${CONFIG.coupleNames} • ${CONFIG.vipPassCode} • Velvet & Champagne Club`;
+    }
+
+    function updateCounter() {
+      const start = parseStart(CONFIG.anniversaryDate).getTime();
+      const diff = Math.max(0, Date.now() - start);
+      document.getElementById("c-days").textContent = Math.floor(diff / 86400000);
+      document.getElementById("c-hours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("c-mins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+    }
+
+    /* =========================================================================
+       2. VIP PASS STAMP
+       ========================================================================= */
+    function initVipPass() {
+      const pass = document.getElementById("vip-pass");
+      const hint = document.getElementById("vip-hint");
+      const stamp = () => {
+        pass.classList.toggle("stamped");
+        hint.textContent = pass.classList.contains("stamped")
+          ? "Stempel VIP aktif — akses penuh terbuka! 🥂"
+          : "Tap kartu ini untuk memberi stempel VIP ✨";
+        playChime(880, 0.25, 0.07);
+      };
+      pass.addEventListener("click", stamp);
+      pass.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); stamp(); } });
+    }
+
+    /* =========================================================================
+       3. LOVE DECK (FLIP + SWIPE)
+       ========================================================================= */
+    let deckIdx = 0;
+    function renderDeck() {
+      const item = CONFIG.chapters[deckIdx];
+      const card = document.getElementById("deck-card");
+      card.classList.remove("flipped");
+      document.getElementById("deck-tag").textContent = item.tag;
+      document.getElementById("deck-title").textContent = item.title;
+      document.getElementById("deck-story").textContent = item.story;
+      document.getElementById("deck-secret").textContent = `“${item.secret}”`;
+      document.getElementById("deck-counter").textContent = `${deckIdx + 1} / ${CONFIG.chapters.length}`;
+    }
+
+    function initDeck() {
+      renderDeck();
+      const card = document.getElementById("deck-card");
+      card.addEventListener("click", () => {
+        card.classList.toggle("flipped");
+        playChime(587.33, 0.16, 0.05);
+      });
+
+      const next = () => {
+        deckIdx = (deckIdx + 1) % CONFIG.chapters.length;
+        renderDeck();
+        playChime(783.99, 0.14, 0.05);
+      };
+      const prev = () => {
+        deckIdx = (deckIdx - 1 + CONFIG.chapters.length) % CONFIG.chapters.length;
+        renderDeck();
+        playChime(523.25, 0.14, 0.05);
+      };
+      document.getElementById("deck-next").addEventListener("click", next);
+      document.getElementById("deck-prev").addEventListener("click", prev);
+
+      let startX = 0;
+      const stage = document.getElementById("deck-stage");
+      stage.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (dx < -45) next();
+        else if (dx > 45) prev();
+      }, { passive: true });
+    }
+
+    /* =========================================================================
+       4. MINI-GAME 1: CHAMPAGNE & HEART CATCH (30s)
+       ========================================================================= */
+    let gameTimer = null, spawnTimer = null, score = 0, combo = 0, timeLeft = 30, bestScore = 0;
+    try { bestScore = Number(localStorage.getItem("vc_best_score") || 0); } catch {}
+
+    function initArcade() {
+      const arena = document.getElementById("game-arena");
+      const overlay = document.getElementById("game-overlay");
+      const banner = document.getElementById("vip-unlock-banner");
+      document.getElementById("g-best").textContent = bestScore;
+
+      const endGame = () => {
+        clearInterval(gameTimer);
+        clearInterval(spawnTimer);
+        arena.querySelectorAll(".drop-item").forEach((n) => n.remove());
+        if (score > bestScore) {
+          bestScore = score;
+          document.getElementById("g-best").textContent = bestScore;
+          try { localStorage.setItem("vc_best_score", String(bestScore)); } catch {}
+        }
+        document.getElementById("game-overlay-title").textContent = `Selesai! Skor Kamu: ${score}`;
+        document.getElementById("start-game-btn").textContent = "Main Lagi";
+        overlay.classList.remove("hidden");
+
+        if (score >= 120) {
+          banner.textContent = CONFIG.bonusVipMessage;
+          banner.classList.add("show");
+          playChime(987.77, 0.45, 0.08);
+        }
+      };
+
+      const spawnDrop = () => {
+        const r = Math.random();
+        const type = r < 0.22 ? "broken" : r < 0.62 ? "champagne" : "heart";
+        const el = document.createElement("div");
+        el.className = "drop-item";
+        el.textContent = type === "broken" ? "💔" : type === "champagne" ? "🥂" : "💛";
+        const maxX = Math.max(20, arena.clientWidth - 52);
+        el.style.left = `${Math.random() * maxX}px`;
+        let y = -42;
+        const speed = 2.2 + Math.random() * 1.9;
+        arena.appendChild(el);
+
+        const catchHandler = (e) => {
+          e.stopPropagation();
+          if (type === "broken") {
+            score = Math.max(0, score - 15);
+            combo = 0;
+            playChime(196, 0.2, 0.07);
+          } else {
+            combo += 1;
+            const bonus = combo >= 5 ? 10 : 0;
+            score += (type === "heart" ? 20 : 15) + bonus;
+            playChime(type === "heart" ? 880 : 659.25, 0.14, 0.06);
+          }
+          document.getElementById("g-score").textContent = score;
+          document.getElementById("g-combo").textContent = combo;
+          el.remove();
+        };
+        el.addEventListener("pointerdown", catchHandler);
+
+        const fall = () => {
+          if (!el.isConnected) return;
+          y += speed;
+          el.style.transform = `translateY(${y}px)`;
+          if (y > arena.clientHeight + 20) el.remove();
+          else requestAnimationFrame(fall);
+        };
+        requestAnimationFrame(fall);
+      };
+
+      document.getElementById("start-game-btn").addEventListener("click", () => {
+        score = 0; combo = 0; timeLeft = 30;
+        document.getElementById("g-score").textContent = "0";
+        document.getElementById("g-combo").textContent = "0";
+        document.getElementById("g-time").textContent = "30";
+        banner.classList.remove("show");
+        overlay.classList.add("hidden");
+        playChime(783.99, 0.2, 0.06);
+
+        spawnTimer = setInterval(spawnDrop, 620);
+        gameTimer = setInterval(() => {
+          timeLeft -= 1;
+          document.getElementById("g-time").textContent = timeLeft;
+          if (timeLeft <= 0) endGame();
+        }, 1000);
+      });
+    }
+
+    /* =========================================================================
+       5. MINI-GAME 2: GLAMOUR WHEEL OF DATES
+       ========================================================================= */
+    let wheelAngle = 0, lastPickedDate = null;
+
+    function renderWheel() {
+      const svg = document.getElementById("date-wheel");
+      const n = CONFIG.wheelDates.length;
+      const step = 360 / n;
+      const colors = ["#2b1a29", "#d45d79", "#1d2d29", "#9e6b2a", "#361c2c", "#241933"];
+      let html = "";
+
+      CONFIG.wheelDates.forEach((item, i) => {
+        const a1 = (i * step - 90) * Math.PI / 180;
+        const a2 = ((i + 1) * step - 90) * Math.PI / 180;
+        const x1 = 120 + 116 * Math.cos(a1), y1 = 120 + 116 * Math.sin(a1);
+        const x2 = 120 + 116 * Math.cos(a2), y2 = 120 + 116 * Math.sin(a2);
+        const mid = i * step + step / 2;
+        html += `<path d="M120,120 L${x1},${y1} A116,116 0 0,1 ${x2},${y2} Z" fill="${colors[i % colors.length]}" stroke="#e7c27d" stroke-width="1.5"/>`;
+        html += `<text x="120" y="36" fill="#fff0c2" font-size="9.5" font-weight="700" text-anchor="middle" transform="rotate(${mid} 120 120)">${escapeHtml(item.label)}</text>`;
+      });
+      html += `<circle cx="120" cy="120" r="18" fill="#e7c27d" stroke="#120d14" stroke-width="2"/>`;
+      svg.innerHTML = html;
+    }
+
+    function initWheel() {
+      renderWheel();
+      const wheel = document.getElementById("date-wheel");
+      document.getElementById("spin-wheel-btn").addEventListener("click", () => {
+        const n = CONFIG.wheelDates.length;
+        const step = 360 / n;
+        const idx = Math.floor(Math.random() * n);
+        wheelAngle += 1440 + (360 - (idx * step + step / 2));
+        wheel.style.transform = `rotate(${wheelAngle}deg)`;
+        playChime(523.25, 0.3, 0.06);
+
+        setTimeout(() => {
+          lastPickedDate = CONFIG.wheelDates[idx];
+          document.getElementById("wheel-result-title").textContent = lastPickedDate.label;
+          document.getElementById("wheel-result-desc").textContent = lastPickedDate.desc;
+          playChime(880, 0.3, 0.07);
+        }, 3450);
+      });
+
+      document.getElementById("save-wheel-btn").addEventListener("click", () => {
+        if (!lastPickedDate) return showToast("Spin roda dulu ya!");
+        addWish(`Date Night: ${lastPickedDate.label}`);
+        showToast("Tersimpan ke Wish List!");
+      });
+    }
+
+    /* =========================================================================
+       6. EDITORIAL GALLERY + FILTER + LIGHTBOX
+       ========================================================================= */
+    function makeFallbackImg(item) {
+      const [c1, c2] = item.colors || ["#211a26", "#e7c27d"];
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+        <rect width="600" height="450" fill="url(#g)"/>
+        <rect x="28" y="28" width="544" height="394" fill="none" stroke="#fff0c2" stroke-opacity="0.65" stroke-width="2"/>
+        <text x="300" y="220" font-family="Georgia,serif" font-size="30" fill="#fff0c2" text-anchor="middle">${escapeHtml(item.title)}</text>
+        <text x="300" y="256" font-family="sans-serif" font-size="14" letter-spacing="4" fill="#faf5f0" text-anchor="middle">VELVET &amp; CHAMPAGNE</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    let activeCat = "All";
+    function renderGallery() {
+      const cats = ["All", ...new Set(CONFIG.gallery.map((g) => g.category))];
+      document.getElementById("filter-tabs").innerHTML = cats.map((c) =>
+        `<button type="button" class="chip-btn ${c === activeCat ? "active" : ""}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+      ).join("");
+
+      const items = activeCat === "All"
+        ? CONFIG.gallery
+        : CONFIG.gallery.filter((g) => g.category === activeCat);
+
+      const grid = document.getElementById("gallery-grid");
+      grid.innerHTML = items.map((g, i) => {
+        const src = g.src && g.src.trim() ? g.src : makeFallbackImg(g);
+        return `<article class="photo-card" data-idx="${i}">
+          <img src="${src}" alt="${escapeHtml(g.title)}" loading="lazy" />
+          <div class="photo-cat sans">${escapeHtml(g.category)}</div>
+          <div class="photo-title">${escapeHtml(g.title)}</div>
+        </article>`;
+      }).join("");
+
+      grid.querySelectorAll(".photo-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const item = items[Number(card.dataset.idx)];
+          document.getElementById("lb-img").src = item.src && item.src.trim() ? item.src : makeFallbackImg(item);
+          document.getElementById("lb-title").textContent = item.title;
+          document.getElementById("lb-caption").textContent = item.caption;
+          document.getElementById("lightbox").classList.add("open");
+        });
+      });
+
+      document.querySelectorAll("#filter-tabs .chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => { activeCat = btn.dataset.cat; renderGallery(); });
+      });
+    }
+
+    /* =========================================================================
+       7. VAULT LETTER & WISH LIST (LOCALSTORAGE)
+       ========================================================================= */
+    const WISH_KEY = "vc_wishes_v1";
+    const getWishes = () => {
+      try { const r = JSON.parse(localStorage.getItem(WISH_KEY)); if (Array.isArray(r)) return r; } catch {}
+      return CONFIG.defaultWishes.map((t) => ({ text: t, done: false }));
+    };
+    const saveWishes = (arr) => { try { localStorage.setItem(WISH_KEY, JSON.stringify(arr)); } catch {} };
+
+    function addWish(text) {
+      const list = getWishes();
+      list.unshift({ text, done: false });
+      saveWishes(list);
+      renderWishes();
+    }
+
+    function renderWishes() {
+      const list = getWishes();
+      const ul = document.getElementById("wish-list");
+      ul.innerHTML = list.map((w, i) => `
+        <li class="wish-item ${w.done ? "done" : ""}">
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;">
+            <input type="checkbox" ${w.done ? "checked" : ""} data-chk="${i}" />
+            <span>${escapeHtml(w.text)}</span>
+          </label>
+          <button type="button" class="chip-btn" data-del="${i}">Hapus</button>
+        </li>
+      `).join("");
+
+      ul.querySelectorAll("[data-chk]").forEach((chk) => {
+        chk.addEventListener("change", () => {
+          const arr = getWishes();
+          arr[Number(chk.dataset.chk)].done = chk.checked;
+          saveWishes(arr);
+          renderWishes();
+        });
+      });
+      ul.querySelectorAll("[data-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const arr = getWishes();
+          arr.splice(Number(btn.dataset.del), 1);
+          saveWishes(arr);
+          renderWishes();
+        });
+      });
+    }
+
+    function initVaultAndWishes() {
+      const letter = document.getElementById("vault-letter");
+      document.getElementById("unlock-pin-btn").addEventListener("click", () => {
+        const val = document.getElementById("vault-pin").value.trim();
+        if (val === CONFIG.vaultPin) {
+          letter.classList.add("open");
+          playChime(987.77, 0.35, 0.07);
+          showToast("Vault terbuka!");
+        } else {
+          showToast("PIN belum tepat — coba Break Gold Seal!");
+        }
+      });
+      document.getElementById("break-seal-btn").addEventListener("click", () => {
+        letter.classList.toggle("open");
+        playChime(783.99, 0.25, 0.06);
+      });
+
+      renderWishes();
+      document.getElementById("wish-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("wish-input");
+        if (!inp.value.trim()) return;
+        addWish(inp.value.trim());
+        inp.value = "";
+        showToast("Ditambahkan ke Wish List!");
+      });
+
+      document.getElementById("export-wish-btn").addEventListener("click", () => {
+        const txt = getWishes().map((w) => `${w.done ? "[x]" : "[ ]"} ${w.text}`).join("\n");
+        const blob = new Blob([txt], { type: "text/plain" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "wish-list-anniversary.txt";
+        a.click();
+      });
+
+      document.getElementById("reset-wish-btn").addEventListener("click", () => {
+        saveWishes(CONFIG.defaultWishes.map((t) => ({ text: t, done: false })));
+        renderWishes();
+        showToast("Wish List direset");
+      });
+    }
+
+    /* =========================================================================
+       8. LIGHTWEIGHT GOLD SPARKS + COPY CONFIG + BOOTSTRAP
+       ========================================================================= */
+    function initSparks() {
+      if (prefersReducedMotion) return;
+      const c = document.getElementById("spark-canvas");
+      const ctx = c.getContext("2d");
+      const resize = () => { c.width = innerWidth; c.height = innerHeight; };
+      resize();
+      addEventListener("resize", resize);
+      const pts = Array.from({ length: 22 }, () => ({
+        x: Math.random() * c.width, y: Math.random() * c.height,
+        r: 1 + Math.random() * 1.8, vy: 0.25 + Math.random() * 0.45
+      }));
+      (function loop() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = cachedVar(document.body, "--particle", "#e7c27d");
+        pts.forEach((p) => {
+          p.y -= p.vy;
+          if (p.y < -8) { p.y = c.height + 8; p.x = Math.random() * c.width; }
+          ctx.globalAlpha = 0.45;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(loop);
+      })();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("[data-theme-val]").forEach((b) =>
+        b.addEventListener("click", () => setTheme(b.dataset.themeVal))
+      );
+      try { setTheme(localStorage.getItem("vc_theme") || CONFIG.defaultTheme); } catch { setTheme(CONFIG.defaultTheme); }
+
+      applyConfig();
+      updateCounter();
+      setInterval(updateCounter, 1000);
+      initVipPass();
+      initDeck();
+      initArcade();
+      initWheel();
+      renderGallery();
+      initVaultAndWishes();
+      initSparks();
+
+      document.getElementById("lb-close").addEventListener("click", () => document.getElementById("lightbox").classList.remove("open"));
+      document.getElementById("lightbox").addEventListener("click", (e) => { if (e.target.id === "lightbox") e.target.classList.remove("open"); });
+
+      document.getElementById("audio-btn").addEventListener("click", (e) => {
+        loungeOn = !loungeOn;
+        e.currentTarget.classList.toggle("active", loungeOn);
+        clearTimeout(loungeTimer);
+        if (loungeOn) runLounge();
+      });
+
+    });
+  </script>
+</body>
+</html>

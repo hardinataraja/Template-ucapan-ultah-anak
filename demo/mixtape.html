@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIDE A / SIDE B — Anniversary Mixtape</title>
+
+  <!-- Google Fonts: Playfair Display, Space Mono, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & THEME SWITCHER (SUNSET VINYL / MIDNIGHT JAZZ / SAGE)
+       ========================================================================= */
+    :root,
+    [data-theme="sunset"] {
+      --bg: #faf5ef;
+      --bg-alt: #f2e8dc;
+      --surface: #fffdf9;
+      --ink: #2c211d;
+      --ink-soft: #6e5a52;
+      --accent: #c95f4f;
+      --accent-soft: #f5d8d3;
+      --accent-2: #e3a857;
+      --tape-body: #2c211d;
+      --tape-label: #faf5ef;
+      --tape-stripe: #c95f4f;
+      --tape-stripe-2: #e3a857;
+      --border: #d9c9b8;
+      --shadow: 0 14px 36px rgba(44, 33, 29, 0.12);
+      --shadow-hard: 5px 5px 0px rgba(44, 33, 29, 0.85);
+      --grain-opacity: 0.045;
+    }
+
+    [data-theme="midnight"] {
+      --bg: #141721;
+      --bg-alt: #1d2230;
+      --surface: #23293a;
+      --ink: #f3ede4;
+      --ink-soft: #a9b2c7;
+      --accent: #d89b56;
+      --accent-soft: #3a3127;
+      --accent-2: #c95f4f;
+      --tape-body: #0f1118;
+      --tape-label: #f3ede4;
+      --tape-stripe: #d89b56;
+      --tape-stripe-2: #c95f4f;
+      --border: #384159;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      --shadow-hard: 5px 5px 0px rgba(216, 155, 86, 0.55);
+      --grain-opacity: 0.06;
+    }
+
+    [data-theme="sage"] {
+      --bg: #f3f6f1;
+      --bg-alt: #e5ece2;
+      --surface: #fbfdf9;
+      --ink: #243028;
+      --ink-soft: #5c6e62;
+      --accent: #557a62;
+      --accent-soft: #d7e5db;
+      --accent-2: #cf9c63;
+      --tape-body: #243028;
+      --tape-label: #f7f9f5;
+      --tape-stripe: #557a62;
+      --tape-stripe-2: #cf9c63;
+      --border: #c5d2c7;
+      --shadow: 0 14px 36px rgba(36, 48, 40, 0.12);
+      --shadow-hard: 5px 5px 0px rgba(36, 48, 40, 0.8);
+      --grain-opacity: 0.04;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.35s ease;
+    }
+
+    /* Subtle Indie Film Grain Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      opacity: var(--grain-opacity);
+      background-image: radial-gradient(var(--ink) 0.75px, transparent 0.75px);
+      background-size: 14px 14px;
+    }
+
+    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+    .font-mono { font-family: 'Space Mono', monospace; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* =========================================================================
+       2. TOP BAR & THEME SWITCHER
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-alt);
+      border: 1.5px solid var(--border);
+      padding: 3px;
+      border-radius: 999px;
+    }
+
+    .theme-btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* =========================================================================
+       3. HERO & INTERACTIVE CASSETTE PLAYER
+       ========================================================================= */
+    .hero {
+      padding: 52px 0 36px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .hero-partners {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.3rem, 3vw, 1.85rem);
+      margin-top: 10px;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    .hero-tagline {
+      max-width: 560px;
+      margin: 14px auto 0;
+      font-size: 0.96rem;
+      color: var(--ink-soft);
+    }
+
+    /* Cassette Shell */
+    .cassette-wrap {
+      max-width: 540px;
+      margin: 34px auto 0;
+      perspective: 1200px;
+    }
+
+    .cassette {
+      background: var(--tape-body);
+      border-radius: 20px;
+      padding: 18px 20px 24px;
+      box-shadow: var(--shadow), var(--shadow-hard);
+      border: 2px solid var(--border);
+      position: relative;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cassette.flipping {
+      transform: rotateY(90deg) scale(0.95);
+    }
+
+    /* Corner Screws */
+    .screw {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #8c827a;
+      border: 1.5px solid #1a1412;
+    }
+    .screw::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 1px;
+      right: 1px;
+      height: 1.5px;
+      background: #1a1412;
+      transform: translateY(-50%) rotate(35deg);
+    }
+    .screw.tl { top: 11px; left: 12px; }
+    .screw.tr { top: 11px; right: 12px; }
+    .screw.bl { bottom: 11px; left: 12px; }
+    .screw.br { bottom: 11px; right: 12px; }
+
+    /* Cassette Label Sticker */
+    .cassette-label {
+      background: var(--tape-label);
+      color: #2c211d;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .label-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px 6px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      border-bottom: 1.5px dashed rgba(44, 33, 29, 0.35);
+    }
+
+    .side-badge {
+      background: var(--tape-stripe);
+      color: #fff;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.08em;
+    }
+
+    .label-title-area {
+      padding: 12px 14px 8px;
+      text-align: center;
+    }
+
+    .label-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      font-style: italic;
+      color: #2c211d;
+    }
+
+    .label-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: #6e5a52;
+      margin-top: 2px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Tape Stripes & Reels Window */
+    .tape-stripe-bar {
+      height: 10px;
+      background: linear-gradient(
+        180deg,
+        var(--tape-stripe) 0%,
+        var(--tape-stripe) 55%,
+        var(--tape-stripe-2) 55%,
+        var(--tape-stripe-2) 100%
+      );
+    }
+
+    .reels-window {
+      margin: 12px 18px 14px;
+      background: #1b1512;
+      border-radius: 999px;
+      padding: 12px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tape-ribbon {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      height: 22px;
+      background: #3d2c26;
+      border-top: 2px solid #59433b;
+      border-bottom: 2px solid #59433b;
+      z-index: 0;
+    }
+
+    .reel {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #faf5ef;
+      border: 4px solid #d6cbbd;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reel-spokes {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .reel-spokes span {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 7px;
+      height: 100%;
+      background: #2c211d;
+      transform-origin: center;
+    }
+    .reel-spokes span:nth-child(1) { transform: translate(-50%, -50%) rotate(0deg); }
+    .reel-spokes span:nth-child(2) { transform: translate(-50%, -50%) rotate(60deg); }
+    .reel-spokes span:nth-child(3) { transform: translate(-50%, -50%) rotate(120deg); }
+
+    .reel::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #2c211d;
+      border: 3px solid #e3a857;
+    }
+
+    .cassette.playing .reel-spokes {
+      animation: spinReel 2.2s linear infinite;
+    }
+
+    @keyframes spinReel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Bottom Trapezoid Notch */
+    .cassette-bottom {
+      margin: 14px auto 0;
+      width: 72%;
+      height: 22px;
+      background: rgba(0, 0, 0, 0.28);
+      clip-path: polygon(6% 0%, 94% 0%, 100% 100%, 0% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+    }
+    .notch-hole {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bg);
+      opacity: 0.45;
+    }
+
+    /* Audio Controls Bar */
+    .player-controls {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-retro {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease;
+    }
+
+    .btn-retro:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    .btn-retro:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .btn-retro.primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-retro.secondary {
+      background: var(--accent-2);
+      color: #2c211d;
+    }
+
+    .sound-wave {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 14px;
+    }
+    .sound-wave i {
+      display: block;
+      width: 3px;
+      height: 4px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+    .playing-indicator .sound-wave i {
+      animation: eqPulse 0.7s ease-in-out infinite alternate;
+    }
+    .playing-indicator .sound-wave i:nth-child(2) { animation-delay: 0.15s; }
+    .playing-indicator .sound-wave i:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes eqPulse {
+      from { height: 4px; }
+      to { height: 14px; }
+    }
+
+    /* =========================================================================
+       4. LIVE RELATIONSHIP COUNTER
+       ========================================================================= */
+    .counter-section {
+      margin: 40px auto 48px;
+    }
+
+    .counter-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .counter-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 680px) {
+      .counter-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .counter-unit {
+      background: var(--bg-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 8px;
+    }
+
+    .counter-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .counter-word {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    /* =========================================================================
+       5. SECTION HEADERS & SIDE PANELS (FLIP BETWEEN SIDE A & SIDE B)
+       ========================================================================= */
+    .side-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 28px;
+      flex-wrap: wrap;
+    }
+
+    .side-tab {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .side-tab.active {
+      background: var(--ink);
+      color: var(--bg);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .side-panel {
+      display: none;
+      animation: fadeSlide 0.45s ease;
+    }
+
+    .side-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-header .mono-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-top: 6px;
+    }
+
+    .section-header p {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      max-width: 520px;
+      margin: 6px auto 0;
+    }
+
+    /* =========================================================================
+       6. SIDE A: TRACKLIST OF US (TIMELINE)
+       ========================================================================= */
+    .tracklist-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .tracklist-head {
+      background: var(--bg-alt);
+      padding: 14px 22px;
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .track-item {
+      border-bottom: 1px dashed var(--border);
+      transition: background 0.2s ease;
+    }
+    .track-item:last-child { border-bottom: none; }
+
+    .track-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .track-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .track-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .track-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 30px;
+    }
+
+    .track-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .track-date {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .track-toggle-icon {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--accent);
+      transition: transform 0.25s ease;
+    }
+
+    .track-item.open .track-toggle-icon {
+      transform: rotate(45deg);
+    }
+
+    .track-story {
+      display: none;
+      padding: 0 22px 20px 68px;
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      line-height: 1.75;
+    }
+
+    .track-item.open .track-story {
+      display: block;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    @media (max-width: 560px) {
+      .track-story { padding-left: 22px; }
+    }
+
+    /* =========================================================================
+       7. SIDE B: POLAROID FILM STRIP & LIGHTBOX
+       ========================================================================= */
+    .film-strip-shell {
+      background: #1d1816;
+      padding: 20px 14px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--border);
+    }
+
+    .sprockets {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 6px 14px;
+      overflow: hidden;
+    }
+    .sprockets.bottom { padding: 14px 6px 0; }
+    .sprocket {
+      width: 24px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--bg);
+      opacity: 0.28;
+      flex-shrink: 0;
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .polaroid-card {
+      background: #faf5ef;
+      color: #2c211d;
+      padding: 12px 12px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .polaroid-card:nth-child(odd) { transform: rotate(-1.5deg); }
+    .polaroid-card:nth-child(even) { transform: rotate(1.5deg); }
+    .polaroid-card:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.03);
+      z-index: 4;
+    }
+
+    .polaroid-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3.4;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+      background: #e9dfd3;
+    }
+
+    .polaroid-caption {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-top: 10px;
+      text-align: center;
+      color: #2c211d;
+    }
+
+    .polaroid-date {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      text-align: center;
+      color: #7c675e;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(18, 14, 13, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      background: #faf5ef;
+      color: #2c211d;
+      max-width: 560px;
+      width: 100%;
+      padding: 16px 16px 24px;
+      border-radius: 10px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      border-radius: 6px;
+      background: #e9dfd3;
+      display: block;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #2c211d;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       8. INTERACTIVE DATE COUPONS (SCRATCH-OFF CARDS)
+       ========================================================================= */
+    .section-block {
+      margin: 64px 0;
+    }
+
+    .coupons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .scratch-card {
+      position: relative;
+      height: 170px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px dashed var(--accent);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      user-select: none;
+    }
+
+    .scratch-prize {
+      position: absolute;
+      inset: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .scratch-prize .prize-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .scratch-prize h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--ink);
+    }
+
+    .scratch-prize p {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+      z-index: 2;
+    }
+
+    /* =========================================================================
+       9. SECRET LOVE LETTER ENVELOPE (WAX SEAL)
+       ========================================================================= */
+    .envelope-container {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .envelope-box {
+      background: var(--bg-alt);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 40px 24px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+    .envelope-box:hover {
+      transform: translateY(-4px);
+    }
+
+    .wax-seal {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #e07a6a, var(--accent) 60%, #8f392c 100%);
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 18px rgba(44, 33, 29, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      color: #fff;
+      transition: transform 0.3s ease;
+    }
+    .envelope-box:hover .wax-seal {
+      transform: scale(1.08) rotate(-6deg);
+    }
+
+    .letter-paper {
+      display: none;
+      margin-top: 22px;
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 30px;
+      box-shadow: var(--shadow);
+      white-space: pre-line;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: var(--ink);
+    }
+
+    .letter-paper.open {
+      display: block;
+      animation: fadeSlide 0.45s ease;
+    }
+
+    /* =========================================================================
+       10. FUTURE TIME CAPSULE / WISH LIST (LOCALSTORAGE)
+       ========================================================================= */
+    .capsule-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .capsule-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .capsule-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .capsule-input:focus {
+      border-color: var(--accent);
+    }
+
+    .capsule-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .capsule-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-alt);
+      border: 1.5px solid var(--border);
+    }
+
+    .capsule-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .capsule-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      color: #fff;
+      background: transparent;
+      flex-shrink: 0;
+    }
+
+    .capsule-item.done .capsule-check {
+      background: var(--accent);
+    }
+
+    .capsule-item.done .capsule-text {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    .capsule-del {
+      background: transparent;
+      border: none;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .capsule-del:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 20px 60px;
+      border-top: 1.5px solid var(--border);
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+    }
+    footer .footer-mono {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 6px;
+      opacity: 0.75;
+    }
+    @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body data-theme="sunset">
+
+  <!-- =========================================================================
+       TOP BAR & THEME SWITCHER
+       ========================================================================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>SIDE A / SIDE B</span>
+      </a>
+
+      <div class="theme-switcher" role="group" aria-label="Pilih Tema">
+        <button class="theme-btn active" data-theme-btn="sunset">Sunset Vinyl</button>
+        <button class="theme-btn" data-theme-btn="midnight">Midnight Jazz</button>
+        <button class="theme-btn" data-theme-btn="sage">Sage Garden</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+
+    <!-- =======================================================================
+         1. HERO INTERAKTIF KASET PITA (CASSETTE PLAYER)
+         ======================================================================= -->
+    <section class="hero">
+      <div class="eyebrow" id="hero-eyebrow">MIX TAPE EDITION • EST. 2020</div>
+      <h1><span id="hero-title">Happy Anniversary</span><br /><em>Side A &amp; Side B</em></h1>
+      <div class="hero-partners" id="hero-partners">Nama Pasangan 1 &amp; Nama Pasangan 2</div>
+      <p class="hero-tagline" id="hero-tagline"></p>
+
+      <!-- Vintage Cassette Visual -->
+      <div class="cassette-wrap">
+        <div class="cassette" id="cassette">
+          <div class="screw tl"></div>
+          <div class="screw tr"></div>
+          <div class="screw bl"></div>
+          <div class="screw br"></div>
+
+          <div class="cassette-label">
+            <div class="label-top">
+              <span class="side-badge" id="cassette-side-badge">SIDE A</span>
+              <span id="cassette-index">C-90 • STEREO</span>
+            </div>
+            <div class="label-title-area">
+              <div class="label-title" id="cassette-title">Our Love Mixtape</div>
+              <div class="label-sub" id="cassette-sub">TRACKLIST OF US</div>
+            </div>
+            <div class="tape-stripe-bar"></div>
+            <div class="reels-window">
+              <div class="tape-ribbon"></div>
+              <div class="reel"><div class="reel-spokes"><span></span><span></span><span></span></div></div>
+              <div class="reel"><div class="reel-spokes"><span></span><span></span><span></span></div></div>
+            </div>
+          </div>
+
+          <div class="cassette-bottom">
+            <span class="notch-hole"></span>
+            <span class="notch-hole"></span>
+            <span class="notch-hole"></span>
+            <span class="notch-hole"></span>
+          </div>
+        </div>
+
+        <!-- Cassette Controls -->
+        <div class="player-controls" id="player-controls">
+          <button class="btn-retro primary" id="btn-play">
+            <span class="sound-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="play-label">Play Mixtape</span>
+          </button>
+          <button class="btn-retro secondary" id="btn-flip">
+            ⇄ Flip Tape (<span id="flip-label">Ke Side B</span>)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         2. LIVE RELATIONSHIP COUNTER (STOPWATCH CINTA)
+         ======================================================================= -->
+    <section class="counter-section">
+      <div class="counter-card">
+        <div class="counter-label" id="counter-label">Telah Memutar Lagu Cinta Bersama Selama</div>
+        <div class="counter-grid">
+          <div class="counter-unit"><div class="counter-num" id="cnt-years">0</div><div class="counter-word">Tahun</div></div>
+          <div class="counter-unit"><div class="counter-num" id="cnt-months">0</div><div class="counter-word">Bulan</div></div>
+          <div class="counter-unit"><div class="counter-num" id="cnt-days">0</div><div class="counter-word">Hari</div></div>
+          <div class="counter-unit"><div class="counter-num" id="cnt-hours">0</div><div class="counter-word">Jam</div></div>
+          <div class="counter-unit"><div class="counter-num" id="cnt-minutes">0</div><div class="counter-word">Menit</div></div>
+          <div class="counter-unit"><div class="counter-num" id="cnt-seconds">0</div><div class="counter-word">Detik</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         3. SIDE A / SIDE B CONTENT SWITCHER
+         ======================================================================= -->
+    <div class="side-tabs" role="tablist">
+      <button class="side-tab active" data-side="A" role="tab">SIDE A — Tracklist of Us</button>
+      <button class="side-tab" data-side="B" role="tab">SIDE B — Polaroid Film Strip</button>
+    </div>
+
+    <!-- SIDE A: TRACKLIST OF US (TIMELINE) -->
+    <section id="panel-side-a" class="side-panel active">
+      <div class="section-header">
+        <div class="mono-tag">Side A • Liner Notes</div>
+        <h2>Tracklist of Us</h2>
+        <p>Klik setiap track di bawah ini untuk memutar kembali cerita momen spesial kita.</p>
+      </div>
+
+      <div class="tracklist-card">
+        <div class="tracklist-head">
+          <span>No. / Judul Momen</span>
+          <span>Buka Cerita</span>
+        </div>
+        <div id="tracklist-container"></div>
+      </div>
+    </section>
+
+    <!-- SIDE B: POLAROID FILM STRIP & LIGHTBOX -->
+    <section id="panel-side-b" class="side-panel">
+      <div class="section-header">
+        <div class="mono-tag">Side B • 35mm Memories</div>
+        <h2>Polaroid Film Strip</h2>
+        <p>Klik foto mana saja untuk memperbesar dalam mode Lightbox beserta caption romantis.</p>
+      </div>
+
+      <div class="film-strip-shell">
+        <div class="sprockets" id="sprockets-top"></div>
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+        <div class="sprockets bottom" id="sprockets-bottom"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. INTERACTIVE DATE COUPONS (SCRATCH-OFF CARDS)
+         ======================================================================= -->
+    <section class="section-block" id="coupons">
+      <div class="section-header">
+        <div class="mono-tag">Bonus Track • Rewards</div>
+        <h2>Date Coupons (Gosok Hadiah)</h2>
+        <p>Geser jari atau kursor mouse di atas kartu untuk menggosok dan membuka hadiah kencan manis.</p>
+      </div>
+
+      <div class="coupons-grid" id="coupons-grid"></div>
+      <div style="text-align: center; margin-top: 18px;">
+        <button class="btn-retro" id="btn-reset-coupons">↺ Reset Semua Kupon</button>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. SECRET LOVE LETTER ENVELOPE (WAX SEAL)
+         ======================================================================= -->
+    <section class="section-block" id="letter">
+      <div class="section-header">
+        <div class="mono-tag">Hidden Track • Confidential</div>
+        <h2>Surat Cinta Rahasia</h2>
+        <p>Klik segel lilin di bawah ini untuk membuka surat spesial anniversary.</p>
+      </div>
+
+      <div class="envelope-container">
+        <div class="envelope-box" id="envelope-trigger" role="button" tabindex="0">
+          <div class="wax-seal">❤</div>
+          <div class="font-serif" style="font-size: 1.35rem; font-weight: 700;" id="envelope-title">Untukmu, Cintaku</div>
+          <div class="font-mono" style="font-size: 0.72rem; color: var(--ink-soft); margin-top: 6px; letter-spacing: 0.08em; text-transform: uppercase;" id="envelope-hint">
+            Klik untuk memecahkan segel lilin
+          </div>
+        </div>
+
+        <article class="letter-paper" id="letter-paper"></article>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. FUTURE TIME CAPSULE / WISH LIST (LOCALSTORAGE)
+         ======================================================================= -->
+    <section class="section-block" id="capsule">
+      <div class="section-header">
+        <div class="mono-tag">Side C • Future Plans</div>
+        <h2>Future Time Capsule</h2>
+        <p>Daftar impian dan bucket list bersama yang tersimpan otomatis di browser ini.</p>
+      </div>
+
+      <div class="capsule-card">
+        <form class="capsule-form" id="capsule-form">
+          <input type="text" class="capsule-input" id="capsule-input" placeholder="Tulis impian baru kita bersama..." maxlength="120" required />
+          <button type="submit" class="btn-retro primary">+ Tambah</button>
+        </form>
+        <ul class="capsule-list" id="capsule-list"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       LIGHTBOX MODAL
+       ========================================================================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Tutup">×</button>
+      <img id="lightbox-img" src="" alt="Preview Polaroid" />
+      <div class="polaroid-caption" id="lightbox-caption" style="font-size: 1.25rem; margin-top: 14px;"></div>
+      <div class="polaroid-date" id="lightbox-date" style="font-size: 0.72rem;"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="font-serif" style="font-size: 1.15rem; font-style: italic;" id="footer-names"></div>
+    <div class="footer-mono">SIDE A / SIDE B • Vintage Cassette Mixtape Anniversary Edition</div>
+  </footer>
+
+  <!-- =========================================================================
+       SCRIPT & PUSAT KUSTOMISASI (CONFIG)
+       ========================================================================= -->
+  <script>
+    /**
+     * =========================================================================
+     * CONFIG — PUSAT KUSTOMISASI TEMPLATE (EDIT BAGIAN INI SAJA!)
+     * =========================================================================
+     * Pembeli cukup mengganti nilai di dalam objek CONFIG ini tanpa perlu
+     * menyentuh struktur HTML atau CSS di atas.
+     */
+        /* === Helper umum (perbaikan) === */
+    const parseStart = (v) => new Date(/T/.test(String(v)) ? v : v + "T00:00:00");
+    const __cv = {};
+    function cachedVar(el, name, fb) {
+      const now = performance.now(), c = __cv[name];
+      if (c && now - c.t < 1000) return c.v;
+      const v = getComputedStyle(el).getPropertyValue(name).trim() || fb;
+      __cv[name] = { v, t: now };
+      return v;
+    }
+    const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const CONFIG = {
+      // Identitas Pasangan
+      partner1: "Nama Pasangan 1",
+      partner2: "Nama Pasangan 2",
+      anniversaryTitle: "Happy Anniversary",
+      tagline: "Dua jiwa, satu frekuensi, dan ribuan kenangan yang selalu ingin kita putar ulang selamanya.",
+
+      // Tanggal jadian / pernikahan (Format: YYYY-MM-DD)
+      startDate: "2020-11-15T00:00:00",
+
+      // Tema bawaan: "sunset" | "midnight" | "sage"
+      defaultTheme: "sunset",
+
+      // Side A: Daftar Momen Perjalanan Cinta (Tracklist)
+      tracks: [
+        {
+          number: "01",
+          title: "Pertemuan Pertama",
+          date: "November 2020",
+          story: "Dari obrolan singkat yang terasa hangat, siapa sangka hari itu menjadi awal dari lagu terindah yang kita putar bersama hingga sekarang."
+        },
+        {
+          number: "02",
+          title: "Kencan Pertama yang Gugup",
+          date: "Desember 2020",
+          story: "Tawa kecil, kopi yang mulai dingin, dan waktu yang terasa berjalan terlalu cepat saat kita mulai saling mengenal lebih dalam."
+        },
+        {
+          number: "03",
+          title: "Belajar Bertumbuh Bersama",
+          date: "2022 – 2024",
+          story: "Bukan hanya tentang hari-hari cerah, tetapi juga tentang bagaimana kita saling menggenggam erat saat melewati hujan dan badai kecil."
+        },
+        {
+          number: "04",
+          title: "Babak Baru & Selamanya",
+          date: "Hari Ini",
+          story: "Terima kasih sudah selalu menjadi rumah terbaik untuk pulang. Mari kita terus menulis bait-bait baru di tahun-tahun yang akan datang."
+        }
+      ],
+
+      // Side B: Galeri Polaroid (Isi properti 'src' dengan URL foto atau path lokal, misal: "images/foto1.jpg")
+      // Jika 'src' dikosongkan, template otomatis menampilkan placeholder SVG estetik.
+      photos: [
+        {
+          src: "",
+          placeholderLabel: "Foto 1 (Ganti di CONFIG)",
+          caption: "Senyum Favoritku",
+          date: "15 Nov 2020",
+          colors: ["#e8c5b8", "#c95f4f"]
+        },
+        {
+          src: "",
+          placeholderLabel: "Foto 2 (Ganti di CONFIG)",
+          caption: "Perjalanan Kecil Kita",
+          date: "20 Agu 2022",
+          colors: ["#ecd5a8", "#e3a857"]
+        },
+        {
+          src: "",
+          placeholderLabel: "Foto 3 (Ganti di CONFIG)",
+          caption: "Sore Penuh Tawa",
+          date: "12 Mei 2024",
+          colors: ["#cbd8cc", "#557a62"]
+        },
+        {
+          src: "",
+          placeholderLabel: "Foto 4 (Ganti di CONFIG)",
+          caption: "Rumah Terhangat",
+          date: "Hari Ini",
+          colors: ["#d4c8be", "#7a5c52"]
+        }
+      ],
+
+      // Kupon Kencan Gosok (Scratch-Off Cards)
+      coupons: [
+        {
+          tag: "Voucher #01",
+          title: "Makan Malam Pilihanmu",
+          desc: "Kamu bebas pilih restoran atau menu favorit malam ini!"
+        },
+        {
+          tag: "Voucher #02",
+          title: "Movie Night Tanpa HP",
+          desc: "Dua film pilihanmu, camilan lengkap, dan fokus penuh berdua."
+        },
+        {
+          tag: "Voucher #03",
+          title: "Jalan-Jalan Dadakan",
+          desc: "Road trip santai atau staycation singkat di akhir pekan."
+        }
+      ],
+
+      // Surat Cinta Rahasia
+      letter: `Untukmu yang paling kusayang,
+
+Selamat hari jadi untuk kita berdua.
+
+Jika hubungan kita adalah sebuah kaset pita, maka setiap detik bersamamu adalah lagu favorit yang tidak pernah bosan kuputar ulang—dari tawa paling lepas hingga keheningan paling nyaman di antara kita.
+
+Terima kasih telah menjadi sabar di saat sulit, menjadi rumah di saat lelah, dan menjadi alasan dari begitu banyak senyum di hidupku. Semoga di tahun-tahun berikutnya, kita tetap saling memilih setiap hari.
+
+Selalu sayang kamu,
+Pasanganmu ❤`,
+
+      // Daftar Impian Awal (Future Time Capsule)
+      defaultWishes: [
+        { text: "Liburan berdua melihat matahari terbit di pantai", done: false },
+        { text: "Masak menu makan malam spesial bareng di rumah", done: true },
+        { text: "Mengunjungi kota impian yang sudah lama diobrolkan", done: false }
+      ]
+    };
+
+    /* =========================================================================
+       HELPER: PLACEHOLDER SVG DATA URI (ESTETIK & ZERO EXTERNAL DEPENDENCY)
+       ========================================================================= */
+    function makePlaceholderSVG(label, colorA, colorB) {
+      const safeLabel = String(label).replace(/[<>&"]/g, "");
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="510" viewBox="0 0 600 510">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${colorA}" />
+              <stop offset="100%" stop-color="${colorB}" />
+            </linearGradient>
+          </defs>
+          <rect width="600" height="510" fill="url(#g)" />
+          <circle cx="300" cy="215" r="58" fill="rgba(255,255,255,0.22)" />
+          <path d="M275 215 h50 M300 190 v50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+          <text x="300" y="315" font-family="Space Mono, monospace" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">${safeLabel}</text>
+          <text x="300" y="348" font-family="Plus Jakarta Sans, sans-serif" font-size="14" fill="rgba(255,255,255,0.85)" text-anchor="middle">Vintage 35mm Film Slot</text>
+        </svg>
+      `.trim();
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    /* =========================================================================
+       1. INITIALIZE CONFIG & THEME SWITCHER
+       ========================================================================= */
+    function setTheme(theme) {
+      document.body.setAttribute("data-theme", theme);
+      document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.themeBtn === theme);
+      });
+      try { localStorage.setItem("mixtape_theme", theme); } catch {}
+    }
+
+    function initTheme() {
+      const saved = (() => {
+        try { return localStorage.getItem("mixtape_theme"); } catch { return null; }
+      })();
+      setTheme(saved || CONFIG.defaultTheme || "sunset");
+      document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => setTheme(btn.dataset.themeBtn));
+      });
+    }
+
+    function applyConfig() {
+      const startYear = parseStart(CONFIG.startDate).getFullYear();
+      document.title = `SIDE A / SIDE B — ${CONFIG.partner1} & ${CONFIG.partner2}`;
+      document.getElementById("hero-eyebrow").textContent = `MIX TAPE EDITION • EST. ${isNaN(startYear) ? "2020" : startYear}`;
+      document.getElementById("hero-title").textContent = CONFIG.anniversaryTitle;
+      document.getElementById("hero-partners").textContent = `${CONFIG.partner1} & ${CONFIG.partner2}`;
+      document.getElementById("hero-tagline").textContent = CONFIG.tagline;
+      document.getElementById("cassette-title").textContent = `${CONFIG.partner1} & ${CONFIG.partner2}`;
+      document.getElementById("envelope-title").textContent = `Untuk ${CONFIG.partner1} & ${CONFIG.partner2}`;
+      document.getElementById("letter-paper").textContent = CONFIG.letter;
+      document.getElementById("footer-names").textContent = `${CONFIG.partner1} & ${CONFIG.partner2} — Forever on Repeat`;
+    }
+
+    /* =========================================================================
+       2. LIVE RELATIONSHIP COUNTER (STOPWATCH CINTA)
+       ========================================================================= */
+    function updateCounter() {
+      const start = parseStart(CONFIG.startDate);
+      const now = new Date();
+      if (isNaN(start.getTime())) return;
+
+      let years = now.getFullYear() - start.getFullYear();
+      let months = now.getMonth() - start.getMonth();
+      let days = now.getDate() - start.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += prevMonthDays;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      document.getElementById("cnt-years").textContent = Math.max(0, years);
+      document.getElementById("cnt-months").textContent = Math.max(0, months);
+      document.getElementById("cnt-days").textContent = Math.max(0, days);
+      document.getElementById("cnt-hours").textContent = String(now.getHours()).padStart(2, "0");
+      document.getElementById("cnt-minutes").textContent = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("cnt-seconds").textContent = String(now.getSeconds()).padStart(2, "0");
+    }
+
+    /* =========================================================================
+       3. CASSETTE FLIP (SIDE A / SIDE B)
+       ========================================================================= */
+    let currentSide = "A";
+
+    function switchSide(side) {
+      if (side === currentSide) return;
+      currentSide = side;
+
+      const cassette = document.getElementById("cassette");
+      cassette.classList.add("flipping");
+
+      setTimeout(() => {
+        const isA = side === "A";
+        document.getElementById("cassette-side-badge").textContent = isA ? "SIDE A" : "SIDE B";
+        document.getElementById("cassette-sub").textContent = isA ? "TRACKLIST OF US" : "POLAROID FILM STRIP";
+        document.getElementById("flip-label").textContent = isA ? "Ke Side B" : "Ke Side A";
+
+        document.querySelectorAll(".side-tab").forEach((t) => {
+          t.classList.toggle("active", t.dataset.side === side);
+        });
+        document.getElementById("panel-side-a").classList.toggle("active", isA);
+        document.getElementById("panel-side-b").classList.toggle("active", !isA);
+
+        cassette.classList.remove("flipping");
+      }, 260);
+    }
+
+    function initFlipControls() {
+      document.getElementById("btn-flip").addEventListener("click", () => {
+        switchSide(currentSide === "A" ? "B" : "A");
+      });
+      document.querySelectorAll(".side-tab").forEach((tab) => {
+        tab.addEventListener("click", () => switchSide(tab.dataset.side));
+      });
+    }
+
+    /* =========================================================================
+       4. WEB AUDIO API — LO-FI MUSIC BOX MELODY
+       ========================================================================= */
+    let audioCtx = null;
+    let isPlaying = false;
+    let loopTimer = null;
+
+    // Gentle romantic progression (C - Am - F - G)
+    const melodySeq = [
+      [261.63, 0.55], [329.63, 0.55], [392.00, 0.55], [493.88, 0.85],
+      [440.00, 0.55], [392.00, 0.55], [329.63, 0.95],
+      [349.23, 0.55], [440.00, 0.55], [523.25, 0.55], [493.88, 0.85],
+      [392.00, 0.55], [329.63, 0.55], [293.66, 1.05]
+    ];
+
+    function scheduleMelody() {
+      if (!isPlaying) return;
+      const AudioC = window.AudioContext || window.webkitAudioContext;
+      if (!AudioC) return;
+      if (!audioCtx) audioCtx = new AudioC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      let t = audioCtx.currentTime + 0.05;
+      melodySeq.forEach(([freq, dur]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, t);
+
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.09, t + 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur - 0.04);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + dur);
+        t += dur;
+      });
+
+      const totalMs = melodySeq.reduce((s, n) => s + n[1], 0) * 1000 + 350;
+      loopTimer = setTimeout(scheduleMelody, totalMs);
+    }
+
+    function initAudioPlayer() {
+      const btn = document.getElementById("btn-play");
+      const label = document.getElementById("play-label");
+      const cassette = document.getElementById("cassette");
+      const controls = document.getElementById("player-controls");
+
+      btn.addEventListener("click", () => {
+        isPlaying = !isPlaying;
+        cassette.classList.toggle("playing", isPlaying);
+        controls.classList.toggle("playing-indicator", isPlaying);
+        label.textContent = isPlaying ? "Pause Tape" : "Play Mixtape";
+        if (isPlaying) scheduleMelody();
+        else clearTimeout(loopTimer);
+      });
+    }
+
+    /* =========================================================================
+       5. SIDE A: RENDER TRACKLIST OF US
+       ========================================================================= */
+    function renderTracklist() {
+      const container = document.getElementById("tracklist-container");
+      container.innerHTML = CONFIG.tracks
+        .map(
+          (t, i) => `
+          <div class="track-item ${i === 0 ? "open" : ""}">
+            <button class="track-btn" type="button">
+              <div class="track-left">
+                <span class="track-num">${escapeHtml(t.number)}</span>
+                <div>
+                  <div class="track-title">${escapeHtml(t.title)}</div>
+                  <div class="track-date">${escapeHtml(t.date)}</div>
+                </div>
+              </div>
+              <span class="track-toggle-icon">+</span>
+            </button>
+            <div class="track-story">${escapeHtml(t.story)}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      container.querySelectorAll(".track-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.parentElement.classList.toggle("open");
+        });
+      });
+    }
+
+    /* =========================================================================
+       6. SIDE B: POLAROID FILM STRIP & LIGHTBOX
+       ========================================================================= */
+    function renderPolaroids() {
+      const makeSprockets = (id) => {
+        const el = document.getElementById(id);
+        el.innerHTML = Array.from({ length: 16 })
+          .map(() => `<span class="sprocket"></span>`)
+          .join("");
+      };
+      makeSprockets("sprockets-top");
+      makeSprockets("sprockets-bottom");
+
+      const grid = document.getElementById("polaroid-grid");
+      grid.innerHTML = CONFIG.photos
+        .map((p, idx) => {
+          const imgUrl = p.src && p.src.trim() !== ""
+            ? p.src
+            : makePlaceholderSVG(p.placeholderLabel, p.colors[0], p.colors[1]);
+          return `
+            <div class="polaroid-card" data-photo-idx="${idx}">
+              <img src="${imgUrl}" alt="${escapeHtml(p.caption)}" loading="lazy" />
+              <div class="polaroid-caption">${escapeHtml(p.caption)}</div>
+              <div class="polaroid-date">${escapeHtml(p.date)}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll(".polaroid-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.photoIdx);
+          const p = CONFIG.photos[idx];
+          const imgUrl = p.src && p.src.trim() !== ""
+            ? p.src
+            : makePlaceholderSVG(p.placeholderLabel, p.colors[0], p.colors[1]);
+          document.getElementById("lightbox-img").src = imgUrl;
+          document.getElementById("lightbox-caption").textContent = p.caption;
+          document.getElementById("lightbox-date").textContent = p.date;
+          document.getElementById("lightbox").classList.add("open");
+        });
+      });
+
+      const lb = document.getElementById("lightbox");
+      document.getElementById("lightbox-close").addEventListener("click", () => lb.classList.remove("open"));
+      lb.addEventListener("click", (e) => {
+        if (e.target === lb) lb.classList.remove("open");
+      });
+    }
+
+    /* =========================================================================
+       7. INTERACTIVE SCRATCH-OFF DATE COUPONS (HTML5 CANVAS)
+       ========================================================================= */
+    function renderCoupons() {
+      const grid = document.getElementById("coupons-grid");
+      grid.innerHTML = CONFIG.coupons
+        .map(
+          (c, i) => `
+          <div class="scratch-card">
+            <div class="scratch-prize">
+              <span class="prize-tag">${escapeHtml(c.tag)}</span>
+              <h3>${escapeHtml(c.title)}</h3>
+              <p>${escapeHtml(c.desc)}</p>
+            </div>
+            <canvas class="scratch-canvas" id="scratch-${i}"></canvas>
+          </div>
+        `
+        )
+        .join("");
+
+      CONFIG.coupons.forEach((_, i) => setupScratch(`scratch-${i}`));
+    }
+
+    function setupScratch(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width || 300;
+      canvas.height = rect.height || 170;
+
+      const ctx = canvas.getContext("2d");
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#c9b9a6";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Retro diagonal stripes
+      ctx.strokeStyle = "#b5a38f";
+      ctx.lineWidth = 10;
+      for (let x = -canvas.height; x < canvas.width + canvas.height; x += 26) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x + canvas.height, canvas.height);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "#2c211d";
+      ctx.font = "700 13px 'Space Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("GOSOK DI SINI ✦", canvas.width / 2, canvas.height / 2);
+
+      let scratching = false;
+      const getPos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (cx - r.left) * (canvas.width / r.width),
+          y: (cy - r.top) * (canvas.height / r.height)
+        };
+      };
+
+      const erase = (e) => {
+        if (!scratching) return;
+        e.preventDefault();
+        const { x, y } = getPos(e);
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.fill();
+      };
+
+      canvas.onmousedown = (e) => { scratching = true; erase(e); };
+      canvas.onmousemove = erase;
+      window.addEventListener("mouseup", () => { scratching = false; });
+
+      canvas.ontouchstart = (e) => { scratching = true; erase(e); };
+      canvas.ontouchmove = erase;
+      canvas.ontouchend = () => { scratching = false; };
+    }
+
+    /* =========================================================================
+       8. SECRET LOVE LETTER ENVELOPE
+       ========================================================================= */
+    function initEnvelope() {
+      const trigger = document.getElementById("envelope-trigger");
+      const paper = document.getElementById("letter-paper");
+      const hint = document.getElementById("envelope-hint");
+
+      const toggle = () => {
+        const open = paper.classList.toggle("open");
+        hint.textContent = open ? "Klik lagi untuk menutup surat" : "Klik untuk memecahkan segel lilin";
+      };
+
+      trigger.addEventListener("click", toggle);
+      trigger.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    }
+
+    /* =========================================================================
+       9. FUTURE TIME CAPSULE / WISH LIST (LOCALSTORAGE)
+       ========================================================================= */
+    const CAPSULE_KEY = "mixtape_future_capsule_v1";
+
+    function loadCapsule() {
+      try {
+        const raw = localStorage.getItem(CAPSULE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch {}
+      return [...CONFIG.defaultWishes];
+    }
+
+    function saveCapsule(items) {
+      try { localStorage.setItem(CAPSULE_KEY, JSON.stringify(items)); } catch {}
+    }
+
+    function renderCapsule() {
+      const items = loadCapsule();
+      const list = document.getElementById("capsule-list");
+      list.innerHTML = items
+        .map(
+          (item, i) => `
+          <li class="capsule-item ${item.done ? "done" : ""}">
+            <div class="capsule-left" data-toggle-idx="${i}">
+              <span class="capsule-check">${item.done ? "✓" : ""}</span>
+              <span class="capsule-text">${escapeHtml(item.text)}</span>
+            </div>
+            <button class="capsule-del" data-del-idx="${i}" aria-label="Hapus">×</button>
+          </li>
+        `
+        )
+        .join("");
+
+      list.querySelectorAll("[data-toggle-idx]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const idx = Number(el.dataset.toggleIdx);
+          const data = loadCapsule();
+          data[idx].done = !data[idx].done;
+          saveCapsule(data);
+          renderCapsule();
+        });
+      });
+
+      list.querySelectorAll("[data-del-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.delIdx);
+          const data = loadCapsule();
+          data.splice(idx, 1);
+          saveCapsule(data);
+          renderCapsule();
+        });
+      });
+    }
+
+    function initCapsule() {
+      renderCapsule();
+      document.getElementById("capsule-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("capsule-input");
+        const val = input.value.trim();
+        if (!val) return;
+        const data = loadCapsule();
+        data.unshift({ text: val, done: false });
+        saveCapsule(data);
+        input.value = "";
+        renderCapsule();
+      });
+    }
+
+    /* =========================================================================
+       BOOTSTRAP
+       ========================================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+      applyConfig();
+      updateCounter();
+      setInterval(updateCounter, 1000);
+      initFlipControls();
+      initAudioPlayer();
+      renderTracklist();
+      renderPolaroids();
+      renderCoupons();
+      initEnvelope();
+      initCapsule();
+
+      document.getElementById("btn-reset-coupons").addEventListener("click", renderCoupons);
+    });
+  </script>
+</body>
+</html>
