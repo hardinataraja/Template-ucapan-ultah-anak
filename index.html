@@ -36,6 +36,7 @@ footer{text-align:center;padding:32px 20px}
 @media(prefers-reduced-motion:reduce){.tape span{animation:none}html{scroll-behavior:auto}}
 .tabs{display:flex;gap:12px;justify-content:center;margin:0 0 32px;flex-wrap:wrap}
 .tab[aria-selected=true]{background:var(--ink);color:var(--cream)}[hidden]{display:none!important}
+@media(max-width:520px){.hero .row{gap:10px;padding:0 6px}.hero .btn{padding:11px 16px;font-size:.95rem}}
 .tag{display:inline-block;font:700 .78rem 'Plus Jakarta Sans';background:var(--lime);border:2px solid var(--ink);border-radius:99px;padding:2px 10px;margin-top:14px}
 </style>
 </head>
@@ -44,8 +45,8 @@ footer{text-align:center;padding:32px 20px}
 
 <header class="hero wrap">
 <h1>Kado digital yang bisa di-klik ✨</h1>
-<p>Web ucapan untuk ulang tahun dan anniversary: pakai nama, foto, dan cerita kalian. Tinggal kirim link, siap bikin senyum-senyum sendiri.</p>
-<div class="row"><a class="btn pink" href="#template">Pilih template</a><a class="btn" href="#template" data-tab="anniv">Untuk anniversary 💍</a><a class="btn" href="#pesan">Cuma Rp50.000</a></div>
+<p>Web ucapan untuk ulang tahun anak, ulang tahun pasangan, dan anniversary: pakai nama, foto, dan cerita kalian. Tinggal kirim link, siap bikin senyum-senyum sendiri.</p>
+<div class="row"><a class="btn pink" href="#template">Pilih template</a><a class="btn" href="#template" data-tab="anniv">Untuk anniversary 💍</a><a class="btn lime" href="#template" data-tab="pasangan">Ultah pasangan 💞</a><a class="btn pink" href="#template" data-tab="ultah">Ulang tahun anak 🎂</a></div>
 </header>
 
 <div class="tape" aria-hidden="true"><span id="tape"></span></div>
@@ -57,7 +58,7 @@ footer{text-align:center;padding:32px 20px}
 
 <section id="template" class="wrap">
 <h2>Pilih vibes-nya</h2>
-<div class="tabs" role="tablist" aria-label="Jenis momen"><button class="btn tab" role="tab" id="t-ultah" aria-selected="true" aria-controls="tab-ultah" data-tab="ultah">🎂 Ulang Tahun</button><button class="btn tab" role="tab" id="t-anniv" aria-selected="false" aria-controls="tab-anniv" data-tab="anniv">💍 Anniversary</button></div>
+<div class="tabs" role="tablist" aria-label="Jenis momen"><button class="btn tab" role="tab" id="t-ultah" aria-selected="true" aria-controls="tab-ultah" data-tab="ultah">🎂 Ulang Tahun Anak</button><button class="btn tab" role="tab" id="t-anniv" aria-selected="false" aria-controls="tab-anniv" data-tab="anniv">💍 Anniversary</button><button class="btn tab" role="tab" id="t-pasangan" aria-selected="false" aria-controls="tab-pasangan" data-tab="pasangan">💞 Ultah Pasangan</button></div>
 <div id="tab-ultah" role="tabpanel" aria-labelledby="t-ultah">
 <div class="grid">
 <article class="card">
@@ -106,6 +107,30 @@ footer{text-align:center;padding:32px 20px}
 </article>
 </div>
 </div>
+<div id="tab-pasangan" role="tabpanel" aria-labelledby="t-pasangan" hidden>
+<div class="grid">
+<article class="card">
+<div class="screen"><iframe data-src="demo/gravitasi.html" tabindex="-1" title="Pratinjau Gravitasi"></iframe></div>
+<h3>Gravitasi 🪐</h3><p>Gelap dan sinematik: tahan orb untuk membuka, sambungkan bintang jadi hati, buka surat bersegel, lalu tiup lilin dan lepaskan lentera.</p>
+<div class="row"><a class="btn" href="demo/gravitasi.html" target="_blank" rel="noopener">Lihat demo</a><button class="btn pink" data-t="Gravitasi">Pilih ini</button></div>
+</article>
+<article class="card">
+<div class="screen"><iframe data-src="demo/legend.html" tabindex="-1" title="Pratinjau Legend"></iframe></div>
+<h3>Legend 🎮</h3><p>Untuk pasangan gamer: layar Match Found, pilih skill, hancurkan crystal, chat tim yang menyentuh, dan peti hadiah.</p>
+<div class="row"><a class="btn" href="demo/legend.html" target="_blank" rel="noopener">Lihat demo</a><button class="btn lime" data-t="Legend">Pilih ini</button></div>
+</article>
+<article class="card">
+<div class="screen"><iframe data-src="demo/taman-rahasia.html" tabindex="-1" title="Pratinjau Taman Rahasia"></iframe></div>
+<h3>Taman Rahasia 🌷</h3><p>Hangat dan pastel: langit berubah dari pagi ke malam, petik bunga jadi buket, tangkap kunang-kunang, lalu tiup dandelion.</p>
+<div class="row"><a class="btn" href="demo/taman-rahasia.html" target="_blank" rel="noopener">Lihat demo</a><button class="btn pink" data-t="Taman Rahasia">Pilih ini</button></div>
+</article>
+<article class="card">
+<div class="screen"><iframe data-src="demo/peta-perjalanan.html" tabindex="-1" title="Pratinjau Peta Perjalanan"></iframe></div>
+<h3>Peta Perjalanan 🧭</h3><p>Peta harta karun vintage: putar kompas, ikuti garis merah, kumpulkan cap paspor, gali peti, dan sobek tiket petualangan.</p>
+<div class="row"><a class="btn" href="demo/peta-perjalanan.html" target="_blank" rel="noopener">Lihat demo</a><button class="btn lime" data-t="Peta Perjalanan">Pilih ini</button></div>
+</article>
+</div>
+</div>
 </section>
 
 <section class="wrap">
@@ -117,9 +142,11 @@ footer{text-align:center;padding:32px 20px}
 <div class="wrap grid">
 <div><h2>Satu harga, no drama</h2><div class="price">50rb</div><p>Per web ucapan. Isi form, lalu lanjut ngobrol di WhatsApp.</p><ul style="margin-top:18px;padding-left:20px"><li>⏱️ Jadi kurang lebih 1 jam (tergantung antrean)</li><li>🔗 Link aktif 30 hari</li><li>✏️ Revisi 1x, tanpa mengubah template</li></ul></div>
 <form id="form">
-<label><span id="lbl-nama">Nama yang ultah</span><input id="nama" required maxlength="50"></label>
+<label><span id="lbl-nama">Nama anak yang ultah</span><input id="nama" required maxlength="50"></label>
 <label><span id="lbl-umur">Usia</span><input id="umur" type="number" min="1" max="120" required></label>
-<label>Template<select id="tpl"><optgroup label="Ulang Tahun"><option>Sweet Pink</option><option>Wrapped</option><option>Birthday OS</option><option>Starlight</option></optgroup><optgroup label="Anniversary"><option>Maison d'Amour</option><option>Our Anime Arc</option><option>Side A / Side B</option><option>Velvet &amp; Champagne Club</option></optgroup></select></label>
+<label id="lb-pengirim" hidden><span>Nama kamu (pengirim)</span><input id="pengirim" maxlength="50"></label>
+<label id="lb-mulai" hidden><span>Tanggal jadian</span><input id="mulai" type="date"></label>
+<label>Template<select id="tpl"><optgroup label="Ulang Tahun Anak"><option>Sweet Pink</option><option>Wrapped</option><option>Birthday OS</option><option>Starlight</option></optgroup><optgroup label="Anniversary"><option>Maison d'Amour</option><option>Our Anime Arc</option><option>Side A / Side B</option><option>Velvet &amp; Champagne Club</option></optgroup><optgroup label="Ulang Tahun Pasangan"><option>Gravitasi</option><option>Legend</option><option>Taman Rahasia</option><option>Peta Perjalanan</option></optgroup></select></label>
 <button class="btn lime">Pesan via WhatsApp 💬</button>
 </form>
 </div>
@@ -133,6 +160,7 @@ footer{text-align:center;padding:32px 20px}
 <details><summary>Fotonya dikirim kapan?</summary><p>Setelah form terkirim, lampirkan fotonya langsung di chat WhatsApp.</p></details>
 <details><summary>Harus install aplikasi?</summary><p>Tidak. Hasilnya berupa link yang dibuka di browser.</p></details>
 <details><summary>Bisa untuk anniversary?</summary><p>Bisa. Ada 4 template khusus anniversary di tab Anniversary. Pilih salah satu di form, lalu isi nama kalian berdua dan anniversary yang ke berapa.</p></details>
+<details><summary>Apa isi tab Ultah Pasangan?</summary><p>Ada 4 template interaktif khusus ulang tahun pasangan: Gravitasi, Legend, Taman Rahasia, dan Peta Perjalanan. Di form, isi nama pasanganmu, usianya, dan namamu sebagai pengirim. Untuk Gravitasi dan Taman Rahasia, tambahkan tanggal jadian supaya hitungan waktunya pas.</p></details>
 <details><summary>Bisa buat orang dewasa?</summary><p>Bisa. Tulisan di template kami sesuaikan dengan yang berulang tahun.</p></details>
 </section>
 
@@ -142,15 +170,20 @@ footer{text-align:center;padding:32px 20px}
 document.getElementById('tape').textContent='HBD ★ MAKE A WISH ★ TIUP LILINNYA ★ '.repeat(12);
 const ANN=['Maison d\'Amour','Our Anime Arc','Side A / Side B','Velvet & Champagne Club'];
 const isAnn=()=>ANN.includes(document.getElementById('tpl').value);
-function syncForm(){const a=isAnn();document.getElementById('lbl-nama').textContent=a?'Nama kalian berdua':'Nama yang ultah';document.getElementById('lbl-umur').textContent=a?'Anniversary yang ke-':'Usia';document.getElementById('umur').max=a?'100':'120'}
+const PAIR=['Gravitasi','Legend','Taman Rahasia','Peta Perjalanan'],PDATE=['Gravitasi','Taman Rahasia'];
+const isPair=()=>PAIR.includes(document.getElementById('tpl').value),needDate=()=>PDATE.includes(document.getElementById('tpl').value);
+function syncForm(){const a=isAnn(),p=isPair(),d=needDate(),g=id=>document.getElementById(id);
+  g('lbl-nama').textContent=a?'Nama kalian berdua':p?'Nama pasangan yang ultah':'Nama anak yang ultah';g('lbl-umur').textContent=a?'Anniversary yang ke-':'Usia';g('umur').max=a?'100':'120';
+  g('lb-pengirim').hidden=!p;g('pengirim').required=p;g('lb-mulai').hidden=!d;g('mulai').required=d}
 document.getElementById('tpl').onchange=syncForm;
 function showTab(t){document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
-  document.getElementById('tab-ultah').hidden=t!=='ultah';document.getElementById('tab-anniv').hidden=t!=='anniv';
-  if(t==='anniv')loadPreviews()}
+  ['ultah','anniv','pasangan'].forEach(x=>document.getElementById('tab-'+x).hidden=x!==t);
+  if(t!=='ultah')loadPreviews()}
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=e.target;f.src=f.dataset.src;io.unobserve(f)}}),{rootMargin:'200px'}):null;
 function loadPreviews(){document.querySelectorAll('iframe[data-src]').forEach(f=>{if(f.src)return;io?io.observe(f):f.src=f.dataset.src})}
 document.querySelectorAll('.tab,[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 if(location.hash==='#anniversary'){showTab('anniv');document.getElementById('template').scrollIntoView()}
+if(location.hash==='#pasangan'){showTab('pasangan');document.getElementById('template').scrollIntoView()}
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{
   document.getElementById('tpl').value=b.dataset.t;syncForm();
   document.getElementById('pesan').scrollIntoView();
@@ -158,7 +191,7 @@ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{
 document.getElementById('form').onsubmit=e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
-  const a=isAnn();const text=a?`Halo, saya mau pesan web anniversary.\nTemplate: ${v('tpl')}\nNama kami: ${v('nama')}\nAnniversary ke-: ${v('umur')}`:`Halo, saya mau pesan web ulang tahun.\nTemplate: ${v('tpl')}\nNama: ${v('nama')}\nUsia: ${v('umur')}`;
+  const a=isAnn(),p=isPair();const tgl=v('mulai')?new Date(v('mulai')).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):'';const text=p?`Halo, saya mau pesan web ulang tahun untuk pasangan.\nTemplate: ${v('tpl')}\nNama pasangan: ${v('nama')}\nUsia: ${v('umur')}\nNama pengirim: ${v('pengirim')}${tgl?`\nTanggal jadian: ${tgl}`:''}`:a?`Halo, saya mau pesan web anniversary.\nTemplate: ${v('tpl')}\nNama kami: ${v('nama')}\nAnniversary ke-: ${v('umur')}`:`Halo, saya mau pesan web ulang tahun anak.\nTemplate: ${v('tpl')}\nNama: ${v('nama')}\nUsia: ${v('umur')}`;
   location.href='https://wa.me/6282111887939?text='+encodeURIComponent(text);
 };
 </script>
